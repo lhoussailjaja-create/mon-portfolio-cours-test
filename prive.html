@@ -1,0 +1,25 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Mon Portfolio — accès privé TEST</title><style>body{margin:0;background:#101c29;color:#edf5fa;font:16px system-ui}main{max-width:480px;margin:40px auto;padding:20px}input,button{box-sizing:border-box;width:100%;padding:14px;margin:6px 0;border:1px solid #456;border-radius:8px;font:inherit}button{background:#147e83;color:white}a{color:#9adce4}</style></head><body><main><h1>Mon Portfolio — accès privé TEST</h1><p>Compte TEST autorisé uniquement. Aucune donnée personnelle dans cette page publique.</p><form id="login"><input id="email" type="email" autocomplete="username" placeholder="E-mail TEST" required><input id="password" type="password" autocomplete="current-password" placeholder="Mot de passe" required><button id="submit">Connexion</button></form><p id="status" role="status">Connexion requise.</p><button id="logout" hidden>Déconnexion</button><p><a href="./?v=7">Retour au tableau TEST V7</a></p></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script><script>
+'use strict';
+const el=id=>document.getElementById(id);
+const c=supabase.createClient('https://dadgzckexeiqcwlhkjqt.supabase.co','sb_publishable_EKfZRgSr4BPHBThmXugTdg_-Ao6ZqmW',{auth:{storageKey:'mon-portfolio-cours-test-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+let busy=false,epoch=0;
+async function openPrivate(){
+ if(busy)return;busy=true;const e=epoch;el('submit').disabled=true;
+ try{
+ const {data:{session}}=await c.auth.getSession();if(e!==epoch)return;
+ if(!session){el('status').textContent='Connexion requise.';return;}
+ el('logout').hidden=false;el('status').textContent='Vérification de l’accès privé…';
+ const {data,error}=await c.functions.invoke('portfolio-app-test',{body:{action:'open'}});
+ if(e!==epoch)return;
+ if(error||data?.success!==true||data.version!=='V7-FULL-TEST'||typeof data.html!=='string'||!data.html.includes('monPortfolioV2PEA_TEST_WAFABOURSE'))throw Error('Accès refusé ou service indisponible.');
+ const {data:{session:current}}=await c.auth.getSession();if(e!==epoch||current?.user?.id!==session.user.id)return;
+ // Replace only this authenticated document, never store the private HTML.
+ // Reloading the HTTPS URL returns to the access gate.
+ document.open();document.write(data.html);document.close();
+ }catch{if(e===epoch)el('status').textContent='Accès privé indisponible ou non autorisé.';}
+ finally{busy=false;const b=el('submit');if(b)b.disabled=false;}
+}
+el('login').onsubmit=async e=>{e.preventDefault();if(busy)return;el('submit').disabled=true;try{const {error}=await c.auth.signInWithPassword({email:el('email').value.trim(),password:el('password').value});el('password').value='';if(error){el('status').textContent='Connexion refusée.';return;}await openPrivate();}catch{el('status').textContent='Connexion indisponible.';}finally{const b=el('submit');if(b)b.disabled=false;}};
+el('logout').onclick=async()=>{epoch++;await c.auth.signOut();location.reload();};
+openPrivate();
+</script></body></html>
