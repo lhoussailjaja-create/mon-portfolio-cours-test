@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "checked_at": "2026-12-26T21:10:50.940650+00:00",
+  "source_checked_at": "2026-12-25T22:02:06+00:00",
+  "scope": "TEST_PUBLIC_PDF_AUDIT",
+  "documents": [
+    {
+      "symbol": "WTC",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-12/r%C3%A9sultats-techniques-wtc_0.pdf",
+      "title": "WATEC : Résultats techniques de l'introduction en bourse",
+      "published_on": "2026-12-24",
+      "status": "error",
+      "candidates": [],
+      "matched": [],
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+    },
+    {
+      "symbol": "WTC",
+      "url": "https://www.ammc.ma/sites/default/files/CP_Watec_visa_AMMC_IPO.pdf",
+      "title": "Watec - CP suite au visa de l'AMMC sur le prospectus relatif à l'introduction en bourse",
+      "published_on": "2026-12-08",
+      "status": "read",
+      "candidates": [],
+      "matched": [],
+      "sha256": "6456476a184c1a1dc5acfb354353849bc5fd1f8f9adf53e08ac8ba4108cca3f5",
+      "page_count": 2
+    },
+    {
+      "symbol": "VCN",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-08/cp_vicenne_t2_26.pdf",
+      "title": "Vicenne - CP relatif aux indicateurs du 2ème trimestre 2026",
+      "published_on": "2026-08-28",
+      "status": "error",
+      "candidates": [],
+      "matched": [],
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+    },
+    {
+      "symbol": "VCN",
+      "url": "https://www.ammc.ma/sites/default/files/Vicenne_RFS_S1_26_0.pdf",
+      "title": "VICENNE - comptes consolidés",
+      "published_on": "",
+      "period_hint": "2026-06-30",
+      "status": "read",
+      "candidates": [
+        {
+          "field": "revenue",
+          "values": [
+            527.0,
+            591.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Chiffre d'Affaires                                      527                    591             12%",
+          "page": 4
+        },
+        {
+          "field": "ebitda",
+          "values": [
+            126.0,
+            144.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "EBITDA                                                  126                    144             14%",
+          "page": 4
+        },
+        {
+          "field": "net_income",
+          "values": [
+            83.0,
+            94.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Résultat net                                             83                     94             14%",
+          "page": 4
+        }
+      ],
+      "matched": [
+        {
+          "field": "ebitda",
+          "value_mdh": 144,
+          "period_end": "2026-06-30",
+          "page": 4,
+          "unit": "MDH",
+          "status": "central_value_found_in_pdf"
+        }
+      ],
+      "sha256": "0a497ef3aa54f918d61820a9259442f17914f7722d52aa6dc0ebc4f2442101e6",
+      "page_count": 22
+    },
+    {
+      "symbol": "TMA",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/cp_total_t3_26.pdf",
+      "title": "TotalEnergies Marketing Maroc - CP relatif aux indicateurs du 3ème trimestre 2026",
+      "published_on": "2026-11-30",
+      "status": "error",
+      "candidates": [],
+      "matched": [],
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+    },
+    {
+      "symbol": "TMA",
+      "url": "https://www.ammc.ma/sites/default/files/CP_Total_T3_26.pdf",
+      "title": "TotalEnergies Marketing Maroc - CP relatif aux indicateurs du 3ème trimestre 2026",
+      "published_on": "2026-11-30",
+      "status": "unreadable",
+      "candidates": [],
+      "matched": [],
+      "sha256": "5d69b19014971a8bab0735ea0d4e75e0910f7ca52815886398d1c0155cc5456b",
+      "page_count": 2
+    },
+    {
+      "symbol": "MSA",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/cp_marsa_maroc_t3_26.pdf",
+      "title": "Marsa Maroc - CP relatif aux indicateurs du 3ème trimestre 2026",
+      "published_on": "2026-11-26",
+      "status": "error",
+      "candidates": [],
+      "matched": [],
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+    },
+    {
+      "symbol": "MSA",
+      "url": "https://www.ammc.ma/sites/default/files/CP_Marsa_Maroc_T3_26.pdf",
+      "title": "Marsa Maroc - CP relatif aux indicateurs du 3ème trimestre 2026",
+      "published_on": "2026-11-26",
+      "status": "unreadable",
+      "candidates": [],
+      "matched": [],
+      "sha256": "abf388fbce83368002fcc64d16c003e0e707eac55c9eae03f861fc6bcca2c912",
+      "page_count": 2
+    },
+    {
+      "symbol": "LPH",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-12/cp_laprophan_t3_26.pdf",
+      "title": "Laprophan - CP relatif aux indicateurs du 3ème trimestre 2026",
+      "published_on": "2026-11-30",
+      "status": "error",
+      "candidates": [],
+      "matched": [],
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+    },
+    {
+      "symbol": "LPH",
+      "url": "https://www.ammc.ma/sites/default/files/CP_Laprophan_T3_26.pdf",
+      "title": "Laprophan - CP relatif aux indicateurs du 3ème trimestre 2026",
+      "published_on": "2026-11-30",
+      "status": "read",
+      "candidates": [
+        {
+          "field": "revenue",
+          "values": [
+            693.3,
+            435.2,
+            615.8,
+            2047.6,
+            1305.6,
+            1831.6
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Chiffre d’affaires                                 693,3         435,2       +59,3 %           615,8       +12,6 %        2 047,6        1 305,6       +56,8 %        1 831,6       +11,8 %",
+          "page": 1
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            1465.7,
+            836.3,
+            1405.8
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Endettement net                                                                                  1 465,7                836,3             +75,3 %              1 405,8                +4,3 %",
+          "page": 1
+        }
+      ],
+      "matched": [],
+      "sha256": "7e6135987a82386fb848ad8bf9b3c6ded705fa7746a1738b10f4300e1b339480",
+      "page_count": 2
+    },
+    {
+      "symbol": "IAM",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-10/cp_iam_t32026.pdf",
+      "title": "Maroc Telecom - CP relatif aux indicateurs du 3ème trimestre 2026",
+      "published_on": "2026-10-23",
+      "status": "error",
+      "candidates": [],
+      "matched": [],
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+    },
+    {
+      "symbol": "IAM",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/maroc_telecom_cp_resultats_s12026_le_matin.pdf",
+      "title": "Maroc Telecom - Résultats du premier semestre 2026",
+      "published_on": "2026-07-22",
+      "status": "error",
+      "candidates": [],
+      "matched": [],
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+    },
+    {
+      "symbol": "CIH",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/cp_cih_bank_t3_26.pdf",
+      "title": "CIH Bank - CP relatif aux indicateurs du 3ème trimestre 2026",
+      "published_on": "2026-11-30",
+      "status": "error",
+      "candidates": [],
+      "matched": [],
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+    },
+    {
+      "symbol": "CIH",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-09/cih_bank_s1_26.pdf",
+      "title": "CIH BANK - Résultats financiers du 1er semestre 2026",
+      "published_on": "2026-09-25",
+      "status": "error",
+      "candidates": [],
+      "matched": [],
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+    },
+    {
+      "symbol": "BCP",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/cp_bcp_t3_26.pdf",
+      "title": "Banque Centrale Populaire - CP relatif aux indicateurs du 3ème trimestre 2026",
+      "published_on": "2026-11-12",
+      "status": "error",
+      "candidates": [],
+      "matched": [],
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+    },
+    {
+      "symbol": "BCP",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-10/bcp_s1_26.pdf",
+      "title": "Banque Centrale Populaire - Résultats financiers du 1er semestre 2026",
+      "published_on": "2026-09-30",
+      "status": "error",
+      "candidates": [],
+      "matched": [],
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+    },
+    {
+      "symbol": "AKT",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/cp_akdital_t3_26.pdf",
+      "title": "Akdital - CP relatif aux indicateurs du 3ème trimestre 2026",
+      "published_on": "2026-11-27",
+      "status": "error",
+      "candidates": [],
+      "matched": [],
+      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+    },
+    {
+      "symbol": "AKT",
+      "url": "https://www.ammc.ma/sites/default/files/CP_Akdital_T3_26_0.pdf",
+      "title": "Akdital - CP relatif aux indicateurs du 3ème trimestre 2026",
+      "published_on": "2026-11-27",
+      "status": "read",
+      "candidates": [
+        {
+          "field": "revenue",
+          "values": [
+            1424.0,
+            1030.0,
+            3986.0,
+            3124.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Chiffre d’affaires consolidé                           1 424                     1030               +38 %                   3 986                       3 124                   +28 %",
+          "page": 1
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            4968.0,
+            4268.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Endettement net consolidé                                        4 968                                4 268                                     +16%",
+          "page": 2
+        }
+      ],
+      "matched": [],
+      "sha256": "79f9310235d59a222e9713641cb5ac461074a093b82f2592bfc93ea0e2288c46",
+      "page_count": 3
+    }
+  ],
+  "run": {
+    "discovered": 48,
+    "attempted": 18,
+    "read": 4,
+    "errors": 14,
+    "matched": 1,
+    "by_symbol": {
+      "AKT": 1,
+      "BCP": 0,
+      "CIH": 0,
+      "IAM": 0,
+      "LPH": 1,
+      "MSA": 0,
+      "TMA": 0,
+      "VCN": 1,
+      "WTC": 1
+    }
+  }
+}
