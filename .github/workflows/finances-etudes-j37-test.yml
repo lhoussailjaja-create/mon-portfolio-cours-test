@@ -1,0 +1,38 @@
+name: Publications financières PDF - études TEST J37
+on:
+  schedule:
+    - cron: '10 10,14,18 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/finances-etudes-j37-test.yml'
+      - 'scripts/collecter_finances_j37.py'
+permissions:
+  contents: write
+concurrency:
+  group: finances-etudes-j37-test
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer pdftotext et vérifier les certificats
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils ca-certificates
+          sudo update-ca-certificates
+      - name: Tests et extraction officielle
+        run: |
+          python3 scripts/collecter_finances_j37.py --test
+          python3 scripts/collecter_finances_j37.py
+      - name: Publier les preuves TEST
+        run: |
+          git add finance-pdf-j37-test.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'TEST J37: audit PDF des publications financières'
+          git pull --rebase
+          git push
