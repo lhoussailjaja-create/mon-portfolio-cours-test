@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Installer pdftotext et vérifier les certificats
         run: |
           sudo apt-get update -qq
