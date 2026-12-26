@@ -261,6 +261,22 @@ def main():
     context=verified_bourse_context()
     STUDIES_DIR.mkdir(exist_ok=True)
     manifest=read_archive(MANIFEST)
+    attempts_path = Path("bulletins-test-attempts.json")
+    attempts = read_archive(attempts_path)
+    if not args.date:
+        # Recover two years in small batches, from recent to older. No weekend downloads.
+        missing = []
+        for offset in range(10,731):
+            day=today-timedelta(days=offset)
+            key=day.isoformat()
+            last=attempts.get(key,{})
+            if day.weekday()>=5 or key in manifest or last.get("status")=="absent":
+                continue
+            if last.get("checked") and today.isoformat()<=last.get("checked"):
+                continue
+            missing.append(day)
+            if len(missing)>=8: break
+        dates=dates+missing
     for day in dates:
         key=day.isoformat()
         path=STUDIES_DIR/f"{key}.json"
@@ -270,19 +286,24 @@ def main():
         try:
             with urlopen(Request(url,headers={"User-Agent":"Mon-Portfolio-MASI/1.0"}),timeout=20,context=context) as response:
                 pdf=response.read(12_000_000)
+            if not pdf.startswith(b"%PDF-"):
+                raise ValueError("PDF attendu")
+            document=subprocess.run(["pdftotext","-layout","-","-"],input=pdf,capture_output=True,check=True).stdout.decode()
+            data=parse_studies(document,day)
+            validate_example(data)
+            path.write_text(json.dumps(data,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n")
+            manifest[key]={"stocks":len(data["stocks"]),"traded":sum(r["status"]=="T" for r in data["stocks"].values()),"sectors":len(data["sectors"])}
+            attempts.pop(key,None)
+            print(f"{key}: {manifest[key]}, volume {data['central_volume_total']}")
         except HTTPError as error:
-            if error.code in (404,410) and not args.date:
-                print(f"{key}: bulletin absent")
-                continue
-            raise
-        if not pdf.startswith(b"%PDF-"):
-            raise ValueError("PDF attendu")
-        document=subprocess.run(["pdftotext","-layout","-","-"],input=pdf,capture_output=True,check=True).stdout.decode()
-        data=parse_studies(document,day)
-        validate_example(data)
-        path.write_text(json.dumps(data,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n")
-        manifest[key]={"stocks":len(data["stocks"]),"traded":sum(r["status"]=="T" for r in data["stocks"].values()),"sectors":len(data["sectors"])}
-        print(f"{key}: {manifest[key]}, volume {data['central_volume_total']}")
+            if args.date: raise
+            attempts[key]={"status":"absent" if error.code in (404,410) else "error","checked":today.isoformat(),"detail":str(error)[:160]}
+            print(f"{key}: {attempts[key]}")
+        except Exception as error:
+            if args.date: raise
+            attempts[key]={"status":"error","checked":today.isoformat(),"detail":str(error)[:250]}
+            print(f"{key}: {attempts[key]}")
+    attempts_path.write_text(json.dumps(attempts,indent=2,sort_keys=True)+"\n")
     MANIFEST.write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
 
 if __name__=="__main__":
