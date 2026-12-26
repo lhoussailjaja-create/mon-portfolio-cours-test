@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T21:12:33.003157+00:00",
+  "checked_at": "2026-12-26T21:21:55.883403+00:00",
   "source_checked_at": "2026-12-25T22:02:06+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
@@ -9,10 +9,11 @@
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-12/r%C3%A9sultats-techniques-wtc_0.pdf",
       "title": "WATEC : Résultats techniques de l'introduction en bourse",
       "published_on": "2026-12-24",
-      "status": "error",
+      "status": "read",
       "candidates": [],
       "matched": [],
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+      "sha256": "218be9265f5809bc1f3c27e31d325e8e6d995dac02cd62464d3762b5280a9ba1",
+      "page_count": 15
     },
     {
       "symbol": "WTC",
@@ -35,6 +36,79 @@
       "matched": [],
       "sha256": "6456476a184c1a1dc5acfb354353849bc5fd1f8f9adf53e08ac8ba4108cca3f5",
       "page_count": 2
+    },
+    {
+      "symbol": "WTC",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-12/watec-s.a_ipo_no_036_2026.pdf",
+      "title": "WATEC S.A – L’AMMC vise le prospectus relatif à l’introduction en bourse de la société WATEC S.A.",
+      "published_on": "2026-12-07",
+      "status": "read",
+      "candidates": [
+        {
+          "field": "gross_operating_surplus",
+          "values": [
+            164.0,
+            194.0,
+            216.0,
+            242.0,
+            263.0,
+            268.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "unknown",
+          "line": "EBE                                                                                                         164        194          216     242     263      268",
+          "page": 32
+        },
+        {
+          "field": "net_income",
+          "values": [
+            76.5,
+            76.5
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Résultat net                                            76,5                     -                     76,5",
+          "page": 42
+        },
+        {
+          "field": "equity",
+          "values": [
+            206.3,
+            288.7,
+            495.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Capitaux propres                                       206,3                   288,7                  495,0",
+          "page": 42
+        },
+        {
+          "field": "net_income",
+          "values": [
+            79.7,
+            79.7
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Résultat net consolidé                                  79,7                        -                   79,7",
+          "page": 43
+        },
+        {
+          "field": "equity",
+          "values": [
+            223.0,
+            288.7,
+            511.7
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Capitaux propres consolidés                             223,0                   288,7                  511,7",
+          "page": 43
+        }
+      ],
+      "matched": [],
+      "sha256": "ed64fe7b9d0b53c2352b9026fa993aea4c61ac67423cca2e2fe4f9c820799d42",
+      "page_count": 83
     },
     {
       "symbol": "WTC",
@@ -861,10 +935,11 @@
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/cp_total_t3_26.pdf",
       "title": "TotalEnergies Marketing Maroc - CP relatif aux indicateurs du 3ème trimestre 2026",
       "published_on": "2026-11-30",
-      "status": "error",
+      "status": "unreadable",
       "candidates": [],
       "matched": [],
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+      "sha256": "5d69b19014971a8bab0735ea0d4e75e0910f7ca52815886398d1c0155cc5456b",
+      "page_count": 2
     },
     {
       "symbol": "TMA",
@@ -1004,6 +1079,17 @@
     },
     {
       "symbol": "MSA",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-08/cp_marsa_maroc_t2_26.pdf",
+      "title": "Marsa Maroc - CP relatif aux indicateurs du 2ème trimestre 2026",
+      "published_on": "2026-08-31",
+      "status": "read",
+      "candidates": [],
+      "matched": [],
+      "sha256": "c220bbc3272a100d731fd3533ecf0b87384374e06903f1780472ba857832dd6e",
+      "page_count": 2
+    },
+    {
+      "symbol": "MSA",
       "url": "https://www.ammc.ma/sites/default/files/Marsa_RFS_S1_26.pdf",
       "title": "MARSA MAROC - comptes consolidés",
       "published_on": "",
@@ -1109,6 +1195,17 @@
     },
     {
       "symbol": "LPH",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/cp_laprophan_ipo.pdf",
+      "title": "Laprophan - CP relatif aux résultats de l'introduction en bourse",
+      "published_on": "2026-11-27",
+      "status": "read",
+      "candidates": [],
+      "matched": [],
+      "sha256": "0d307331266d8ece3c79742fb888066cb6b503e49a5cb683326ffb4588eca07d",
+      "page_count": 2
+    },
+    {
+      "symbol": "LPH",
       "url": "https://www.ammc.ma/sites/default/files/CP_Laprophan_IPO.pdf",
       "title": "Laprophan - CP relatif aux résultats de l'introduction en bourse",
       "published_on": "2026-11-27",
@@ -1117,6 +1214,17 @@
       "matched": [],
       "sha256": "0d307331266d8ece3c79742fb888066cb6b503e49a5cb683326ffb4588eca07d",
       "page_count": 2
+    },
+    {
+      "symbol": "LPH",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/resultats-techniques-lph_0.pdf",
+      "title": "Laprophan : Résultats techniques de l'introduction en bourse",
+      "published_on": "2026-11-25",
+      "status": "read",
+      "candidates": [],
+      "matched": [],
+      "sha256": "4f053d83d324cb58aff47a49e9be37d012e9e93be631b5c65fdbe1622ed47f8e",
+      "page_count": 15
     },
     {
       "symbol": "LPH",
@@ -1296,10 +1404,106 @@
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/maroc_telecom_cp_resultats_s12026_le_matin.pdf",
       "title": "Maroc Telecom - Résultats du premier semestre 2026",
       "published_on": "2026-07-22",
-      "status": "error",
-      "candidates": [],
+      "status": "read",
+      "candidates": [
+        {
+          "field": "revenue",
+          "values": [
+            9157.0,
+            9682.0,
+            18041.0,
+            19009.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Chiffre d'affaires                                               9 157                 9 682                 5,7%                   4,4%                 18 041                19 009                    5,4%              4,2%",
+          "page": 1
+        },
+        {
+          "field": "ebitda",
+          "values": [
+            4691.0,
+            4883.0,
+            9082.0,
+            9543.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "EBITDA                                                           4 691                 4 883                 4,1%                   3,1%                 9 082                  9 543                    5,1%              4,2%",
+          "page": 1
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            17624.0,
+            18194.0,
+            17624.0,
+            18194.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Dette Nette                                                     17 624                18 194                 -3,2%                 -2,4%                 17 624                18 194                    -3,2%             -2,4%",
+          "page": 1
+        },
+        {
+          "field": "equity",
+          "values": [
+            24785.0,
+            23396.0
+          ],
+          "unit": "MAD",
+          "scope_hint": "consolidated",
+          "line": "Capitaux propres                                                                      24 785                         23 396",
+          "page": 2
+        },
+        {
+          "field": "revenue",
+          "values": [
+            18041.0,
+            19009.0
+          ],
+          "unit": "MAD",
+          "scope_hint": "consolidated",
+          "line": "Chiffre d’affaires                                                                           18 041                   19 009       Communication (CMC)",
+          "page": 2
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            7827.0,
+            5687.0
+          ],
+          "unit": "MAD",
+          "scope_hint": "consolidated",
+          "line": "Résultat opérationnel                                                                            7 827                 5 687       31-déc-25                                                                                           61%              61%                           IG",
+          "page": 2
+        },
+        {
+          "field": "net_income",
+          "values": [
+            4555.0,
+            3030.0
+          ],
+          "unit": "MAD",
+          "scope_hint": "consolidated",
+          "line": "Résultat net                                                                                     4 555                 3 030       Plateau, Immeuble KARRAT, Avenue Botreau Roussel, Abidjan- Côte d'Ivoire",
+          "page": 2
+        },
+        {
+          "field": "net_income",
+          "values": [
+            4555.0,
+            3030.0
+          ],
+          "unit": "MAD",
+          "scope_hint": "consolidated",
+          "line": "Résultat net                                                                                     4 555                 3 030       30-juin-26                                                                                          95%              95%                           IG",
+          "page": 2
+        }
+      ],
       "matched": [],
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+      "sha256": "17f2635600f82fb4db98dc09da8de2f8ca9f047c1d52196519d1e94032fa27af",
+      "page_count": 5
     },
     {
       "symbol": "IAM",
@@ -1807,6 +2011,28 @@
     },
     {
       "symbol": "CIH",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-08/resultats_techniques_cih_aug-cap.pdf",
+      "title": "CIH: Résultats techniques de l'augmentation de capital",
+      "published_on": "2026-08-04",
+      "status": "read",
+      "candidates": [],
+      "matched": [],
+      "sha256": "8ff26702ed5abd91b3b17ab37efc012ad7f18bf67c416084c7d595dd7f7fc4c9",
+      "page_count": 14
+    },
+    {
+      "symbol": "CIH",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-08/cp_cih_bank_resultats_augmentation_capital_numeraire.pdf",
+      "title": "CIH Bank - CP relatif aux résultats de l'augmentation de capital par apport en numéraire",
+      "published_on": "2026-08-04",
+      "status": "read",
+      "candidates": [],
+      "matched": [],
+      "sha256": "47a9dce09225426479bb48ae2e5a335ce015fd52ee222418f6adb4aa0ceb7bce",
+      "page_count": 2
+    },
+    {
+      "symbol": "CIH",
       "url": "https://www.ammc.ma/sites/default/files/CIH_Bank_S1_26_0.pdf",
       "title": "CIH - comptes consolidés",
       "published_on": "",
@@ -2000,20 +2226,301 @@
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/cp_bcp_t3_26.pdf",
       "title": "Banque Centrale Populaire - CP relatif aux indicateurs du 3ème trimestre 2026",
       "published_on": "2026-11-12",
-      "status": "error",
-      "candidates": [],
+      "status": "read",
+      "candidates": [
+        {
+          "field": "banking_income",
+          "values": [
+            19753100.0,
+            20403757.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "PRODUIT NET BANCAIRE                                                                                                                                                                          19 753 100                  20 403 757",
+          "page": 3
+        },
+        {
+          "field": "cost_of_risk",
+          "values": [
+            -1376165.0,
+            -3568948.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Coût du risque                                                                                                                                                                                 -1 376 165                  -3 568 948",
+          "page": 3
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            9412165.0,
+            8337742.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RÉSULTAT D'EXPLOITATION                                                                                                                                                                         9 412 165                   8 337 742",
+          "page": 3
+        },
+        {
+          "field": "net_income",
+          "values": [
+            5752912.0,
+            5175055.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RÉSULTAT NET                                                                                                                                                                                   5 752 912                    5 175 055",
+          "page": 3
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            7219376.0,
+            9409183.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "PRODUIT NET BANCAIRE                                                                                                                                                                       7 219 376                   9 409 183",
+          "page": 4
+        },
+        {
+          "field": "net_income",
+          "values": [
+            3976490.0,
+            3643303.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "RESULTAT NET DE L'EXERCICE                                                                                                                                                                3 976 490                    3 643 303",
+          "page": 4
+        }
+      ],
       "matched": [],
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+      "sha256": "4c0a90778940d4f0635aa37d6c2fd41d74e18706c0984280db3ce82c9edd0a01",
+      "page_count": 5
     },
     {
       "symbol": "BCP",
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-10/bcp_s1_26.pdf",
       "title": "Banque Centrale Populaire - Résultats financiers du 1er semestre 2026",
       "published_on": "2026-09-30",
-      "status": "error",
-      "candidates": [],
+      "status": "read",
+      "candidates": [
+        {
+          "field": "net_income",
+          "values": [
+            3845479.0,
+            5621085.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Résultat net de l’exercice                                                        3 845 479               5 621 085",
+          "page": 11
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            13461943.0,
+            13912323.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "PRODUIT NET BANCAIRE                                                                                                                                                                                     13 461 943                      13 912 323",
+          "page": 11
+        },
+        {
+          "field": "cost_of_risk",
+          "values": [
+            4.4,
+            -1084120.0,
+            -2703566.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Coût du risque                                                                                                                                                                       4.4                 -1 084 120                     -2 703 566",
+          "page": 11
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            6366620.0,
+            5546449.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RÉSULTAT D'EXPLOITATION                                                                                                                                                                                  6 366 620                       5 546 449",
+          "page": 11
+        },
+        {
+          "field": "net_income",
+          "values": [
+            3845479.0,
+            3537261.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RÉSULTAT NET                                                                                                                                                                                              3 845 479                       3 537 261",
+          "page": 11
+        },
+        {
+          "field": "net_income",
+          "values": [
+            3845479.0,
+            3537261.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Résultat net                                                                   3 845 479            3 537 261          Résultat avant impôts                                                                            6 434 080         5 496 085",
+          "page": 12
+        },
+        {
+          "field": "cost_of_risk",
+          "values": [
+            1084120.0,
+            2703566.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Coût du risque                                                                                                                                                1 084 120                                  2 703 566",
+          "page": 17
+        },
+        {
+          "field": "equity",
+          "values": [
+            58996583.0,
+            2168641.0,
+            9629034.0,
+            -7208126.0,
+            63586132.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Capitaux propres                                                              58 996 583                  2 168 641                      9 629 034                 -7 208 126                  63 586 132",
+          "page": 18
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            10188150.0,
+            558354.0,
+            3426420.0,
+            -710981.0,
+            13461943.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Produit net bancaire                                                             10 188 150                       558 354                             3 426 420               -710 981        13 461 943",
+          "page": 18
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            5214125.0,
+            -44582.0,
+            1197077.0,
+            6366620.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Résultat d'exploitation                                                            5 214 125                      -44 582                               1 197 077                             6 366 620",
+          "page": 18
+        },
+        {
+          "field": "net_income",
+          "values": [
+            3090713.0,
+            -189920.0,
+            944686.0,
+            3845479.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Résultat net                                                                      3 090 713                      -189 920                                944 686                               3 845 479",
+          "page": 18
+        },
+        {
+          "field": "net_income_group",
+          "values": [
+            2564567.0,
+            -166340.0,
+            820271.0,
+            3218498.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RÉSULTAT NET PART DU GROUPE                                                       2 564 567                       -166 340                                 820 271                              3 218 498",
+          "page": 18
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            5764646.0,
+            7161381.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "PRODUIT NET BANCAIRE                                                                  5 764 646              7 161 381",
+          "page": 31
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            5764646.0,
+            7161381.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "PRODUIT NET BANCAIRE                                                                  5 764 646            7 161 381",
+          "page": 31
+        },
+        {
+          "field": "net_income",
+          "values": [
+            3389585.0,
+            3180442.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "RÉSULTAT NET DE L'EXERCICE                                                            3 389 585            3 180 442",
+          "page": 31
+        },
+        {
+          "field": "net_income",
+          "values": [
+            3389585.0,
+            3180442.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "RÉSULTAT NET DE L'EXERCICE                                                            3 389 585           3 180 442",
+          "page": 31
+        },
+        {
+          "field": "net_income",
+          "values": [
+            3282906.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net de l'exercice                                                                                       3 282 906        Dividendes                                                                     2 236 437",
+          "page": 37
+        },
+        {
+          "field": "revenue",
+          "values": [
+            11431620.0,
+            19940394.0,
+            12050867.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "CHIFFRE D'AFFAIRES                              11 431 620               19 940 394              12 050 867           I- DATATION",
+          "page": 37
+        }
+      ],
       "matched": [],
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+      "sha256": "159cbbdb913b0212c31e6a2fe6990f71ef0afd75b91788a6e76b9c2e1cc715aa",
+      "page_count": 40
     },
     {
       "symbol": "BCP",
@@ -2288,10 +2795,36 @@
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/cp_akdital_t3_26.pdf",
       "title": "Akdital - CP relatif aux indicateurs du 3ème trimestre 2026",
       "published_on": "2026-11-27",
-      "status": "error",
-      "candidates": [],
+      "status": "read",
+      "candidates": [
+        {
+          "field": "revenue",
+          "values": [
+            1424.0,
+            1030.0,
+            3986.0,
+            3124.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Chiffre d’affaires consolidé                           1 424                     1030               +38 %                   3 986                       3 124                   +28 %",
+          "page": 1
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            4968.0,
+            4268.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Endettement net consolidé                                        4 968                                4 268                                     +16%",
+          "page": 2
+        }
+      ],
       "matched": [],
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+      "sha256": "18ba903cc214e9d3cd9d19cb3916b1b1fd7c8f00cd52a9366b30a274eae0e027",
+      "page_count": 3
     },
     {
       "symbol": "AKT",
@@ -2342,6 +2875,40 @@
     },
     {
       "symbol": "AKT",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/cp_akdital_t1_26.pdf",
+      "title": "Akdital - CP relatif aux indicateurs du 1er trimestre 2026",
+      "published_on": "2026-05-22",
+      "status": "read",
+      "candidates": [
+        {
+          "field": "revenue",
+          "values": [
+            1170.0,
+            940.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Chiffre d'affaires                                                             1 170                               940                                             +24%",
+          "page": 1
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            4539.0,
+            4268.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Endettement net consolidé                                           4 539                               4 268                                    +6%",
+          "page": 2
+        }
+      ],
+      "matched": [],
+      "sha256": "08b504b495ce9b0060413d98a651a15e1002f88193eea1aeff25b340fb4e551a",
+      "page_count": 3
+    },
+    {
+      "symbol": "AKT",
       "url": "https://www.ammc.ma/sites/default/files/Akdital_RFS_S1_26.pdf",
       "title": "AKDITAL - comptes consolidés",
       "published_on": "",
@@ -2387,20 +2954,20 @@
   ],
   "run": {
     "discovered": 48,
-    "attempted": 18,
-    "read": 17,
-    "errors": 1,
-    "matched": 10,
+    "attempted": 15,
+    "read": 12,
+    "errors": 3,
+    "matched": 0,
     "by_symbol": {
-      "AKT": 3,
-      "BCP": 2,
-      "CIH": 2,
-      "IAM": 2,
-      "LPH": 3,
-      "MSA": 2,
+      "AKT": 5,
+      "BCP": 4,
+      "CIH": 4,
+      "IAM": 3,
+      "LPH": 5,
+      "MSA": 3,
       "TMA": 1,
       "VCN": 3,
-      "WTC": 3
+      "WTC": 5
     }
   }
 }
