@@ -199,7 +199,7 @@ def verified_akt(d,pages):
  return out if len({(x['field'],x['period_end']) for x in out})==len(out) else []
 
 def verified_bank(d,pages):
- if d['symbol'] not in ('BCP','CIH'):return []
+ if d['symbol']!='BCP':return []
  m=re.search(r'\b([1-4])(?:er|eme|e)\s+trimestre\s+(20\d\d)',norm(d['title']))
  if not m:return []
  q,year=int(m[1]),int(m[2]);md={1:'03-31',2:'06-30',3:'09-30',4:'12-31'}[q]
@@ -242,8 +242,123 @@ def verified_wtc(d,pages):
   if len({x['field'] for x in out})==2:return out
  return []
 
+def quarter_title(d):
+ m=re.search(r'\b([1-4])(?:er|eme|e)\s+trimestre\s+(20\d\d)',norm(d['title']))
+ return (int(m[1]),int(m[2])) if m else None
+
+def verified_cih(d,pages):
+ if d['symbol']!='CIH' or not quarter_title(d):return []
+ q,y=quarter_title(d);month={1:'mars',2:'juin',3:'septembre',4:'decembre'}[q]
+ cur=f'{y}-'+{1:'03-31',2:'06-30',3:'09-30',4:'12-31'}[q];prior=str(y-1)+cur[4:]
+ aliases={'produit net bancaire':'banking_income','resultat d exploitation':'operating_income','resultat net':'net_income','resultat net part du groupe':'net_income_group','cout du risque de credit':'cost_of_risk_signed'}
+ for i,p in enumerate(pages,1):
+  n=norm(p)
+  if not re.search(r'compte de produits et charges(?: ifrs)? consolide',n) or not re.search(r'\b(?:kmad|milliers\s+(?:de\s+)?mad)\b',n):continue
+  ls=p.splitlines();heads=[j for j,l in enumerate(ls) if re.search(r'compte de produits et charges.*consolide',norm(l)) and re.search(month+r'[- ]'+str(y)[2:]+r'\s+'+month+r'[- ]'+str(y-1)[2:],norm(l))]
+  if len(heads)!=1:continue
+  out={}
+  for l in ls[heads[0]+1:]:
+   ps=cells(l);k=aliases.get(norm(ps[0]).replace("'",' ')) if ps else None
+   if not k or len(ps)<3:continue
+   v,w=number(ps[1]),number(ps[2])
+   if v is None or w is None:continue
+   f=makefact(k,cur,prior,v/1000,w/1000,i,'KMAD','CIH_IFRS_V1')
+   if k in out and out[k]!=f:return []
+   out[k]=f
+  if 'banking_income' in out and 'net_income_group' in out:return list(out.values())
+ return []
+
+def verified_lph(d,pages):
+ if d['symbol']!='LPH' or not quarter_title(d):return []
+ q,y=quarter_title(d)
+ if q!=3:return []
+ cur=f'{y}-09-30';prior=f'{y-1}-09-30';annual=f'{y-1}-12-31'
+ for i,p in enumerate(pages,1):
+  n=norm(p)
+  if page_unit(p)!='MDH' or 'indicateurs cles consolides' not in n:continue
+  out={};mode=None
+  for l in p.splitlines():
+   t=norm(l)
+   if re.search(r't3[. ]*'+str(y)[2:]+r'.*t3[. ]*'+str(y-1)[2:]+r'.*9m[. ]*'+str(y)[2:]+r'.*9m[. ]*'+str(y-1)[2:]+r'.*pf',t):mode='ytd';continue
+   if re.search(r'30[./]09[./]'+str(y)+r'.*31[./]12[./]'+str(y-1)+r'.*pf',t):mode='debt';continue
+   if 'indicateurs sociaux' in t:break
+   ps=cells(l);label=norm(ps[0]).replace("'",' ') if ps else '';nums=valcells(ps[1:])
+   if mode=='ytd' and len(nums)==6 and label in ('chiffre d affaires','investissements nets'):
+    k='revenue' if label.startswith('chiffre') else 'investment_total';out[k]=makefact(k,cur,prior,nums[3],nums[4],i,'MDH','LPH_REPORTED_V1')
+   if mode=='debt' and label=='endettement net' and len(nums)==3:out['net_debt']=makefact('net_debt',cur,annual,nums[0],nums[1],i,'MDH','LPH_REPORTED_V1')
+  if 'revenue' in out and 'net_debt' in out:return list(out.values())
+ return []
+
+def verified_iam(d,pages):
+ if d['symbol']!='IAM':return []
+ for i,p in enumerate(pages,1):
+  n=norm(p)
+  if not re.search(r'\b(?:ifrs en millions mad|millions de dirhams|millions mad)\b',n) or not re.search(r'(?:resultats|indicateurs)[^\n]{0,60}consolides',n):continue
+  out={};period=None
+  for l in p.splitlines():
+   t=norm(l)
+   h=re.search(r'\b(9m|s1)\s*(20\d\d)\s+(?:\1)\s*(20\d\d)\b',t)
+   if h and int(h[3])==int(h[2])+1:
+    md='09-30' if h[1]=='9m' else '06-30';period=(h[3]+'-'+md,h[2]+'-'+md);continue
+   if not period:continue
+   ps=cells(l);label=norm(ps[0]).replace("'",' ').strip('* ') if ps else ''
+   vals=valcells(ps[1:])
+   k={'chiffre d affaires':'revenue','ebitda':'ebitda','resultat net part du groupe':'net_income_group','dette nette':'net_debt','cffo':'operating_cash_flow'}.get(label)
+   if k and len(vals)==4 and (k!='net_debt' or vals[:2]==vals[2:]):
+    f=makefact(k,*period,vals[3],vals[2],i,'MDH','IAM_REPORTED_V1')
+    if k in out and out[k]!=f:return []
+    out[k]=f
+  if 'revenue' in out and 'ebitda' in out:return list(out.values())
+ return []
+
+def verified_msa(d,pages):
+ if d['symbol']!='MSA':return []
+ for i,p in enumerate(pages,1):
+  n=norm(p)
+  if not re.search(r'compte de produits et (?:de )?charges consolide',n) or not re.search(r'en milliers (?:de )?(?:dh|mad|dirhams)',n):continue
+  ls=p.splitlines();out={};period=None
+  for l in ls:
+   t=norm(l)
+   h=re.search(r'30/06/(20\d\d)\s+30/06/(20\d\d)',t)
+   if h and int(h[1])==int(h[2])+1:period=(h[1]+'-06-30',h[2]+'-06-30');continue
+   if not period:continue
+   ps=cells(l);label=norm(ps[0]).replace("'",' ') if ps else ''
+   k={'chiffre d affaires':'revenue','resultat d exploitation':'operating_income','resultat net part du groupe':'net_income_group'}.get(label)
+   if not k or len(ps)<3:continue
+   v,w=number(ps[1]),number(ps[2])
+   if v is not None and w is not None:
+    f=makefact(k,*period,v/1000,w/1000,i,'KMAD','MSA_CPC_V1')
+    if k in out and out[k]!=f:return []
+    out[k]=f
+  if 'revenue' in out and 'net_income_group' in out:return list(out.values())
+ return []
+
+def verified_tma(d,pages):
+ if d['symbol']!='TMA':return []
+ for i,p in enumerate(pages,1):
+  n=norm(p)
+  if not re.search(r'compte de resultat consolide',n) or not re.search(r'en milliers de dirhams',n):continue
+  ls=p.splitlines();out={};period=None
+  for l in ls:
+   t=norm(l)
+   h=re.search(r'jui[- ](\d\d)\s+jui[- ](\d\d)',t)
+   if h and int(h[1])==int(h[2])+1:period=('20'+h[1]+'-06-30','20'+h[2]+'-06-30');continue
+   if not period:continue
+   ps=cells(l);label=norm(ps[0]).replace("'",' ') if ps else ''
+   k={'chiffre d affaires':'revenue','resultat operationnel':'operating_income','resultat net de l ensemble consolide':'net_income','part du groupe':'net_income_group'}.get(label)
+   if not k or len(ps)<3:continue
+   def dotted(s):return float(s.replace('.','')) if re.fullmatch(r'\d{1,3}(?:\.\d{3})+',s) else number(s)
+   v,w=dotted(ps[1]),dotted(ps[2])
+   if v is not None and w is not None:
+    f=makefact(k,*period,v/1000,w/1000,i,'KMAD','TMA_CPC_V1')
+    if k in out and out[k]!=f:return []
+    out[k]=f
+  if 'operating_income' in out and 'net_income' in out:return list(out.values())
+ return []
+
+
 def verified_all(d,pages):
- return verified_quarter(d,pages)+verified_akt(d,pages)+verified_bank(d,pages)+verified_wtc(d,pages)
+ return verified_quarter(d,pages)+verified_akt(d,pages)+verified_bank(d,pages)+verified_wtc(d,pages)+verified_cih(d,pages)+verified_lph(d,pages)+verified_iam(d,pages)+verified_msa(d,pages)+verified_tma(d,pages)
 
 def pdf_ocr(b):
  # Readability fallback only — never use OCR for approved numeric facts.
@@ -261,7 +376,7 @@ def pdf_ocr(b):
   return []
 
 def audit(d,central):
- u=d['url'];result={**d,'status':'unread','candidates':[],'matched':[],'verified_facts':[],'parser_revision':39}
+ u=d['url'];result={**d,'status':'unread','candidates':[],'matched':[],'verified_facts':[],'parser_revision':40}
  try:
   b=get(u,30_000_000,True);result['sha256']=hashlib.sha256(b).hexdigest()
   pages=pdf_pages(b);result['page_count']=len(pages)
@@ -329,8 +444,11 @@ def run():
  pending=[]
  for sym in ALIASES:
   def profile(d):
+   if sym in ('CIH','LPH','IAM','MSA','TMA'):
+    u=d['url'].lower()
+    return ('t3' in u and sym in ('CIH','LPH','IAM')) or (sym=='IAM' and 'rfs_s1' in u) or (sym=='MSA' and 'marsa_s1' in u) or (sym=='TMA' and 'rfs_s1' in u)
    return (sym in ('AKT','BCP','CIH','VCN') and 'trimestre' in norm(d['title']) and ('T3' in d['url'] or 't3_26' in d['url'].lower()) or sym=='WTC' and d['url'].endswith('DR_WATEC%20S.A_038_2026_0.pdf'))
-  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or profile(d) and old[d['url']].get('parser_revision')!=39)]
+  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or profile(d) and old[d['url']].get('parser_revision',0)<(40 if sym in ('CIH','LPH','IAM','MSA','TMA') else 39))]
   ds.sort(key=lambda d:(profile(d) and 'ammc.ma' in urlsplit(d['url']).netloc,old.get(d['url'],{}).get('status') in ['error','unreadable'],profile(d),d['url'] not in old),reverse=True)
   pending.extend(ds[:3] if sym in ('VCN','MSA') else ds[:2])
  if not pending:
