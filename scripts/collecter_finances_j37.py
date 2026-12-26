@@ -18,8 +18,63 @@ def official(u):
  try:
   x=urlsplit(u);return x.scheme=='https' and x.netloc in ('www.ammc.ma','www.casablanca-bourse.com','ammc.ma','casablanca-bourse.com') and x.path.startswith('/sites/default/files/') and unquote(x.path).lower().endswith('.pdf') and not x.query
  except ValueError:return False
+from urllib.request import HTTPRedirectHandler, HTTPSHandler, build_opener
+BOURSE_INTERMEDIATE_SHA256 = "8c54c334b66ba4e426772af4a3f9136c19a1aec729fdb28c535c07a5a4ef22e0"
+BOURSE_INTERMEDIATE_PEM = """-----BEGIN CERTIFICATE-----
+MIIGTDCCBDSgAwIBAgIQOXpmzCdWNi4NqofKbqvjsTANBgkqhkiG9w0BAQwFADBf
+MQswCQYDVQQGEwJHQjEYMBYGA1UEChMPU2VjdGlnbyBMaW1pdGVkMTYwNAYDVQQD
+Ey1TZWN0aWdvIFB1YmxpYyBTZXJ2ZXIgQXV0aGVudGljYXRpb24gUm9vdCBSNDYw
+HhcNMjEwMzIyMDAwMDAwWhcNMzYwMzIxMjM1OTU5WjBgMQswCQYDVQQGEwJHQjEY
+MBYGA1UEChMPU2VjdGlnbyBMaW1pdGVkMTcwNQYDVQQDEy5TZWN0aWdvIFB1Ymxp
+YyBTZXJ2ZXIgQXV0aGVudGljYXRpb24gQ0EgRFYgUjM2MIIBojANBgkqhkiG9w0B
+AQEFAAOCAY8AMIIBigKCAYEAljZf2HIz7+SPUPQCQObZYcrxLTHYdf1ZtMRe7Yeq
+RPSwygz16qJ9cAWtWNTcuICc++p8Dct7zNGxCpqmEtqifO7NvuB5dEVexXn9RFFH
+12Hm+NtPRQgXIFjx6MSJcNWuVO3XGE57L1mHlcQYj+g4hny90aFh2SCZCDEVkAja
+EMMfYPKuCjHuuF+bzHFb/9gV8P9+ekcHENF2nR1efGWSKwnfG5RawlkaQDpRtZTm
+M64TIsv/r7cyFO4nSjs1jLdXYdz5q3a4L0NoabZfbdxVb+CUEHfB0bpulZQtH1Rv
+38e/lIdP7OTTIlZh6OYL6NhxP8So0/sht/4J9mqIGxRFc0/pC8suja+wcIUna0HB
+pXKfXTKpzgis+zmXDL06ASJf5E4A2/m+Hp6b84sfPAwQ766rI65mh50S0Di9E3Pn
+2WcaJc+PILsBmYpgtmgWTR9eV9otfKRUBfzHUHcVgarub/XluEpRlTtZudU5xbFN
+xx/DgMrXLUAPaI60fZ6wA+PTAgMBAAGjggGBMIIBfTAfBgNVHSMEGDAWgBRWc1hk
+lfmSGrASKgRieaFAFYghSTAdBgNVHQ4EFgQUaMASFhgOr872h6YyV6NGUV3LBycw
+DgYDVR0PAQH/BAQDAgGGMBIGA1UdEwEB/wQIMAYBAf8CAQAwHQYDVR0lBBYwFAYI
+KwYBBQUHAwEGCCsGAQUFBwMCMBsGA1UdIAQUMBIwBgYEVR0gADAIBgZngQwBAgEw
+VAYDVR0fBE0wSzBJoEegRYZDaHR0cDovL2NybC5zZWN0aWdvLmNvbS9TZWN0aWdv
+UHVibGljU2VydmVyQXV0aGVudGljYXRpb25Sb290UjQ2LmNybDCBhAYIKwYBBQUH
+AQEEeDB2ME8GCCsGAQUFBzAChkNodHRwOi8vY3J0LnNlY3RpZ28uY29tL1NlY3Rp
+Z29QdWJsaWNTZXJ2ZXJBdXRoZW50aWNhdGlvblJvb3RSNDYucDdjMCMGCCsGAQUF
+BzABhhdodHRwOi8vb2NzcC5zZWN0aWdvLmNvbTANBgkqhkiG9w0BAQwFAAOCAgEA
+YtOC9Fy+TqECFw40IospI92kLGgoSZGPOSQXMBqmsGWZUQ7rux7cj1du6d9rD6C8
+ze1B2eQjkrGkIL/OF1s7vSmgYVafsRoZd/IHUrkoQvX8FZwUsmPu7amgBfaY3g+d
+q1x0jNGKb6I6Bzdl6LgMD9qxp+3i7GQOnd9J8LFSietY6Z4jUBzVoOoz8iAU84OF
+h2HhAuiPw1ai0VnY38RTI+8kepGWVfGxfBWzwH9uIjeooIeaosVFvE8cmYUB4TSH
+5dUyD0jHct2+8ceKEtIoFU/FfHq/mDaVnvcDCZXtIgitdMFQdMZaVehmObyhRdDD
+4NQCs0gaI9AAgFj4L9QtkARzhQLNyRf87Kln+YU0lgCGr9HLg3rGO8q+Y4ppLsOd
+unQZ6ZxPNGIfOApbPVf5hCe58EZwiWdHIMn9lPP6+F404y8NNugbQixBber+x536
+WrZhFZLjEkhp7fFXf9r32rNPfb74X/U90Bdy4lzp3+X1ukh1BuMxA/EEhDoTOS3l
+7ABvc7BYSQubQ2490OcdkIzUh3ZwDrakMVrbaTxUM2p24N6dB+ns2zptWCva6jzW
+r8IWKIMxzxLPv5Kt3ePKcUdvkBU/smqujSczTzzSjIoR5QqQA6lN1ZRSnuHIWCvh
+JEltkYnTAH41QJ6SAWO66GrrUESwN/cgZzL4JLEqz1Y=
+-----END CERTIFICATE-----
+"""
+BOURSE_INTERMEDIATE_SHA256="8c54c334b66ba4e426772af4a3f9136c19a1aec729fdb28c535c07a5a4ef22e0"
+class OfficialRedirect(HTTPRedirectHandler):
+ def redirect_request(self,req,fp,code,msg,headers,newurl):
+  if not official(newurl):raise ValueError("redirection hors source officielle")
+  return super().redirect_request(req,fp,code,msg,headers,newurl)
+def official_opener(u):
+ ctx=ssl.create_default_context()
+ if hasattr(ssl,"VERIFY_X509_PARTIAL_CHAIN"):ctx.verify_flags &= ~ssl.VERIFY_X509_PARTIAL_CHAIN
+ if urlsplit(u).hostname in ("www.casablanca-bourse.com","casablanca-bourse.com"):
+  der=ssl.PEM_cert_to_DER_cert(BOURSE_INTERMEDIATE_PEM.strip())
+  if hashlib.sha256(der).hexdigest()!=BOURSE_INTERMEDIATE_SHA256:raise ValueError("empreinte intermédiaire invalide")
+  ctx.load_verify_locations(cadata=ssl.DER_cert_to_PEM_cert(der))
+ return build_opener(OfficialRedirect(),HTTPSHandler(context=ctx))
+
 def get(u,limit,official_only=False):
- with urlopen(Request(u,headers={'User-Agent':'Mon-Portfolio-TEST/1.0','Accept':'*/*'}),timeout=25,context=ssl.create_default_context()) as r:
+ req=Request(u,headers={'User-Agent':'Mon-Portfolio-TEST/1.0','Accept':'*/*'})
+ opened=official_opener(u).open(req,timeout=25) if official_only else urlopen(req,timeout=25,context=ssl.create_default_context())
+ with opened as r:
   if official_only and not official(r.geturl()):raise ValueError('redirection hors source officielle')
   b=r.read(limit+1)
  if len(b)>limit:raise ValueError('document trop volumineux')
@@ -118,7 +173,7 @@ def run():
   s=symbol(issuer)
   if s:central.setdefault(s,[]).extend(rs)
  # Ensure fresh discovery and cover all nine issuers; retry errors on future runs.
- active=sorted(targets,key=lambda d:(d['url'] not in old,old.get(d['url'],{}).get('status')!='read',d.get('published_on','') or d.get('period_hint','')),reverse=True)
+ active=sorted(targets,key=lambda d:(d['url'] not in old,old.get(d['url'],{}).get('status')!='read', bool(d.get('seed') or 'comptes consolidés' in d['title']), 'ammc.ma' in urlsplit(d['url']).netloc,d.get('published_on','') or d.get('period_hint','')),reverse=True)
  pending=[]
  for sym in ALIASES:
   ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read')]
@@ -145,6 +200,7 @@ def test():
  assert x[0]['field']=='revenue' and x[0]['values']==[244911,272404] and x[1]['field']=='gross_operating_surplus'
  assert page_unit('En KMAD et MDH') is None
  assert symbol('Marsa Maroc - résultats')=='MSA'
+ official_opener('https://www.casablanca-bourse.com/sites/default/files/a.pdf')
  print('J37 tests: extraction, unités, périmètre, URL, symboles OK')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--test',action='store_true');a=p.parse_args();test() if a.test else run()
