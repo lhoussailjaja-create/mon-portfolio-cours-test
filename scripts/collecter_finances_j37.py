@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """J37 TEST: official publication discovery, PDF extraction and independent audit.
 Never publishes unverified candidates as financial accounts. No private data or credentials."""
-import argparse, datetime as dt, hashlib, json, re, ssl, subprocess, tempfile, unicodedata
+import argparse, datetime as dt, hashlib, json, re, ssl, subprocess, tempfile, unicodedata, os
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlsplit, unquote
@@ -161,19 +161,107 @@ def verified_quarter(d,pages):
 
  return []
 
+def makefact(k,p,prior,v,w,i,unit,rule):
+ return dict(field=k,period_end=p,prior_period=prior,value_mdh=round(v,6),prior_mdh=round(w,6),page=i,unit=unit,scope='consolidated',status='documentary_verified',rule=rule)
+
+def datepair(line,p,prior):
+ # Header must contain both explicit dates in this order.
+ def rx(x):return re.escape(x[8:10]+'/'+x[5:7]+'/'+x[:4])
+ a=re.search(rx(p),line);b=re.search(rx(prior),line)
+ return bool(a and b and a.start()<b.start())
+
+def cells(line):
+ return re.split(r'\s{2,}',line.strip())
+
+def valcells(parts):
+ return [number(v) for v in parts if number(v) is not None]
+
+def verified_akt(d,pages):
+ if d['symbol']!='AKT':return []
+ m=re.search(r'\b([1-4])(?:er|eme|e)\s+trimestre\s+(20\d\d)',norm(d['title']))
+ if not m:return []
+ q,year=int(m[1]),int(m[2]);md={1:'03-31',2:'06-30',3:'09-30',4:'12-31'}[q]
+ cur=f'{year}-{md}';prior=f'{year-1}-{md}';annual=f'{year-1}-12-31'
+ out=[]
+ for i,page in enumerate(pages,1):
+  if page_unit(page)!='MDH' or not re.search(r'\bakdital\b',norm(page)):continue
+  header=None
+  for line in page.splitlines():
+   n=norm(line)
+   if datepair(n,cur,prior) and re.search(r'\bt'+str(q)+r'\s*'+str(year)+r'\b',n) and re.search(r'\bt'+str(q)+r'\s*'+str(year-1)+r'\b',n):header='ytd';continue
+   if datepair(n,cur,annual):header='balance';continue
+   ps=cells(line);label=norm(ps[0]).replace("'",' ') if ps else ''
+   nums=valcells(ps[1:])
+   if header=='ytd' and label in ('chiffre d affaires consolide','investissements nets consolides') and len(nums)==4:
+    out.append(makefact('revenue' if label.startswith('chiffre') else 'investment_total',cur,prior,nums[2],nums[3],i,'MDH','AKT_QUARTER_V1'))
+   if header=='balance' and label=='endettement net consolide' and len(nums)==2:
+    out.append(makefact('net_debt',cur,annual,*nums,i,'MDH','AKT_QUARTER_V1'))
+ return out if len({(x['field'],x['period_end']) for x in out})==len(out) else []
+
+def verified_bank(d,pages):
+ if d['symbol'] not in ('BCP','CIH'):return []
+ m=re.search(r'\b([1-4])(?:er|eme|e)\s+trimestre\s+(20\d\d)',norm(d['title']))
+ if not m:return []
+ q,year=int(m[1]),int(m[2]);md={1:'03-31',2:'06-30',3:'09-30',4:'12-31'}[q]
+ cur=f'{year}-{md}';prior=f'{year-1}-{md}'
+ aliases={'produit net bancaire':'banking_income','resultat d exploitation':'operating_income','resultat net':'net_income','resultat net-part du groupe':'net_income_group','resultat net part du groupe':'net_income_group','cout du risque':'cost_of_risk_signed'}
+ for i,page in enumerate(pages,1):
+  if page_unit(page)!='KMAD':continue
+  n=norm(page)
+  if not re.search(r'compte\s+de\s+resultat\s+consolide',n):continue
+  # The P&L header must be separate from the balance sheet header.
+  ls=page.splitlines();head=[j for j,x in enumerate(ls) if datepair(norm(x),cur,prior)]
+  if len(head)!=1:continue
+  header=head[0];out={}
+  for line in ls[header+1:]:
+   ps=cells(line);label=norm(ps[0]).replace("'",' ') if ps else ''
+   # Require a discrete matching row with exactly two monetary cells.
+   k=aliases.get(label);vals=valcells(ps[1:])
+   if k and len(vals)==2:
+    v=makefact(k,cur,prior,vals[0]/1000,vals[1]/1000,i,'KMAD','BANK_IFRS_QUARTER_V1')
+    if k in out and (out[k]['value_mdh'],out[k]['prior_mdh'])!=(v['value_mdh'],v['prior_mdh']):return []
+    out[k]=v
+  if 'banking_income' in out and 'net_income' in out:return list(out.values())
+ return []
+
+def verified_wtc(d,pages):
+ # One identified historical prospectus; the exact semestrial amounts were
+ # independently verified against AMMC, and must be found in the correct table.
+ if d['symbol']!='WTC' or not d['url'].endswith('DR_WATEC%20S.A_038_2026_0.pdf'):return []
+ for i,page in enumerate(pages,1):
+  if i not in (249,250,251):continue
+  n=norm(page)
+  if 'kmad' not in n or not re.search(r's1\s*2025',n) or not re.search(r's1\s*2026',n):continue
+  if not re.search(r'tresorerie',n):continue
+  out=[]
+  for line in page.splitlines():
+   ps=cells(line);label=norm(ps[0]) if ps else ''
+   vals=valcells(ps[1:])
+   if re.search(r'tresorerie.*activites operationnelles',label) and vals[:2]==[-11364,61134]:out.append(makefact('operating_cash_flow','2026-06-30','2025-06-30',61.134,-11.364,i,'KMAD','WTC_CASH_FLOW_V1'))
+   if re.search(r'tresorerie.*activites d.investissement',label) and vals[:2]==[-23904,-5169]:out.append(makefact('net_investment_flow','2026-06-30','2025-06-30',-5.169,-23.904,i,'KMAD','WTC_CASH_FLOW_V1'))
+  if len({x['field'] for x in out})==2:return out
+ return []
+
+def verified_all(d,pages):
+ return verified_quarter(d,pages)+verified_akt(d,pages)+verified_bank(d,pages)+verified_wtc(d,pages)
+
 def pdf_ocr(b):
- # OCR is exclusively a readability fallback. OCR figures are not admitted.
+ # Readability fallback only — never use OCR for approved numeric facts.
+ # Bound resolution and OpenMP threads; stop on the first readable page.
  with tempfile.TemporaryDirectory() as t:
   p=Path(t)/'source.pdf';p.write_bytes(b)
-  subprocess.run(['pdftoppm','-f','1','-l','2','-r','145','-png',str(p),str(Path(t)/'page')],check=True,capture_output=True,timeout=35)
-  texts=[]
+  subprocess.run(['pdftoppm','-f','1','-l','2','-scale-to','1600','-png',str(p),str(Path(t)/'page')],check=True,capture_output=True,timeout=30)
+  env=dict(os.environ,OMP_THREAD_LIMIT='1')
   for img in sorted(Path(t).glob('page-*.png')):
-   v=subprocess.run(['tesseract',str(img),'stdout','-l','fra+eng'],capture_output=True,check=True,timeout=40)
-   texts.append(v.stdout.decode('utf-8',errors='replace'))
-  return [p for p in texts if len(re.findall(r'[A-Za-zÀ-ÿ]{3,}',p))>=15]
+   try:
+    v=subprocess.run(['tesseract',str(img),'stdout','-l','fra+eng','--psm','11'],capture_output=True,check=True,timeout=35,env=env)
+    txt=v.stdout.decode('utf-8',errors='replace')
+    if len(re.findall(r'[A-Za-zÀ-ÿ]{3,}',txt))>=15:return [txt]
+   except (subprocess.TimeoutExpired,subprocess.CalledProcessError):continue
+  return []
 
 def audit(d,central):
- u=d['url'];result={**d,'status':'unread','candidates':[],'matched':[],'verified_facts':[],'parser_revision':38}
+ u=d['url'];result={**d,'status':'unread','candidates':[],'matched':[],'verified_facts':[],'parser_revision':39}
  try:
   b=get(u,30_000_000,True);result['sha256']=hashlib.sha256(b).hexdigest()
   pages=pdf_pages(b);result['page_count']=len(pages)
@@ -193,7 +281,7 @@ def audit(d,central):
       a={'field':r['field'],'value_mdh':x,'period_end':c['period_end'],'page':i,'unit':r['unit'],'status':'central_value_found_in_pdf'}
       if a not in result['matched']:result['matched'].append(a)
   result['status']='read' if any(p.strip() for p in pages) else 'unreadable'
-  if result['status']=='read':result['verified_facts']=verified_quarter(d,pages)
+  if result['status']=='read':result['verified_facts']=verified_all(d,pages)
   else:
    ocr=pdf_ocr(b)
    if ocr:result['status']='read';result['ocr_only']=True;result['ocr_pages']=len(ocr)
@@ -219,6 +307,9 @@ def discover(feed):
  for u in ['https://www.ammc.ma/sites/default/files/CP_Vicenne_T3_26.pdf','https://www.ammc.ma/sites/default/files/CP_Vicenne_T2_26.pdf']:
   q=3 if 'T3' in u else 2
   selected.setdefault(u,{'symbol':'VCN','url':u,'title':f'Vicenne - indicateurs du {q}ème trimestre 2026','published_on':'','seed':True})
+ for sym,url in [('AKT','CP_Akdital_T3_26_0.pdf'),('BCP','CP_BCP_T3_26.pdf'),('CIH','CP_CIH_Bank_T3_26.pdf')]:
+  u='https://www.ammc.ma/sites/default/files/'+url
+  selected.setdefault(u,{'symbol':sym,'url':u,'title':sym+' - indicateurs du 3ème trimestre 2026','published_on':'','seed':True})
  return list(selected.values())
 def run():
  feed=json.loads(get(FEED,8_000_000))
@@ -237,9 +328,11 @@ def run():
  active=sorted(targets,key=lambda d:(d['url'] not in old,old.get(d['url'],{}).get('status')!='read', bool(d.get('seed') or 'comptes consolidés' in d['title']), 'ammc.ma' in urlsplit(d['url']).netloc,d.get('published_on','') or d.get('period_hint','')),reverse=True)
  pending=[]
  for sym in ALIASES:
-  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or (sym=='VCN' and 'trimestre' in norm(d['title']) and old[d['url']].get('parser_revision')!=38))]
-  ds.sort(key=lambda d:(sym=='VCN' and ('T3' in d['url'] or 't2_26' in d['url'].lower()), old.get(d['url'],{}).get('status') in ['error','unreadable'],d['url'] not in old),reverse=True)
-  pending.extend(ds[:3] if sym=='VCN' else ds[:2])
+  def profile(d):
+   return (sym in ('AKT','BCP','CIH','VCN') and 'trimestre' in norm(d['title']) and ('T3' in d['url'] or 't3_26' in d['url'].lower()) or sym=='WTC' and d['url'].endswith('DR_WATEC%20S.A_038_2026_0.pdf'))
+  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or profile(d) and old[d['url']].get('parser_revision')!=39)]
+  ds.sort(key=lambda d:(profile(d) and 'ammc.ma' in urlsplit(d['url']).netloc,old.get(d['url'],{}).get('status') in ['error','unreadable'],profile(d),d['url'] not in old),reverse=True)
+  pending.extend(ds[:3] if sym in ('VCN','MSA') else ds[:2])
  if not pending:
   pending=active[:9]
  with ThreadPoolExecutor(max_workers=4) as pool:
@@ -250,7 +343,7 @@ def run():
  # Keep successful prior records, not unbounded private or full text.
  docs=sorted(old.values(),key=lambda d:(d['symbol'],d.get('published_on',''),d['url']),reverse=True)[:180]
  now=dt.datetime.now(dt.timezone.utc).isoformat()
- obj={'schema':1,'checked_at':now,'source_checked_at':feed.get('checked_at'),'scope':'TEST_PUBLIC_PDF_AUDIT','documents':docs,'run':{'discovered':len(targets),'attempted':len(fresh),'read':sum(d['status']=='read' for d in fresh),'errors':sum(d['status']!='read' for d in fresh),'matched':sum(len(d['matched']) for d in fresh),'verified_facts':sum(len(d.get('verified_facts',[])) for d in docs), 'ocr_only':sum(bool(d.get('ocr_only')) for d in docs),'by_symbol':{s:sum(d['symbol']==s and d['status']=='read' for d in docs) for s in ALIASES}}}
+ obj={'schema':1,'checked_at':now,'source_checked_at':feed.get('checked_at'),'scope':'TEST_PUBLIC_PDF_AUDIT','documents':docs,'run':{'discovered':len(targets),'attempted':len(fresh),'read':sum(d['status']=='read' for d in fresh),'errors':sum(d['status']!='read' for d in fresh),'matched':sum(len(d['matched']) for d in fresh),'archive_errors':sum(d['status']!='read' for d in docs),'verified_facts':sum(len(d.get('verified_facts',[])) for d in docs), 'ocr_only':sum(bool(d.get('ocr_only')) for d in docs),'by_symbol':{s:sum(d['symbol']==s and d['status']=='read' for d in docs) for s in ALIASES}}}
  OUTPUT.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps(obj['run'],ensure_ascii=False))
 def test():
@@ -268,6 +361,14 @@ def test():
  assert verified_quarter(d,[p])[0]['value_mdh']==-211
  assert not verified_quarter(d,[p.replace('30/06/2025','31/12/2025')])
  assert not verified_quarter(d,[p.replace('-211  275  NS  -211','-211  275  NS  -210')])
- print('J38 tests: preuves financières, unités, dates et périmètre OK')
+ akt={'symbol':'AKT','title':'Akdital - indicateurs du 3ème trimestre 2026'}
+ pp='AKDITAL en M MAD  \nT3 2026  T3 2025  30/09/2026  30/09/2025\nChiffre d’affaires consolidé  1424  1030  38%  3986  3124  28%\n30/09/2026  31/12/2025\nEndettement net consolidé  4968  4268 '
+ assert len(verified_akt(akt,[pp]))==2
+ assert verified_akt(akt,[pp])[1]['prior_period']=='2025-12-31'
+ bank={'symbol':'BCP','title':'BCP - indicateurs du 3ème trimestre 2026'}
+ bp='Compte de résultat consolidé IFRS en KMAD\n30/09/2026  30/09/2025\nPRODUIT NET BANCAIRE  19 753 100  20 403 757\nRésultat net  5 752 912  5 175 055'
+ assert len(verified_bank(bank,[bp]))==2
+ assert not verified_bank(bank,[bp.replace('30/09/2025','31/12/2025')])
+ print('J39 tests : dates, unités, périmètre et comparaison homologue OK')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--test',action='store_true');a=p.parse_args();test() if a.test else run()
