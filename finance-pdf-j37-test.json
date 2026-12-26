@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T21:31:27.142880+00:00",
+  "checked_at": "2026-12-26T21:38:35.192839+00:00",
   "source_checked_at": "2026-12-25T22:02:06+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
@@ -1147,6 +1147,57 @@
         }
       ],
       "matched": [],
+      "verified_facts": [
+        {
+          "field": "revenue",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-06-30",
+          "value_mdh": 8627.94,
+          "prior_mdh": 7543.58,
+          "page": 11,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "TMA_CPC_V1"
+        },
+        {
+          "field": "operating_income",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-06-30",
+          "value_mdh": 435.138,
+          "prior_mdh": 569.961,
+          "page": 11,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "TMA_CPC_V1"
+        },
+        {
+          "field": "net_income",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-06-30",
+          "value_mdh": 284.955,
+          "prior_mdh": 324.273,
+          "page": 11,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "TMA_CPC_V1"
+        },
+        {
+          "field": "net_income_group",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-06-30",
+          "value_mdh": 284.955,
+          "prior_mdh": 324.273,
+          "page": 11,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "TMA_CPC_V1"
+        }
+      ],
+      "parser_revision": 40,
       "sha256": "0b329761e6d11b0e92eae290f12df85969dc5e3fe1385a0ddf4ba35a0c798d40",
       "page_count": 19
     },
@@ -1222,6 +1273,45 @@
         }
       ],
       "matched": [],
+      "verified_facts": [
+        {
+          "field": "revenue",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-06-30",
+          "value_mdh": 3214.272,
+          "prior_mdh": 2842.363,
+          "page": 4,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "MSA_CPC_V1"
+        },
+        {
+          "field": "operating_income",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-06-30",
+          "value_mdh": 1570.706,
+          "prior_mdh": 1288.754,
+          "page": 4,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "MSA_CPC_V1"
+        },
+        {
+          "field": "net_income_group",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-06-30",
+          "value_mdh": 869.475,
+          "prior_mdh": 773.12,
+          "page": 4,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "MSA_CPC_V1"
+        }
+      ],
+      "parser_revision": 40,
       "sha256": "7462fd671abeb79b3ceb87945962f17f940333de5cc5185ea390276af2aa56ad",
       "page_count": 5
     },
@@ -1328,8 +1418,45 @@
         }
       ],
       "matched": [],
-      "verified_facts": [],
-      "parser_revision": 38,
+      "verified_facts": [
+        {
+          "field": "revenue",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 2047.6,
+          "prior_mdh": 1305.6,
+          "page": 1,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "LPH_REPORTED_V1"
+        },
+        {
+          "field": "investment_total",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 474.6,
+          "prior_mdh": 99.7,
+          "page": 1,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "LPH_REPORTED_V1"
+        },
+        {
+          "field": "net_debt",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-12-31",
+          "value_mdh": 1465.7,
+          "prior_mdh": 836.3,
+          "page": 1,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "LPH_REPORTED_V1"
+        }
+      ],
+      "parser_revision": 40,
       "sha256": "7e6135987a82386fb848ad8bf9b3c6ded705fa7746a1738b10f4300e1b339480",
       "page_count": 2
     },
@@ -1369,6 +1496,45 @@
         }
       ],
       "matched": [],
+      "verified_facts": [
+        {
+          "field": "revenue",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 2047.6,
+          "prior_mdh": 1305.6,
+          "page": 1,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "LPH_REPORTED_V1"
+        },
+        {
+          "field": "investment_total",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 474.6,
+          "prior_mdh": 99.7,
+          "page": 1,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "LPH_REPORTED_V1"
+        },
+        {
+          "field": "net_debt",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-12-31",
+          "value_mdh": 1465.7,
+          "prior_mdh": 836.3,
+          "page": 1,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "LPH_REPORTED_V1"
+        }
+      ],
+      "parser_revision": 40,
       "sha256": "7e6135987a82386fb848ad8bf9b3c6ded705fa7746a1738b10f4300e1b339480",
       "page_count": 2
     },
@@ -2241,6 +2407,8 @@
       "status": "read",
       "candidates": [],
       "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
       "sha256": "2570d5149be3766c94d011a3225bc3df9e0fd1dbf6aee39fd4ec4f5b486b6ce2",
       "page_count": 2
     },
@@ -2820,6 +2988,69 @@
           "status": "central_value_found_in_pdf"
         }
       ],
+      "verified_facts": [
+        {
+          "field": "revenue",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-06-30",
+          "value_mdh": 19009.0,
+          "prior_mdh": 18041.0,
+          "page": 11,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "IAM_REPORTED_V1"
+        },
+        {
+          "field": "ebitda",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-06-30",
+          "value_mdh": 9543.0,
+          "prior_mdh": 9082.0,
+          "page": 11,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "IAM_REPORTED_V1"
+        },
+        {
+          "field": "net_income_group",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-06-30",
+          "value_mdh": 2482.0,
+          "prior_mdh": 4117.0,
+          "page": 11,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "IAM_REPORTED_V1"
+        },
+        {
+          "field": "operating_cash_flow",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-06-30",
+          "value_mdh": 4605.0,
+          "prior_mdh": 4433.0,
+          "page": 11,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "IAM_REPORTED_V1"
+        },
+        {
+          "field": "net_debt",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-06-30",
+          "value_mdh": 18194.0,
+          "prior_mdh": 17624.0,
+          "page": 11,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "IAM_REPORTED_V1"
+        }
+      ],
+      "parser_revision": 40,
       "sha256": "4725a0af572837af7bf175881e4cd2403bf3f5a4b660b0dddb94fe1468591965",
       "page_count": 51
     },
@@ -2909,8 +3140,69 @@
         }
       ],
       "matched": [],
-      "verified_facts": [],
-      "parser_revision": 39,
+      "verified_facts": [
+        {
+          "field": "banking_income",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 4312.095,
+          "prior_mdh": 4040.921,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_IFRS_V1"
+        },
+        {
+          "field": "cost_of_risk_signed",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": -907.054,
+          "prior_mdh": -818.042,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_IFRS_V1"
+        },
+        {
+          "field": "operating_income",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 1534.197,
+          "prior_mdh": 1490.6,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_IFRS_V1"
+        },
+        {
+          "field": "net_income",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 1059.158,
+          "prior_mdh": 954.831,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_IFRS_V1"
+        },
+        {
+          "field": "net_income_group",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 941.515,
+          "prior_mdh": 862.256,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_IFRS_V1"
+        }
+      ],
+      "parser_revision": 40,
       "sha256": "5eb795783457ae62a16ad64336c1bfb9127490bc26ff5ebcac3c020291c620da",
       "page_count": 5
     },
@@ -3214,8 +3506,69 @@
         }
       ],
       "matched": [],
-      "verified_facts": [],
-      "parser_revision": 39,
+      "verified_facts": [
+        {
+          "field": "banking_income",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 4312.095,
+          "prior_mdh": 4040.921,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_IFRS_V1"
+        },
+        {
+          "field": "cost_of_risk_signed",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": -907.054,
+          "prior_mdh": -818.042,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_IFRS_V1"
+        },
+        {
+          "field": "operating_income",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 1534.197,
+          "prior_mdh": 1490.6,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_IFRS_V1"
+        },
+        {
+          "field": "net_income",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 1059.158,
+          "prior_mdh": 954.831,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_IFRS_V1"
+        },
+        {
+          "field": "net_income_group",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 941.515,
+          "prior_mdh": 862.256,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_IFRS_V1"
+        }
+      ],
+      "parser_revision": 40,
       "sha256": "5eb795783457ae62a16ad64336c1bfb9127490bc26ff5ebcac3c020291c620da",
       "page_count": 5
     },
@@ -4425,12 +4778,12 @@
   ],
   "run": {
     "discovered": 47,
-    "attempted": 11,
-    "read": 11,
+    "attempted": 8,
+    "read": 8,
     "errors": 0,
-    "matched": 0,
+    "matched": 4,
     "archive_errors": 0,
-    "verified_facts": 21,
+    "verified_facts": 49,
     "ocr_only": 4,
     "by_symbol": {
       "AKT": 5,
