@@ -191,7 +191,8 @@ def parse_studies(document, day):
     in_actions = False
     official_total = None
     market_header = False
-    for line in document.splitlines():
+    transaction_pages = [page for page in document.split('\f') if 'PHYSIONOMIE DES TRANSACTIONS' in normalized(page)]
+    for line in '\n'.join(transaction_pages).splitlines():
         cs = columns(line)
         if not cs:
             continue
@@ -272,7 +273,7 @@ def main():
             last=attempts.get(key,{})
             if day.weekday()>=5 or key in manifest or last.get("status")=="absent":
                 continue
-            if last.get("checked") and today.isoformat()<=last.get("checked"):
+            if last.get("revision")==2 and last.get("checked") and today.isoformat()<=last.get("checked"):
                 continue
             missing.append(day)
             if len(missing)>=8: break
@@ -297,11 +298,11 @@ def main():
             print(f"{key}: {manifest[key]}, volume {data['central_volume_total']}")
         except HTTPError as error:
             if args.date: raise
-            attempts[key]={"status":"absent" if error.code in (404,410) else "error","checked":today.isoformat(),"detail":str(error)[:160]}
+            attempts[key]={"status":"absent" if error.code in (404,410) else "error","checked":today.isoformat(),"revision":2,"detail":str(error)[:160]}
             print(f"{key}: {attempts[key]}")
         except Exception as error:
             if args.date: raise
-            attempts[key]={"status":"error","checked":today.isoformat(),"detail":str(error)[:250]}
+            attempts[key]={"status":"error","checked":today.isoformat(),"revision":2,"detail":str(error)[:250]}
             print(f"{key}: {attempts[key]}")
     attempts_path.write_text(json.dumps(attempts,indent=2,sort_keys=True)+"\n")
     MANIFEST.write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
