@@ -202,7 +202,7 @@ def parse_studies(document, day):
             in_central = True
             in_actions = False
             continue
-        if label.startswith("MARCHE") and label != "MARCHE CENTRAL":
+        if (label.startswith("MARCHE") and label != "MARCHE CENTRAL") or label in ("TRANSFERTS","TOTAL GENERAL","OFFRES PUBLIQUES","INTRODUCTIONS","OPERATIONS SUR TITRES","APPORTS"):
             in_central = in_actions = False
             continue
         if in_central and label == "ACTIONS" and len(cs)>=4:
@@ -273,7 +273,7 @@ def main():
             last=attempts.get(key,{})
             if day.weekday()>=5 or key in manifest or last.get("status")=="absent":
                 continue
-            if last.get("revision")==2 and last.get("checked") and today.isoformat()<=last.get("checked"):
+            if last.get("revision")==3 and last.get("checked") and today.isoformat()<=last.get("checked"):
                 continue
             missing.append(day)
             if len(missing)>=8: break
@@ -298,11 +298,11 @@ def main():
             print(f"{key}: {manifest[key]}, volume {data['central_volume_total']}")
         except HTTPError as error:
             if args.date: raise
-            attempts[key]={"status":"absent" if error.code in (404,410) else "error","checked":today.isoformat(),"revision":2,"detail":str(error)[:160]}
+            attempts[key]={"status":"absent" if error.code in (404,410) else "error","checked":today.isoformat(),"revision":3,"detail":str(error)[:160]}
             print(f"{key}: {attempts[key]}")
         except Exception as error:
             if args.date: raise
-            attempts[key]={"status":"error","checked":today.isoformat(),"revision":2,"detail":str(error)[:250]}
+            attempts[key]={"status":"error","checked":today.isoformat(),"revision":3,"detail":str(error)[:250]}
             print(f"{key}: {attempts[key]}")
     attempts_path.write_text(json.dumps(attempts,indent=2,sort_keys=True)+"\n")
     MANIFEST.write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
