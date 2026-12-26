@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T21:24:56.226154+00:00",
+  "checked_at": "2026-12-26T21:31:27.142880+00:00",
   "source_checked_at": "2026-12-25T22:02:06+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
@@ -791,6 +791,33 @@
         }
       ],
       "matched": [],
+      "verified_facts": [
+        {
+          "field": "operating_cash_flow",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-06-30",
+          "value_mdh": 61.134,
+          "prior_mdh": -11.364,
+          "page": 250,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "WTC_CASH_FLOW_V1"
+        },
+        {
+          "field": "net_investment_flow",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-06-30",
+          "value_mdh": -5.169,
+          "prior_mdh": -23.904,
+          "page": 250,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "WTC_CASH_FLOW_V1"
+        }
+      ],
+      "parser_revision": 39,
       "sha256": "aa52902437fe4538f50b630aa8ec5021588e11502c3af9e31305712c00029383",
       "page_count": 268
     },
@@ -991,7 +1018,7 @@
           "rule": "VCN_QUARTER_TABLE_V1"
         }
       ],
-      "parser_revision": 38,
+      "parser_revision": 39,
       "sha256": "325b46b41094c408d312e54f9b8bc5545f63bd397b768b37cdc3215b32d00e9b",
       "page_count": 2
     },
@@ -1054,14 +1081,15 @@
       "url": "https://www.ammc.ma/sites/default/files/CP_Total_T3_26.pdf",
       "title": "TotalEnergies Marketing Maroc - CP relatif aux indicateurs du 3ème trimestre 2026",
       "published_on": "2026-11-30",
-      "status": "error",
+      "status": "read",
       "candidates": [],
       "matched": [],
       "verified_facts": [],
-      "parser_revision": 38,
+      "parser_revision": 39,
       "sha256": "5d69b19014971a8bab0735ea0d4e75e0910f7ca52815886398d1c0155cc5456b",
       "page_count": 2,
-      "error": "Command '['tesseract', '/tmp/tmpkb_eg651/page-1.png', 'stdout', '-l', 'fra+eng']' timed out after 40 seconds"
+      "ocr_only": true,
+      "ocr_pages": 1
     },
     {
       "symbol": "TMA",
@@ -1127,28 +1155,30 @@
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/cp_marsa_maroc_t3_26.pdf",
       "title": "Marsa Maroc - CP relatif aux indicateurs du 3ème trimestre 2026",
       "published_on": "2026-11-26",
-      "status": "error",
+      "status": "read",
       "candidates": [],
       "matched": [],
       "verified_facts": [],
-      "parser_revision": 38,
+      "parser_revision": 39,
       "sha256": "abf388fbce83368002fcc64d16c003e0e707eac55c9eae03f861fc6bcca2c912",
       "page_count": 2,
-      "error": "Command '['tesseract', '/tmp/tmp_kit92mj/page-1.png', 'stdout', '-l', 'fra+eng']' timed out after 40 seconds"
+      "ocr_only": true,
+      "ocr_pages": 1
     },
     {
       "symbol": "MSA",
       "url": "https://www.ammc.ma/sites/default/files/CP_Marsa_Maroc_T3_26.pdf",
       "title": "Marsa Maroc - CP relatif aux indicateurs du 3ème trimestre 2026",
       "published_on": "2026-11-26",
-      "status": "error",
+      "status": "read",
       "candidates": [],
       "matched": [],
       "verified_facts": [],
-      "parser_revision": 38,
+      "parser_revision": 39,
       "sha256": "abf388fbce83368002fcc64d16c003e0e707eac55c9eae03f861fc6bcca2c912",
       "page_count": 2,
-      "error": "Command '['tesseract', '/tmp/tmp553yps5d/page-1.png', 'stdout', '-l', 'fra+eng']' timed out after 40 seconds"
+      "ocr_only": true,
+      "ocr_pages": 1
     },
     {
       "symbol": "MSA",
@@ -2880,7 +2910,7 @@
       ],
       "matched": [],
       "verified_facts": [],
-      "parser_revision": 38,
+      "parser_revision": 39,
       "sha256": "5eb795783457ae62a16ad64336c1bfb9127490bc26ff5ebcac3c020291c620da",
       "page_count": 5
     },
@@ -3096,6 +3126,98 @@
       "matched": [],
       "sha256": "47a9dce09225426479bb48ae2e5a335ce015fd52ee222418f6adb4aa0ceb7bce",
       "page_count": 2
+    },
+    {
+      "symbol": "CIH",
+      "url": "https://www.ammc.ma/sites/default/files/CP_CIH_Bank_T3_26.pdf",
+      "title": "CIH - indicateurs du 3ème trimestre 2026",
+      "published_on": "",
+      "seed": true,
+      "status": "read",
+      "candidates": [
+        {
+          "field": "equity",
+          "values": [
+            12198116.0,
+            10731487.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Capitaux propres                                                                      12 198 116              10 731 487",
+          "page": 3
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            4312095.0,
+            4040921.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "PRODUIT NET BANCAIRE                                                           4 312 095       4 040 921",
+          "page": 3
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            1534197.0,
+            1490600.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RESULTAT D'EXPLOITATION                                                        1 534 197       1 490 600         Casablanca, le 24 novembre 2026",
+          "page": 3
+        },
+        {
+          "field": "net_income",
+          "values": [
+            1059158.0,
+            954831.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RESULTAT NET                                                                   1 059 158        954 831",
+          "page": 3
+        },
+        {
+          "field": "net_income_group",
+          "values": [
+            941515.0,
+            862256.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RESULTAT NET PART DU GROUPE                                                     941 515         862 256",
+          "page": 3
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            3307528.0,
+            3219510.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "PRODUIT NET BANCAIRE                                                              3 307 528               3 219 510",
+          "page": 4
+        },
+        {
+          "field": "net_income",
+          "values": [
+            884193.0,
+            810439.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "RÉSULTAT NET DE L'EXERCICE                                                          884 193                 810 439",
+          "page": 4
+        }
+      ],
+      "matched": [],
+      "verified_facts": [],
+      "parser_revision": 39,
+      "sha256": "5eb795783457ae62a16ad64336c1bfb9127490bc26ff5ebcac3c020291c620da",
+      "page_count": 5
     },
     {
       "symbol": "CIH",
@@ -3362,6 +3484,69 @@
         }
       ],
       "matched": [],
+      "verified_facts": [
+        {
+          "field": "banking_income",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 19753.1,
+          "prior_mdh": 20403.757,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BANK_IFRS_QUARTER_V1"
+        },
+        {
+          "field": "cost_of_risk_signed",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": -1376.165,
+          "prior_mdh": -3568.948,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BANK_IFRS_QUARTER_V1"
+        },
+        {
+          "field": "operating_income",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 9412.165,
+          "prior_mdh": 8337.742,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BANK_IFRS_QUARTER_V1"
+        },
+        {
+          "field": "net_income",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 5752.912,
+          "prior_mdh": 5175.055,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BANK_IFRS_QUARTER_V1"
+        },
+        {
+          "field": "net_income_group",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 4837.535,
+          "prior_mdh": 4287.243,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BANK_IFRS_QUARTER_V1"
+        }
+      ],
+      "parser_revision": 39,
       "sha256": "4c0a90778940d4f0635aa37d6c2fd41d74e18706c0984280db3ce82c9edd0a01",
       "page_count": 5
     },
@@ -3598,6 +3783,148 @@
       "matched": [],
       "sha256": "ddb3aed024e74a505cf10e5b0077cf856035a9c15c34eaed6ba8c1df43c0deb5",
       "page_count": 3
+    },
+    {
+      "symbol": "BCP",
+      "url": "https://www.ammc.ma/sites/default/files/CP_BCP_T3_26.pdf",
+      "title": "BCP - indicateurs du 3ème trimestre 2026",
+      "published_on": "",
+      "seed": true,
+      "status": "read",
+      "candidates": [
+        {
+          "field": "banking_income",
+          "values": [
+            19753100.0,
+            20403757.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "PRODUIT NET BANCAIRE                                                                                                                                                                          19 753 100                  20 403 757",
+          "page": 3
+        },
+        {
+          "field": "cost_of_risk",
+          "values": [
+            -1376165.0,
+            -3568948.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Coût du risque                                                                                                                                                                                 -1 376 165                  -3 568 948",
+          "page": 3
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            9412165.0,
+            8337742.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RÉSULTAT D'EXPLOITATION                                                                                                                                                                         9 412 165                   8 337 742",
+          "page": 3
+        },
+        {
+          "field": "net_income",
+          "values": [
+            5752912.0,
+            5175055.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RÉSULTAT NET                                                                                                                                                                                   5 752 912                    5 175 055",
+          "page": 3
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            7219376.0,
+            9409183.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "PRODUIT NET BANCAIRE                                                                                                                                                                       7 219 376                   9 409 183",
+          "page": 4
+        },
+        {
+          "field": "net_income",
+          "values": [
+            3976490.0,
+            3643303.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "RESULTAT NET DE L'EXERCICE                                                                                                                                                                3 976 490                    3 643 303",
+          "page": 4
+        }
+      ],
+      "matched": [],
+      "verified_facts": [
+        {
+          "field": "banking_income",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 19753.1,
+          "prior_mdh": 20403.757,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BANK_IFRS_QUARTER_V1"
+        },
+        {
+          "field": "cost_of_risk_signed",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": -1376.165,
+          "prior_mdh": -3568.948,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BANK_IFRS_QUARTER_V1"
+        },
+        {
+          "field": "operating_income",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 9412.165,
+          "prior_mdh": 8337.742,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BANK_IFRS_QUARTER_V1"
+        },
+        {
+          "field": "net_income",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 5752.912,
+          "prior_mdh": 5175.055,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BANK_IFRS_QUARTER_V1"
+        },
+        {
+          "field": "net_income_group",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 4837.535,
+          "prior_mdh": 4287.243,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BANK_IFRS_QUARTER_V1"
+        }
+      ],
+      "parser_revision": 39,
+      "sha256": "4c0a90778940d4f0635aa37d6c2fd41d74e18706c0984280db3ce82c9edd0a01",
+      "page_count": 5
     },
     {
       "symbol": "BCP",
@@ -3889,6 +4216,45 @@
         }
       ],
       "matched": [],
+      "verified_facts": [
+        {
+          "field": "revenue",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 3986.0,
+          "prior_mdh": 3124.0,
+          "page": 1,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "AKT_QUARTER_V1"
+        },
+        {
+          "field": "investment_total",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 2122.0,
+          "prior_mdh": 1024.0,
+          "page": 2,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "AKT_QUARTER_V1"
+        },
+        {
+          "field": "net_debt",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-12-31",
+          "value_mdh": 4968.0,
+          "prior_mdh": 4268.0,
+          "page": 2,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "AKT_QUARTER_V1"
+        }
+      ],
+      "parser_revision": 39,
       "sha256": "18ba903cc214e9d3cd9d19cb3916b1b1fd7c8f00cd52a9366b30a274eae0e027",
       "page_count": 3
     },
@@ -3925,6 +4291,45 @@
         }
       ],
       "matched": [],
+      "verified_facts": [
+        {
+          "field": "revenue",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 3986.0,
+          "prior_mdh": 3124.0,
+          "page": 1,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "AKT_QUARTER_V1"
+        },
+        {
+          "field": "investment_total",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 1241.0,
+          "prior_mdh": 1024.0,
+          "page": 2,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "AKT_QUARTER_V1"
+        },
+        {
+          "field": "net_debt",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-12-31",
+          "value_mdh": 4968.0,
+          "prior_mdh": 4268.0,
+          "page": 2,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "AKT_QUARTER_V1"
+        }
+      ],
+      "parser_revision": 39,
       "sha256": "79f9310235d59a222e9713641cb5ac461074a093b82f2592bfc93ea0e2288c46",
       "page_count": 3
     },
@@ -4019,21 +4424,22 @@
     }
   ],
   "run": {
-    "discovered": 45,
+    "discovered": 47,
     "attempted": 11,
-    "read": 8,
-    "errors": 3,
+    "read": 11,
+    "errors": 0,
     "matched": 0,
-    "verified_facts": 3,
-    "ocr_only": 1,
+    "archive_errors": 0,
+    "verified_facts": 21,
+    "ocr_only": 4,
     "by_symbol": {
       "AKT": 5,
-      "BCP": 4,
-      "CIH": 5,
+      "BCP": 5,
+      "CIH": 6,
       "IAM": 3,
       "LPH": 4,
-      "MSA": 3,
-      "TMA": 2,
+      "MSA": 5,
+      "TMA": 3,
       "VCN": 5,
       "WTC": 4
     }
