@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""J37 TEST: official publication discovery, PDF extraction and independent audit.
+Never publishes unverified candidates as financial accounts. No private data or credentials."""
+import argparse, datetime as dt, hashlib, json, re, ssl, subprocess, tempfile, unicodedata
+from pathlib import Path
+from urllib.request import Request, urlopen
+from urllib.parse import urlsplit, unquote
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT=Path(__file__).resolve().parent.parent
+FEED='https://raw.githubusercontent.com/lhoussailjaja-create/mon-portfolio-/main/apercu-portfolio.json'
+OUTPUT=ROOT/'finance-pdf-j37-test.json'
+ALIASES={'AKT':r'\bakdital\b','BCP':r'\bbcp\b|banque centrale populaire','CIH':r'\bcih\b','IAM':r'maroc telecom|itissalat al maghrib','LPH':r'laprophan','MSA':r'marsa maroc|societe d exploitation des ports','TMA':r'totalenergies|total energies|total maroc','VCN':r'vicenne','WTC':r'watec'}
+FIELDS={'revenue':r'chiffre d.affaires(?: consolide)?|revenu(?:s)?(?: consolide)?|revenue','banking_income':r'produit net bancaire(?: consolide)?|pnb(?: consolide)?','net_income':r'resultat net(?: consolide)?(?: de l.exercice| de la periode)?|consolidated net income(?: for the period)?','net_income_group':r'resultat net (?:part du groupe|part groupe|attribuable au groupe)|rnpg|net income attributable to the group','ebitda':r'ebitda','gross_operating_surplus':r'ebe|excedent brut d.exploitation|gross operating surplus','operating_income':r'resultat d.exploitation|resultat operationnel(?: courant)?|operating income','equity':r'capitaux propres(?: consolides)?|total equity','net_debt':r'endettement net(?: consolide)?|dette nette(?: consolidee)?|net debt','operating_cash_flow':r'flux (?:net )?de tresorerie (?:lies|lie) aux activites operationnelles|flux de tresorerie d.exploitation','capex':r'investissements (?:corporels et incorporels|industriels)|capex','cost_of_risk':r'cout du risque(?: consolide)?','solvency':r'ratio (?:global )?de solvabilite','tier1':r'ratio tier 1'}
+def norm(s):
+ return ''.join(c for c in unicodedata.normalize('NFD',s.lower()) if unicodedata.category(c)!='Mn').replace('’',"'")
+def official(u):
+ try:
+  x=urlsplit(u);return x.scheme=='https' and x.netloc in ('www.ammc.ma','www.casablanca-bourse.com','ammc.ma','casablanca-bourse.com') and x.path.startswith('/sites/default/files/') and unquote(x.path).lower().endswith('.pdf') and not x.query
+ except ValueError:return False
+def get(u,limit,official_only=False):
+ with urlopen(Request(u,headers={'User-Agent':'Mon-Portfolio-TEST/1.0','Accept':'*/*'}),timeout=25,context=ssl.create_default_context()) as r:
+  if official_only and not official(r.geturl()):raise ValueError('redirection hors source officielle')
+  b=r.read(limit+1)
+ if len(b)>limit:raise ValueError('document trop volumineux')
+ return b
+def symbol(s):
+ n=norm(s)
+ found=[k for k,v in ALIASES.items() if re.search(v,n)]
+ return found[0] if len(found)==1 else None
+def number(s):
+ s=s.strip().replace('\u202f',' ').replace('\xa0',' ')
+ if not re.fullmatch(r'[-+−]?(?:\d{1,3}(?: \d{3})+|\d+)(?:[,.]\d+)?',s):return None
+ return float(s.replace(' ','').replace('−','-').replace(',','.'))
+def page_unit(page):
+ u=norm(page)
+ # Deliberately refuse mixed units; equity ratios are separate.
+ tokens=set()
+ if re.search(r'\b(?:en\s+)?(?:kmad|k\s*mad|kdh|milliers de dirhams|milliers de dh)\b',u):tokens.add('KMAD')
+ if re.search(r'\b(?:en\s+)?(?:mmad|m\s*mad|mdh|m\s*dh|millions de dirhams|millions de dh|mad million)\b',u):tokens.add('MDH')
+ if re.search(r'\ben\s+(?:mad|dh|dirhams)\b',u):tokens.add('MAD')
+ return next(iter(tokens)) if len(tokens)==1 else None
+def rows(page):
+ unit=page_unit(page)
+ out=[]
+ for line in page.splitlines():
+  if len(line)>400:continue
+  parts=re.split(r'\s{2,}',line.strip())
+  if len(parts)<2:continue
+  lab=norm(parts[0]).strip(' :*')
+  k=next((k for k,v in FIELDS.items() if re.fullmatch(v,lab)),None)
+  if not k:continue
+  vals=[]
+  for x in parts[1:]:
+   n=number(x)
+   if n is not None:vals.append(n)
+   elif re.fullmatch(r'[-–—]|[-+]?\d+(?:[,.]\d+)?\s*%',x.strip()):continue
+   else:break
+  if not vals or len(vals)>6:continue
+  if k in ('solvency','tier1'):continue # unambiguous % rows require a specific banking parser
+  out.append({'field':k,'values':vals,'unit':unit,'scope_hint':'consolidated' if re.search(r'\b(?:consolide|consolides|consolidated)\b',norm(page)) else 'unknown','line':line.strip()[:300]})
+ return out
+def pdf_pages(b):
+ if not b.startswith(b'%PDF-'):raise ValueError('réponse non PDF')
+ with tempfile.TemporaryDirectory() as t:
+  p=Path(t)/'source.pdf';p.write_bytes(b)
+  v=subprocess.run(['pdftotext','-layout','-enc','UTF-8',str(p),'-'],capture_output=True,check=True,timeout=45).stdout.decode('utf-8')
+  return v.split('\f')
+def audit(d,central):
+ u=d['url'];result={**d,'status':'unread','candidates':[],'matched':[]}
+ try:
+  b=get(u,30_000_000,True);result['sha256']=hashlib.sha256(b).hexdigest()
+  pages=pdf_pages(b);result['page_count']=len(pages)
+  # Only exact row labels, no assumptions about order of periods. Candidate values
+  # remain unverified until matched to an already accepted central record.
+  for i,page in enumerate(pages,1):
+   for r in rows(page):
+    rec={**r,'page':i}
+    if len(result['candidates'])<60:result['candidates'].append(rec)
+    if r['unit'] is None or r['scope_hint']!='consolidated':continue
+    factor={'KMAD':.001,'MDH':1,'MAD':.000001}[r['unit']]
+    for c in central:
+     if c.get('scope')!='consolidated' or c.get('unit')!='M DH' or c.get('url','').split('#')[0]!=u.split('#')[0]:continue
+     x=c.get(r['field'])
+     if not isinstance(x,(float,int)) or isinstance(x,bool):continue
+     if sum(abs(v*factor-x)<=max(.000001,abs(x)*1e-7) for v in r['values'])==1:
+      a={'field':r['field'],'value_mdh':x,'period_end':c['period_end'],'page':i,'unit':r['unit'],'status':'central_value_found_in_pdf'}
+      if a not in result['matched']:result['matched'].append(a)
+  result['status']='read' if any(p.strip() for p in pages) else 'unreadable'
+ except Exception as e:result['status']='error';result['error']=str(e)[:160]
+ return result
+def discover(feed):
+ selected={}
+ for x in feed.get('publications',[]):
+  u=x.get('url','');title=x.get('title','');s=symbol(title)
+  if s and official(u) and re.search(r'resultat|indicateur|rapport financier|prospectus|document de reference',norm(title)):
+   selected[u]={'symbol':s,'url':u,'title':title,'published_on':x.get('published_on','')}
+ for issuer,rr in feed.get('corporate_reports',{}).items():
+  s=symbol(issuer)
+  if not s:continue
+  for r in rr:
+   u=r.get('url','').split('#')[0];p=r.get('period_end','')
+   if official(u) and u not in selected:selected[u]={'symbol':s,'url':u,'title':issuer+' - comptes consolidés','published_on':'','period_hint':p}
+ # Explicit public prospectuses not yet represented by the main feed.
+ for s,u,t in [('WTC','https://www.ammc.ma/sites/default/files/DR_WATEC%20S.A_038_2026_0.pdf','Watec – document de référence 2025/S1 2026'),('LPH','https://www.ammc.ma/sites/default/files/R%C3%A9sum%C3%A9_IPO_LPH_EN.pdf','Laprophan – résumé prospectus')]:
+  selected.setdefault(u,{'symbol':s,'url':u,'title':t,'published_on':'2026-12-01' if s=='LPH' else '2026-12-01','seed':True})
+  # The source date for seeds is not inferred.
+  if selected[u].get('seed'):selected[u]['published_on']=''
+ return list(selected.values())
+def run():
+ feed=json.loads(get(FEED,8_000_000))
+ if not isinstance(feed.get('publications'),list) or not isinstance(feed.get('corporate_reports'),dict):raise ValueError('source principale invalide')
+ prior=json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
+ old={d['url']:d for d in prior.get('documents',[])}
+ targets=discover(feed)
+ central={}
+ for issuer,rs in feed['corporate_reports'].items():
+  s=symbol(issuer)
+  if s:central.setdefault(s,[]).extend(rs)
+ # Ensure fresh discovery and cover all nine issuers; retry errors on future runs.
+ active=sorted(targets,key=lambda d:(d['url'] not in old,old.get(d['url'],{}).get('status')!='read',d.get('published_on','') or d.get('period_hint','')),reverse=True)
+ pending=[]
+ for sym in ALIASES:
+  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read')]
+  pending.extend(ds[:2])
+ if not pending:
+  pending=active[:9]
+ with ThreadPoolExecutor(max_workers=4) as pool:
+  fresh=list(pool.map(lambda d:audit(d,central.get(d['symbol'],[])),pending))
+ for d in fresh:
+  prev=old.get(d['url'])
+  if d['status']=='read' or not prev or prev.get('status')!='read':old[d['url']]=d
+ # Keep successful prior records, not unbounded private or full text.
+ docs=sorted(old.values(),key=lambda d:(d['symbol'],d.get('published_on',''),d['url']),reverse=True)[:180]
+ now=dt.datetime.now(dt.timezone.utc).isoformat()
+ obj={'schema':1,'checked_at':now,'source_checked_at':feed.get('checked_at'),'scope':'TEST_PUBLIC_PDF_AUDIT','documents':docs,'run':{'discovered':len(targets),'attempted':len(fresh),'read':sum(d['status']=='read' for d in fresh),'errors':sum(d['status']!='read' for d in fresh),'matched':sum(len(d['matched']) for d in fresh),'by_symbol':{s:sum(d['symbol']==s and d['status']=='read' for d in docs) for s in ALIASES}}}
+ OUTPUT.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
+ print(json.dumps(obj['run'],ensure_ascii=False))
+def test():
+ assert number('1 354,313')==1354.313
+ assert number('—') is None
+ assert not official('https://www.ammc.ma.evil.invalid/sites/default/files/a.pdf')
+ assert page_unit('En KMAD\nChiffre d’affaires  244 911  272 404')=='KMAD'
+ x=rows('Comptes consolidés en KMAD\nChiffre d’affaires  244 911  272 404\nEBE  64 388  83 411')
+ assert x[0]['field']=='revenue' and x[0]['values']==[244911,272404] and x[1]['field']=='gross_operating_surplus'
+ assert page_unit('En KMAD et MDH') is None
+ assert symbol('Marsa Maroc - résultats')=='MSA'
+ print('J37 tests: extraction, unités, périmètre, URL, symboles OK')
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--test',action='store_true');a=p.parse_args();test() if a.test else run()
