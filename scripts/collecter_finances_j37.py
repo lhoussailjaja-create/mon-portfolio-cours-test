@@ -121,8 +121,59 @@ def pdf_pages(b):
   p=Path(t)/'source.pdf';p.write_bytes(b)
   v=subprocess.run(['pdftotext','-layout','-enc','UTF-8',str(p),'-'],capture_output=True,check=True,timeout=45).stdout.decode('utf-8')
   return v.split('\f')
+
+def verified_quarter(d,pages):
+ """Strict approved issuer layout, not a generic inference.
+ VCN interim releases repeat stock of net debt in quarterly and YTD columns.
+ The period and column order must be present in the same table heading.
+ """
+ if d['symbol']!='VCN':return []
+ title=norm(d['title'])
+ q=next((q for q in [1,2,3,4] if re.search(r'\b'+str(q)+r'(?:er|eme|e)\s+trimestre\s+20\d\d\b',title)),None)
+ yr=re.search(r'trimestre\s+(20\d\d)',title)
+ if not q or not yr:return []
+ year=int(yr[1]);prior=year-1
+ md={1:'31/03',2:'30/06',3:'30/09',4:'31/12'}[q]
+ for i,page in enumerate(pages,1):
+  n=norm(page)
+  if not re.search(r'\bconsolide(?:s)?\b',n) or page_unit(page)!='MDH':continue
+  # Require explicit current/prior YTD dates and matching quarter headers on one header line.
+  pairs=[]
+  for line in n.splitlines():
+   a=re.search(r'\bt'+str(q)+r'\s*'+str(year)[2:]+r'\b',line)
+   b=re.search(r'\bt'+str(q)+r'\s*'+str(prior)[2:]+r'\b',line)
+   c=re.search(re.escape(md)+r'/(?:'+str(year)+r'|'+str(year)[2:]+r')\b',line)
+   e=re.search(re.escape(md)+r'/(?:'+str(prior)+r'|'+str(prior)[2:]+r')\b',line)
+   if a and b and c and e and a.start()<b.start()<c.start()<e.start():pairs.append(line)
+  if len(pairs)!=1:continue
+  accepted=[]
+  for line in page.splitlines():
+   parts=re.split(r'\s{2,}',line.strip())
+   labels={'dette nette':'net_debt','dette nette consolidee':'net_debt','chiffres d affaires':'revenue','chiffre d affaires':'revenue','capex':'capex'}
+   label=norm(parts[0]).replace("'",' ') if parts else ''
+   k=labels.get(label)
+   if not k:continue
+   vals=[number(x) for x in parts[1:] if number(x) is not None]
+   if len(vals)!=4 or k=='net_debt' and vals[:2]!=vals[2:]:continue
+   period=f'{year}-{md[3:]}-{md[:2]}';pp=f'{prior}-{md[3:]}-{md[:2]}'
+   accepted.append({'field':k,'period_end':period,'prior_period':pp,'value_mdh':vals[2],'prior_mdh':vals[3],'page':i,'unit':'MDH','scope':'consolidated','status':'documentary_verified','rule':'VCN_QUARTER_TABLE_V1'})
+  if accepted and len({x['field'] for x in accepted})==len(accepted):return accepted
+
+ return []
+
+def pdf_ocr(b):
+ # OCR is exclusively a readability fallback. OCR figures are not admitted.
+ with tempfile.TemporaryDirectory() as t:
+  p=Path(t)/'source.pdf';p.write_bytes(b)
+  subprocess.run(['pdftoppm','-f','1','-l','2','-r','145','-png',str(p),str(Path(t)/'page')],check=True,capture_output=True,timeout=35)
+  texts=[]
+  for img in sorted(Path(t).glob('page-*.png')):
+   v=subprocess.run(['tesseract',str(img),'stdout','-l','fra+eng'],capture_output=True,check=True,timeout=40)
+   texts.append(v.stdout.decode('utf-8',errors='replace'))
+  return [p for p in texts if len(re.findall(r'[A-Za-zÀ-ÿ]{3,}',p))>=15]
+
 def audit(d,central):
- u=d['url'];result={**d,'status':'unread','candidates':[],'matched':[]}
+ u=d['url'];result={**d,'status':'unread','candidates':[],'matched':[],'verified_facts':[],'parser_revision':38}
  try:
   b=get(u,30_000_000,True);result['sha256']=hashlib.sha256(b).hexdigest()
   pages=pdf_pages(b);result['page_count']=len(pages)
@@ -142,13 +193,17 @@ def audit(d,central):
       a={'field':r['field'],'value_mdh':x,'period_end':c['period_end'],'page':i,'unit':r['unit'],'status':'central_value_found_in_pdf'}
       if a not in result['matched']:result['matched'].append(a)
   result['status']='read' if any(p.strip() for p in pages) else 'unreadable'
+  if result['status']=='read':result['verified_facts']=verified_quarter(d,pages)
+  else:
+   ocr=pdf_ocr(b)
+   if ocr:result['status']='read';result['ocr_only']=True;result['ocr_pages']=len(ocr)
  except Exception as e:result['status']='error';result['error']=str(e)[:160]
  return result
 def discover(feed):
  selected={}
  for x in feed.get('publications',[]):
   u=x.get('url','');title=x.get('title','');s=symbol(title)
-  if s and official(u) and re.search(r'resultat|indicateur|rapport financier|prospectus|document de reference',norm(title)):
+  if s and official(u) and re.search(r'resultat|indicateur|rapport financier|prospectus|document de reference',norm(title)) and not re.search(r'resultats techniques|resultats de l.introduction',norm(title)):
    selected[u]={'symbol':s,'url':u,'title':title,'published_on':x.get('published_on','')}
  for issuer,rr in feed.get('corporate_reports',{}).items():
   s=symbol(issuer)
@@ -161,6 +216,9 @@ def discover(feed):
   selected.setdefault(u,{'symbol':s,'url':u,'title':t,'published_on':'2026-12-01' if s=='LPH' else '2026-12-01','seed':True})
   # The source date for seeds is not inferred.
   if selected[u].get('seed'):selected[u]['published_on']=''
+ for u in ['https://www.ammc.ma/sites/default/files/CP_Vicenne_T3_26.pdf','https://www.ammc.ma/sites/default/files/CP_Vicenne_T2_26.pdf']:
+  q=3 if 'T3' in u else 2
+  selected.setdefault(u,{'symbol':'VCN','url':u,'title':f'Vicenne - indicateurs du {q}ème trimestre 2026','published_on':'','seed':True})
  return list(selected.values())
 def run():
  feed=json.loads(get(FEED,8_000_000))
@@ -168,6 +226,9 @@ def run():
  prior=json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
  old={d['url']:d for d in prior.get('documents',[])}
  targets=discover(feed)
+ active_urls={x['url'] for x in targets}
+ # Retain only documents in the financial scope of the discovery register.
+ old={u:d for u,d in old.items() if u in active_urls}
  central={}
  for issuer,rs in feed['corporate_reports'].items():
   s=symbol(issuer)
@@ -176,8 +237,9 @@ def run():
  active=sorted(targets,key=lambda d:(d['url'] not in old,old.get(d['url'],{}).get('status')!='read', bool(d.get('seed') or 'comptes consolidés' in d['title']), 'ammc.ma' in urlsplit(d['url']).netloc,d.get('published_on','') or d.get('period_hint','')),reverse=True)
  pending=[]
  for sym in ALIASES:
-  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read')]
-  pending.extend(ds[:2])
+  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or (sym=='VCN' and 'trimestre' in norm(d['title']) and old[d['url']].get('parser_revision')!=38))]
+  ds.sort(key=lambda d:(sym=='VCN' and ('T3' in d['url'] or 't2_26' in d['url'].lower()), old.get(d['url'],{}).get('status') in ['error','unreadable'],d['url'] not in old),reverse=True)
+  pending.extend(ds[:3] if sym=='VCN' else ds[:2])
  if not pending:
   pending=active[:9]
  with ThreadPoolExecutor(max_workers=4) as pool:
@@ -188,7 +250,7 @@ def run():
  # Keep successful prior records, not unbounded private or full text.
  docs=sorted(old.values(),key=lambda d:(d['symbol'],d.get('published_on',''),d['url']),reverse=True)[:180]
  now=dt.datetime.now(dt.timezone.utc).isoformat()
- obj={'schema':1,'checked_at':now,'source_checked_at':feed.get('checked_at'),'scope':'TEST_PUBLIC_PDF_AUDIT','documents':docs,'run':{'discovered':len(targets),'attempted':len(fresh),'read':sum(d['status']=='read' for d in fresh),'errors':sum(d['status']!='read' for d in fresh),'matched':sum(len(d['matched']) for d in fresh),'by_symbol':{s:sum(d['symbol']==s and d['status']=='read' for d in docs) for s in ALIASES}}}
+ obj={'schema':1,'checked_at':now,'source_checked_at':feed.get('checked_at'),'scope':'TEST_PUBLIC_PDF_AUDIT','documents':docs,'run':{'discovered':len(targets),'attempted':len(fresh),'read':sum(d['status']=='read' for d in fresh),'errors':sum(d['status']!='read' for d in fresh),'matched':sum(len(d['matched']) for d in fresh),'verified_facts':sum(len(d.get('verified_facts',[])) for d in docs), 'ocr_only':sum(bool(d.get('ocr_only')) for d in docs),'by_symbol':{s:sum(d['symbol']==s and d['status']=='read' for d in docs) for s in ALIASES}}}
  OUTPUT.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps(obj['run'],ensure_ascii=False))
 def test():
@@ -201,6 +263,11 @@ def test():
  assert page_unit('En KMAD et MDH') is None
  assert symbol('Marsa Maroc - résultats')=='MSA'
  official_opener('https://www.casablanca-bourse.com/sites/default/files/a.pdf')
- print('J37 tests: extraction, unités, périmètre, URL, symboles OK')
+ d={'symbol':'VCN','title':'Vicenne - indicateurs du 2ème trimestre 2026'}
+ p='Comptes consolidés en MDH\nT2 26  T2 25  30/06/2026  30/06/2025\nDette nette  -211  275  NS  -211  275  NS'
+ assert verified_quarter(d,[p])[0]['value_mdh']==-211
+ assert not verified_quarter(d,[p.replace('30/06/2025','31/12/2025')])
+ assert not verified_quarter(d,[p.replace('-211  275  NS  -211','-211  275  NS  -210')])
+ print('J38 tests: preuves financières, unités, dates et périmètre OK')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--test',action='store_true');a=p.parse_args();test() if a.test else run()
