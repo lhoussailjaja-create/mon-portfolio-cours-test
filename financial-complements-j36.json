@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "revision": "2026-12-26",
+  "issuers": {
+    "WTC": {
+      "facts": [
+        {"period":"2026-06-30","scope":"consolidated","group":"activity","url":"https://www.ammc.ma/sites/default/files/DR_WATEC%20S.A_038_2026_0.pdf#page=160","metrics":{"revenue":272.404},"prior":{"period":"2025-06-30","metrics":{"revenue":244.911}}},
+        {"period":"2026-06-30","scope":"consolidated","group":"profit","url":"https://www.ammc.ma/sites/default/files/R%C3%A9sum%C3%A9_WATEC%20S.A_IPO_036_2026_EN.pdf#page=52","metrics":{"gross_operating_surplus":83.411,"operating_income":87.2,"net_income":54.465,"net_income_group":53.425},"prior":{"period":"2025-06-30","metrics":{"gross_operating_surplus":64.388,"operating_income":62.925,"net_income":43.417,"net_income_group":41.361}}},
+        {"period":"2026-06-30","scope":"consolidated","group":"finance","url":"https://www.ammc.ma/sites/default/files/DR_WATEC%20S.A_038_2026_0.pdf#page=161","metrics":{"equity":197.637,"net_debt":-26.516},"prior":{"period":"2025-12-31","metrics":{"equity":167.293,"net_debt":4.945}}}
+      ],
+      "comparables":{"period":"2026e / LTM octobre 2026","url":"https://www.ammc.ma/sites/default/files/WATEC%20S.A_IPO_NO_036_2026.pdf#page=36","method":"VE/EBE","averageEV":11.7,"averagePE":17.1,"rows":[],"mixed":true}
+    },
+    "LPH": {
+      "facts":[
+        {"period":"2026-06-30","scope":"consolidated","group":"activity","url":"https://www.ammc.ma/sites/default/files/R%C3%A9sum%C3%A9_IPO_LPH_AR.pdf#page=60","metrics":{"revenue":1354.313},"prior":{"period":"2025-06-30","proForma":true,"metrics":{"revenue":1215.806}}},
+        {"period":"2026-06-30","scope":"consolidated","group":"profit","url":"https://www.ammc.ma/sites/default/files/R%C3%A9sum%C3%A9_IPO_LPH_EN.pdf#page=76","metrics":{"ebitda":284.466,"operating_income":220.64,"net_income":125.718,"net_income_group":107.81}},
+        {"period":"2026-06-30","scope":"consolidated","group":"finance","url":"https://www.ammc.ma/sites/default/files/R%C3%A9sum%C3%A9_IPO_LPH_EN.pdf#page=77","metrics":{"equity":949.498}},
+        {"period":"2026-09-30","scope":"consolidated","group":"activity","url":"https://www.ammc.ma/sites/default/files/CP_Laprophan_T3_26.pdf#page=1","metrics":{"revenue":2047.6},"growth":56.8},
+        {"period":"2026-09-30","scope":"consolidated","group":"finance","url":"https://www.ammc.ma/sites/default/files/CP_Laprophan_T3_26.pdf#page=1","metrics":{"net_debt":1465.7,"investment_total":474.6},"prior":{"period":"2025-12-31","metrics":{"net_debt":836.3}}}
+      ],
+      "comparables":{"period":"2027p · base de marché 15/10/2026","url":"https://www.ammc.ma/sites/default/files/R%C3%A9sum%C3%A9_IPO_LPH_EN.pdf#page=28","method":"VE/EBITDA","averageEV":11.9,"averagePE":19.1,"rows":[["Sothema","Maroc",13.6,24.8],["UNIMED","Tunisie",7,15.1],["Jamjoom Pharmaceuticals","Arabie saoudite",13.8,16.3],["SPIMACO","Arabie saoudite",10.7,13.1],["Granules India","Inde",14.3,26.3]],"mixed":false}
+    },
+    "BCP":{"facts":[{"period":"2025-12-31","scope":"consolidated","group":"finance","url":"https://www.ammc.ma/sites/default/files/BCP_RFA_2025_compressed.pdf#page=82","metrics":{"solvency":13.68,"tier1":11.76},"prior":{"period":"2024-12-31","metrics":{"solvency":14.26,"tier1":12.13}}}]},
+    "CIH":{"facts":[{"period":"2025-12-31","scope":"consolidated","group":"finance","url":"https://www.ammc.ma/sites/default/files/CIH_Bank_RFA_2025.pdf#page=94","metrics":{"solvency":14.38,"tier1":11.18}}]}
+  }
+}
