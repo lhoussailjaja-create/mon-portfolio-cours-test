@@ -1,0 +1,35 @@
+name: Bulletin officiel - études TEST
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/bulletins-etudes-test.yml'
+      - 'scripts/collecter_clotures.py'
+permissions:
+  contents: write
+concurrency:
+  group: bulletins-etudes-test
+  cancel-in-progress: false
+jobs:
+  bulletin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraction et test de référence du 25 décembre
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          sudo apt-get install --reinstall -y ca-certificates
+          sudo update-ca-certificates
+          export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+          python3 scripts/collecter_clotures.py --date 2026-12-25
+      - name: Publier archive TEST validée
+        run: |
+          git add bulletins-test bulletins-test-index.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'TEST: bulletin officiel validé'
+          git pull --rebase
+          git push
