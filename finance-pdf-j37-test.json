@@ -1,20 +1,9 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T21:21:55.883403+00:00",
+  "checked_at": "2026-12-26T21:24:56.226154+00:00",
   "source_checked_at": "2026-12-25T22:02:06+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
-    {
-      "symbol": "WTC",
-      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-12/r%C3%A9sultats-techniques-wtc_0.pdf",
-      "title": "WATEC : Résultats techniques de l'introduction en bourse",
-      "published_on": "2026-12-24",
-      "status": "read",
-      "candidates": [],
-      "matched": [],
-      "sha256": "218be9265f5809bc1f3c27e31d325e8e6d995dac02cd62464d3762b5280a9ba1",
-      "page_count": 15
-    },
     {
       "symbol": "WTC",
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-12/cp_watec_visa_ammc_ipo.pdf",
@@ -838,6 +827,8 @@
         }
       ],
       "matched": [],
+      "verified_facts": [],
+      "parser_revision": 38,
       "sha256": "e4e859f37adf9b7632e918bbcb9bb0ac2606717552b8eefb2adf9c4068d78987",
       "page_count": 2
     },
@@ -931,26 +922,146 @@
       "page_count": 22
     },
     {
+      "symbol": "VCN",
+      "url": "https://www.ammc.ma/sites/default/files/CP_Vicenne_T3_26.pdf",
+      "title": "Vicenne - indicateurs du 3ème trimestre 2026",
+      "published_on": "",
+      "seed": true,
+      "status": "read",
+      "candidates": [
+        {
+          "field": "capex",
+          "values": [
+            4.0,
+            12.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Capex                                            4                     12            N.A          10         17                    N.A",
+          "page": 1
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            -196.0,
+            -279.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Dette nette                                   -196                   -279            N.A        -196       -279                    N.A",
+          "page": 1
+        }
+      ],
+      "matched": [],
+      "verified_facts": [
+        {
+          "field": "revenue",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 786.0,
+          "prior_mdh": 696.0,
+          "page": 1,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "VCN_QUARTER_TABLE_V1"
+        },
+        {
+          "field": "capex",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": 10.0,
+          "prior_mdh": 17.0,
+          "page": 1,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "VCN_QUARTER_TABLE_V1"
+        },
+        {
+          "field": "net_debt",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-09-30",
+          "value_mdh": -196.0,
+          "prior_mdh": -279.0,
+          "page": 1,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "VCN_QUARTER_TABLE_V1"
+        }
+      ],
+      "parser_revision": 38,
+      "sha256": "325b46b41094c408d312e54f9b8bc5545f63bd397b768b37cdc3215b32d00e9b",
+      "page_count": 2
+    },
+    {
+      "symbol": "VCN",
+      "url": "https://www.ammc.ma/sites/default/files/CP_Vicenne_T2_26.pdf",
+      "title": "Vicenne - indicateurs du 2ème trimestre 2026",
+      "published_on": "",
+      "seed": true,
+      "status": "read",
+      "candidates": [
+        {
+          "field": "capex",
+          "values": [
+            3.0,
+            2.5,
+            5.8,
+            4.5
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Capex                                             3,0                    2,5            19%                 5,8             4,5          27%",
+          "page": 1
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            -211.0,
+            275.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Dette nette                                      -211                    275             NS                -211             275           NS",
+          "page": 1
+        }
+      ],
+      "matched": [],
+      "verified_facts": [],
+      "parser_revision": 38,
+      "sha256": "e4e859f37adf9b7632e918bbcb9bb0ac2606717552b8eefb2adf9c4068d78987",
+      "page_count": 2
+    },
+    {
       "symbol": "TMA",
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/cp_total_t3_26.pdf",
       "title": "TotalEnergies Marketing Maroc - CP relatif aux indicateurs du 3ème trimestre 2026",
       "published_on": "2026-11-30",
-      "status": "unreadable",
+      "status": "read",
       "candidates": [],
       "matched": [],
+      "verified_facts": [],
+      "parser_revision": 38,
       "sha256": "5d69b19014971a8bab0735ea0d4e75e0910f7ca52815886398d1c0155cc5456b",
-      "page_count": 2
+      "page_count": 2,
+      "ocr_only": true,
+      "ocr_pages": 1
     },
     {
       "symbol": "TMA",
       "url": "https://www.ammc.ma/sites/default/files/CP_Total_T3_26.pdf",
       "title": "TotalEnergies Marketing Maroc - CP relatif aux indicateurs du 3ème trimestre 2026",
       "published_on": "2026-11-30",
-      "status": "unreadable",
+      "status": "error",
       "candidates": [],
       "matched": [],
+      "verified_facts": [],
+      "parser_revision": 38,
       "sha256": "5d69b19014971a8bab0735ea0d4e75e0910f7ca52815886398d1c0155cc5456b",
-      "page_count": 2
+      "page_count": 2,
+      "error": "Command '['tesseract', '/tmp/tmpkb_eg651/page-1.png', 'stdout', '-l', 'fra+eng']' timed out after 40 seconds"
     },
     {
       "symbol": "TMA",
@@ -1019,18 +1130,25 @@
       "status": "error",
       "candidates": [],
       "matched": [],
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+      "verified_facts": [],
+      "parser_revision": 38,
+      "sha256": "abf388fbce83368002fcc64d16c003e0e707eac55c9eae03f861fc6bcca2c912",
+      "page_count": 2,
+      "error": "Command '['tesseract', '/tmp/tmp_kit92mj/page-1.png', 'stdout', '-l', 'fra+eng']' timed out after 40 seconds"
     },
     {
       "symbol": "MSA",
       "url": "https://www.ammc.ma/sites/default/files/CP_Marsa_Maroc_T3_26.pdf",
       "title": "Marsa Maroc - CP relatif aux indicateurs du 3ème trimestre 2026",
       "published_on": "2026-11-26",
-      "status": "unreadable",
+      "status": "error",
       "candidates": [],
       "matched": [],
+      "verified_facts": [],
+      "parser_revision": 38,
       "sha256": "abf388fbce83368002fcc64d16c003e0e707eac55c9eae03f861fc6bcca2c912",
-      "page_count": 2
+      "page_count": 2,
+      "error": "Command '['tesseract', '/tmp/tmp553yps5d/page-1.png', 'stdout', '-l', 'fra+eng']' timed out after 40 seconds"
     },
     {
       "symbol": "MSA",
@@ -1149,10 +1267,41 @@
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-12/cp_laprophan_t3_26.pdf",
       "title": "Laprophan - CP relatif aux indicateurs du 3ème trimestre 2026",
       "published_on": "2026-11-30",
-      "status": "error",
-      "candidates": [],
+      "status": "read",
+      "candidates": [
+        {
+          "field": "revenue",
+          "values": [
+            693.3,
+            435.2,
+            615.8,
+            2047.6,
+            1305.6,
+            1831.6
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Chiffre d’affaires                                 693,3         435,2       +59,3 %           615,8       +12,6 %        2 047,6        1 305,6       +56,8 %        1 831,6       +11,8 %",
+          "page": 1
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            1465.7,
+            836.3,
+            1405.8
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Endettement net                                                                                  1 465,7                836,3             +75,3 %              1 405,8                +4,3 %",
+          "page": 1
+        }
+      ],
       "matched": [],
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+      "verified_facts": [],
+      "parser_revision": 38,
+      "sha256": "7e6135987a82386fb848ad8bf9b3c6ded705fa7746a1738b10f4300e1b339480",
+      "page_count": 2
     },
     {
       "symbol": "LPH",
@@ -1195,36 +1344,702 @@
     },
     {
       "symbol": "LPH",
-      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/cp_laprophan_ipo.pdf",
-      "title": "Laprophan - CP relatif aux résultats de l'introduction en bourse",
-      "published_on": "2026-11-27",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-10/laprophan_ipo_dr_037_2026.pdf",
+      "title": "LAPROPHAN : Document de référence relatif à l'exercice 2025 et au premier semestre 2026",
+      "published_on": "2026-10-28",
       "status": "read",
-      "candidates": [],
+      "candidates": [
+        {
+          "field": "equity",
+          "values": [
+            259211.0,
+            332012.0,
+            388143.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                 259 211               332 012             388 143               28,1%            16,9%",
+          "page": 65
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            16179.0,
+            129235.0,
+            156316.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Endettement net *                                                  16 179              129 235             156 316              >100%             21,0%",
+          "page": 65
+        },
+        {
+          "field": "revenue",
+          "values": [
+            306795.0,
+            402125.0,
+            476333.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Chiffre d'affaires                                               306 795               402 125             476 333               31,1%            18,5%",
+          "page": 65
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            69118.0,
+            101330.0,
+            106459.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat d’exploitation                                            69 118              101 330             106 459               46,6%             5,1%",
+          "page": 65
+        },
+        {
+          "field": "net_income",
+          "values": [
+            54309.0,
+            72802.0,
+            56131.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net                                                       54 309               72 802              56 131               34,1%           -22,9%",
+          "page": 65
+        },
+        {
+          "field": "equity",
+          "values": [
+            388143.0,
+            435983.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                                                  388 143                 435 983                12,3%",
+          "page": 67
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            156316.0,
+            163191.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Endettement net *                                                                                 156 316                 163 191                 4,4%",
+          "page": 67
+        },
+        {
+          "field": "revenue",
+          "values": [
+            220309.0,
+            298009.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Chiffre d'affaires                                                                             220 309                 298 009                35,3%",
+          "page": 67
+        },
+        {
+          "field": "net_income",
+          "values": [
+            34087.0,
+            62840.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net                                                                                    34 087                  62 840                   84,3%",
+          "page": 67
+        },
+        {
+          "field": "equity",
+          "values": [
+            -64.0,
+            1852.0,
+            2853.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                    -64                 1 852                2 853             >100%              54,0%",
+          "page": 68
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            2000.0,
+            -503.0,
+            -40.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Endettement net *                                                 2 000                  -503                   -40           <-100%              92,1%",
+          "page": 68
+        },
+        {
+          "field": "revenue",
+          "values": [
+            1737.0,
+            4213.0,
+            9674.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Chiffre d'affaires                                                1 737                 4 213                9 674             >100%             >100%",
+          "page": 68
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            -116.0,
+            -1448.0,
+            1531.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat d'exploitation                                            -116                -1 448                1 531            <-100%             >100%",
+          "page": 68
+        },
+        {
+          "field": "net_income",
+          "values": [
+            -259.0,
+            -1684.0,
+            1001.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net                                                       -259                -1 684                1 001            <-100%             >100%",
+          "page": 68
+        },
+        {
+          "field": "equity",
+          "values": [
+            2853.0,
+            3563.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                                                     2 853                   3 563                24,9%",
+          "page": 69
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            -40.0,
+            -378.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Endettement net *                                                                                      -40                     -378             <-100%",
+          "page": 69
+        },
+        {
+          "field": "revenue",
+          "values": [
+            6075.0,
+            7419.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Chiffre d'affaires                                                                                  6 075                   7 419                 22,1%",
+          "page": 69
+        },
+        {
+          "field": "net_income",
+          "values": [
+            2100.0,
+            710.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net                                                                                        2 100                     710                -66,2%",
+          "page": 69
+        },
+        {
+          "field": "equity",
+          "values": [
+            203.0,
+            183.0,
+            132.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                           203                    183                   132                -10,0%                -27,8%",
+          "page": 71
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            -300.0,
+            -300.0,
+            -264.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Endettement net *                                         -300                   -300                  -264                  0,1%                 11,8%",
+          "page": 71
+        },
+        {
+          "field": "revenue",
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Chiffre d'affaires                                            0                      0                     0             -100,0%                      n.a",
+          "page": 71
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            -97.0,
+            -20.0,
+            -51.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat d'exploitation                                     -97                   -20                    -51                78,9%               <-100%",
+          "page": 71
+        },
+        {
+          "field": "net_income",
+          "values": [
+            -97.0,
+            -20.0,
+            -51.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net                                            -97                     -20                    -51                  78,9%                <-100%",
+          "page": 71
+        },
+        {
+          "field": "equity",
+          "values": [
+            95.0,
+            90.0,
+            83.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                         95                  90                 83              -5,0%             -7,7%",
+          "page": 73
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            -100.0,
+            -100.0,
+            -100.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Endettement net *                                                      -100                -100               -100               0,0%              0,0%",
+          "page": 73
+        },
+        {
+          "field": "revenue",
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Chiffre d'affaires                                                         0                   0                  0                 n.a               n.a",
+          "page": 73
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            -5.0,
+            -5.0,
+            -7.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat d'exploitation                                                   -5                  -5                 -7              0,0%            -45,3%",
+          "page": 73
+        },
+        {
+          "field": "net_income",
+          "values": [
+            -5.0,
+            -5.0,
+            -7.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net                                                              -5                  -5                 -7              0,0%            -45,3%",
+          "page": 73
+        },
+        {
+          "field": "equity",
+          "values": [
+            14254.0,
+            10607.0,
+            15407.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                         14 254            10 607            15 407          -25,6%             45,3%",
+          "page": 74
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            -10592.0,
+            -5449.0,
+            -6193.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Endettement net *                                                        -10 592            -5 449            -6 193          48,6%            -13,7%",
+          "page": 74
+        },
+        {
+          "field": "revenue",
+          "values": [
+            15355.0,
+            18355.0,
+            16152.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Chiffre d'affaires                                                       15 355            18 355            16 152           19,5%            -12,0%",
+          "page": 74
+        },
+        {
+          "field": "net_income",
+          "values": [
+            3743.0,
+            4882.0,
+            4800.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net                                                               3 743             4 882             4 800          30,4%              -1,7%",
+          "page": 74
+        },
+        {
+          "field": "equity",
+          "values": [
+            15407.0,
+            15675.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                                                   15 407                   15 675                1,7%",
+          "page": 75
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            -6193.0,
+            -8892.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Endettement net *                                                                                  -6 193                    -8 892           +43,6%",
+          "page": 75
+        },
+        {
+          "field": "revenue",
+          "values": [
+            10094.0,
+            3480.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Chiffre d'affaires                                                                               10 094                  3 480                  -65,5%",
+          "page": 75
+        },
+        {
+          "field": "net_income",
+          "values": [
+            4069.0,
+            268.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net                                                                                      4 069                     268                 -93,4%",
+          "page": 75
+        },
+        {
+          "field": "equity",
+          "values": [
+            122.0,
+            -121.0,
+            2599.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                              122                  -121          2 599          <-100%          >100%",
+          "page": 76
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            -131.0,
+            -1140.0,
+            -9189.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Endettement net *                                                            -131                -1 140         -9 189          <-100%          <-100%",
+          "page": 76
+        },
+        {
+          "field": "revenue",
+          "values": [
+            0.0,
+            6619.0,
+            22349.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Chiffre d'affaires                                                               0                6 619         22 349                n.a       >100%",
+          "page": 76
+        },
+        {
+          "field": "net_income",
+          "values": [
+            -2.0,
+            -243.0,
+            2720.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net                                                                    -2                 -243          2 720          <-100%          >100%",
+          "page": 76
+        },
+        {
+          "field": "equity",
+          "values": [
+            2599.0,
+            2727.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                                                      2 599                    2 727               4,9%",
+          "page": 77
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            -9189.0,
+            -2958.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Endettement net *                                                                                    -9 189                   -2 958             67,8%",
+          "page": 77
+        },
+        {
+          "field": "revenue",
+          "values": [
+            6552.0,
+            10020.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Chiffre d'affaires                                                                                 6 552                 10 020                  52,9%",
+          "page": 77
+        },
+        {
+          "field": "net_income",
+          "values": [
+            -83.0,
+            127.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net                                                                                          -83                   127                 >100%",
+          "page": 77
+        },
+        {
+          "field": "equity",
+          "values": [
+            339147.0,
+            285080.0,
+            279383.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                   339 147            285 080            279 383               -15,9%             -2,0%",
+          "page": 78
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            30290.0,
+            81559.0,
+            81741.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Endettement net *                                                   30 290              81 559             81 741              >100%               0,2%",
+          "page": 78
+        },
+        {
+          "field": "net_income",
+          "values": [
+            4809.0,
+            -4675.0,
+            -5696.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net                                                          4 809             -4 675             -5 696             <-100%             -21,8%",
+          "page": 78
+        },
+        {
+          "field": "equity",
+          "values": [
+            279383.0,
+            277893.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                                                279 383                   277 893                -0,5%",
+          "page": 79
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            81741.0,
+            81361.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Endettement net *                                                                                81 741                    81 361                -0,5%",
+          "page": 79
+        },
+        {
+          "field": "net_income",
+          "values": [
+            -2819.0,
+            13510.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net                                                                                    -2 819                  13 510                 >100%",
+          "page": 79
+        },
+        {
+          "field": "equity",
+          "values": [
+            547.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                                                                                              547",
+          "page": 81
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            141.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Endettement net *                                                                                                                             141",
+          "page": 81
+        },
+        {
+          "field": "net_income",
+          "values": [
+            -310.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net                                                                                                                                 -310",
+          "page": 81
+        },
+        {
+          "field": "equity",
+          "values": [
+            547.0,
+            -6863.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                                                        547                  -6 863            <-100%",
+          "page": 81
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            141.0,
+            403788.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Endettement net *                                                                                       141                 403 788             >100%",
+          "page": 81
+        },
+        {
+          "field": "net_income",
+          "values": [
+            -180.0,
+            -7410.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net                                                                                        -180                 -7 410                <-100%",
+          "page": 81
+        },
+        {
+          "field": "equity",
+          "values": [
+            -760.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                                                                                     -760",
+          "page": 83
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            618.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Endettement net *                                                                                                                     618",
+          "page": 83
+        },
+        {
+          "field": "net_income",
+          "values": [
+            -771.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Résultat net                                                                                                                         -771",
+          "page": 83
+        },
+        {
+          "field": "equity",
+          "values": [
+            -760.0,
+            -672.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                                                   -760                    -672                  11,6%",
+          "page": 83
+        }
+      ],
       "matched": [],
-      "sha256": "0d307331266d8ece3c79742fb888066cb6b503e49a5cb683326ffb4588eca07d",
-      "page_count": 2
-    },
-    {
-      "symbol": "LPH",
-      "url": "https://www.ammc.ma/sites/default/files/CP_Laprophan_IPO.pdf",
-      "title": "Laprophan - CP relatif aux résultats de l'introduction en bourse",
-      "published_on": "2026-11-27",
-      "status": "read",
-      "candidates": [],
-      "matched": [],
-      "sha256": "0d307331266d8ece3c79742fb888066cb6b503e49a5cb683326ffb4588eca07d",
-      "page_count": 2
-    },
-    {
-      "symbol": "LPH",
-      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/resultats-techniques-lph_0.pdf",
-      "title": "Laprophan : Résultats techniques de l'introduction en bourse",
-      "published_on": "2026-11-25",
-      "status": "read",
-      "candidates": [],
-      "matched": [],
-      "sha256": "4f053d83d324cb58aff47a49e9be37d012e9e93be631b5c65fdbe1622ed47f8e",
-      "page_count": 15
+      "verified_facts": [],
+      "parser_revision": 38,
+      "sha256": "2e353aebf8ddd0fe4fb86cee44097f32d9f088a2fb8f6e0ec7a0fd5303508b15",
+      "page_count": 377
     },
     {
       "symbol": "LPH",
@@ -1983,20 +2798,282 @@
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/cp_cih_bank_t3_26.pdf",
       "title": "CIH Bank - CP relatif aux indicateurs du 3ème trimestre 2026",
       "published_on": "2026-11-30",
-      "status": "error",
-      "candidates": [],
+      "status": "read",
+      "candidates": [
+        {
+          "field": "equity",
+          "values": [
+            12198116.0,
+            10731487.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Capitaux propres                                                                      12 198 116              10 731 487",
+          "page": 3
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            4312095.0,
+            4040921.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "PRODUIT NET BANCAIRE                                                           4 312 095       4 040 921",
+          "page": 3
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            1534197.0,
+            1490600.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RESULTAT D'EXPLOITATION                                                        1 534 197       1 490 600         Casablanca, le 24 novembre 2026",
+          "page": 3
+        },
+        {
+          "field": "net_income",
+          "values": [
+            1059158.0,
+            954831.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RESULTAT NET                                                                   1 059 158        954 831",
+          "page": 3
+        },
+        {
+          "field": "net_income_group",
+          "values": [
+            941515.0,
+            862256.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RESULTAT NET PART DU GROUPE                                                     941 515         862 256",
+          "page": 3
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            3307528.0,
+            3219510.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "PRODUIT NET BANCAIRE                                                              3 307 528               3 219 510",
+          "page": 4
+        },
+        {
+          "field": "net_income",
+          "values": [
+            884193.0,
+            810439.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "RÉSULTAT NET DE L'EXERCICE                                                          884 193                 810 439",
+          "page": 4
+        }
+      ],
       "matched": [],
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+      "verified_facts": [],
+      "parser_revision": 38,
+      "sha256": "5eb795783457ae62a16ad64336c1bfb9127490bc26ff5ebcac3c020291c620da",
+      "page_count": 5
     },
     {
       "symbol": "CIH",
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-09/cih_bank_s1_26.pdf",
       "title": "CIH BANK - Résultats financiers du 1er semestre 2026",
       "published_on": "2026-09-25",
-      "status": "error",
-      "candidates": [],
+      "status": "read",
+      "candidates": [
+        {
+          "field": "equity",
+          "values": [
+            10869653.0,
+            10731487.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Capitaux propres                                                               10 869 653      10 731 487",
+          "page": 10
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            2825752.0,
+            2748136.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "PRODUIT NET BANCAIRE                                                         2 825 752        2 748 136",
+          "page": 10
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            996108.0,
+            993839.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "RESULTAT D'EXPLOITATION                                                        996 108          993 839           Effet de la variation de reclassement et changement de méthode sur la",
+          "page": 10
+        },
+        {
+          "field": "net_income",
+          "values": [
+            695404.0,
+            673379.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "RESULTAT NET                                                                   695 404          673 379",
+          "page": 10
+        },
+        {
+          "field": "net_income_group",
+          "values": [
+            616987.0,
+            615437.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "RESULTAT NET PART DU GROUPE                                                    616 987          615 437",
+          "page": 10
+        },
+        {
+          "field": "equity",
+          "values": [
+            9499691.0,
+            1228137.0,
+            141826.0,
+            10869653.0
+          ],
+          "unit": null,
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                                                           9 499 691                    1 228 137                        141 826                             -                     10 869 653",
+          "page": 14
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            2209375.0,
+            512461.0,
+            142649.0,
+            -38733.0,
+            2825752.0
+          ],
+          "unit": null,
+          "scope_hint": "unknown",
+          "line": "Produit net bancaire                                                                       2 209 375                       512 461                        142 649                        -38 733                       2 825 752",
+          "page": 14
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            710234.0,
+            156404.0,
+            124263.0,
+            5207.0,
+            996108.0
+          ],
+          "unit": null,
+          "scope_hint": "unknown",
+          "line": "Résultat d'exploitation                                                                      710 234                       156 404                        124 263                          5 207                         996 108",
+          "page": 14
+        },
+        {
+          "field": "net_income",
+          "values": [
+            446180.0,
+            105681.0,
+            143543.0,
+            695404.0
+          ],
+          "unit": null,
+          "scope_hint": "unknown",
+          "line": "Résultat net                                                                                 446 180                       105 681                        143 543                              -                         695 404",
+          "page": 14
+        },
+        {
+          "field": "net_income_group",
+          "values": [
+            417074.0,
+            70088.0,
+            129826.0,
+            616987.0
+          ],
+          "unit": null,
+          "scope_hint": "unknown",
+          "line": "Résultat net part du groupe                                                                  417 074                        70 088                        129 826                              -                         616 987",
+          "page": 14
+        },
+        {
+          "field": "net_income_group",
+          "values": [
+            616987.0,
+            615437.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Résultat net part du Groupe                                                      616 987               615 437",
+          "page": 15
+        },
+        {
+          "field": "cost_of_risk",
+          "values": [
+            590222.0,
+            582281.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "COUT DU RISQUE                                                        590 222       582 281          aux missions d'examen limité. Ces normes requièrent que l'examen limité soit planifié et réalisé",
+          "page": 15
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            2277004.0,
+            2250907.0
+          ],
+          "unit": null,
+          "scope_hint": "unknown",
+          "line": "PRODUIT NET BANCAIRE                                                      2 277 004       2 250 907",
+          "page": 17
+        },
+        {
+          "field": "net_income",
+          "values": [
+            649083.0,
+            635043.0
+          ],
+          "unit": null,
+          "scope_hint": "unknown",
+          "line": "RESULTAT NET DE L'EXERCICE                                                  649 083         635 043",
+          "page": 17
+        },
+        {
+          "field": "net_income",
+          "values": [
+            649083.0,
+            635043.0
+          ],
+          "unit": null,
+          "scope_hint": "unknown",
+          "line": "RESULTAT NET DE L'EXERCICE                                                             649 083           635 043         Produits d'exploitation bancaire perçus                                       3 608 933         6 913 651",
+          "page": 18
+        }
+      ],
       "matched": [],
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>"
+      "verified_facts": [],
+      "parser_revision": 38,
+      "sha256": "4938f7b50e5bd89a851aee1120a4aa8a7ba27df6090e7f355e52ca99e531ccc5",
+      "page_count": 25
     },
     {
       "symbol": "CIH",
@@ -2008,17 +3085,6 @@
       "matched": [],
       "sha256": "dcff43e26057fb7fa43c81f58a57aebf9a0af0d1fb58e1219b807c03750f3a5d",
       "page_count": 2
-    },
-    {
-      "symbol": "CIH",
-      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-08/resultats_techniques_cih_aug-cap.pdf",
-      "title": "CIH: Résultats techniques de l'augmentation de capital",
-      "published_on": "2026-08-04",
-      "status": "read",
-      "candidates": [],
-      "matched": [],
-      "sha256": "8ff26702ed5abd91b3b17ab37efc012ad7f18bf67c416084c7d595dd7f7fc4c9",
-      "page_count": 14
     },
     {
       "symbol": "CIH",
@@ -2953,21 +4019,23 @@
     }
   ],
   "run": {
-    "discovered": 48,
-    "attempted": 15,
-    "read": 12,
+    "discovered": 45,
+    "attempted": 11,
+    "read": 8,
     "errors": 3,
     "matched": 0,
+    "verified_facts": 3,
+    "ocr_only": 1,
     "by_symbol": {
       "AKT": 5,
       "BCP": 4,
-      "CIH": 4,
+      "CIH": 5,
       "IAM": 3,
-      "LPH": 5,
+      "LPH": 4,
       "MSA": 3,
-      "TMA": 1,
-      "VCN": 3,
-      "WTC": 5
+      "TMA": 2,
+      "VCN": 5,
+      "WTC": 4
     }
   }
 }
