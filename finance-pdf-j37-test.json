@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-27T21:12:09.305162+00:00",
+  "checked_at": "2026-12-27T21:19:20.405006+00:00",
   "source_checked_at": "2026-12-25T22:02:06+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
@@ -817,9 +817,10 @@
           "rule": "WTC_CASH_FLOW_V1"
         }
       ],
-      "parser_revision": 39,
+      "parser_revision": 40,
       "sha256": "aa52902437fe4538f50b630aa8ec5021588e11502c3af9e31305712c00029383",
-      "page_count": 268
+      "page_count": 268,
+      "wtc_s1_scan_revision": 1
     },
     {
       "symbol": "VCN",
@@ -4891,8 +4892,11 @@
       "status": "read",
       "candidates": [],
       "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
       "sha256": "ddb3aed024e74a505cf10e5b0077cf856035a9c15c34eaed6ba8c1df43c0deb5",
-      "page_count": 3
+      "page_count": 3,
+      "balance_scan_revision": 1
     },
     {
       "symbol": "BCP",
@@ -5551,10 +5555,10 @@
   ],
   "run": {
     "discovered": 47,
-    "attempted": 3,
-    "read": 3,
+    "attempted": 2,
+    "read": 2,
     "errors": 0,
-    "matched": 5,
+    "matched": 0,
     "archive_errors": 0,
     "verified_facts": 65,
     "ocr_only": 4,
