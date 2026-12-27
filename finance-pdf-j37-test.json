@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-27T21:19:20.405006+00:00",
+  "checked_at": "2026-12-27T21:20:38.178481+00:00",
   "source_checked_at": "2026-12-25T22:02:06+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
@@ -820,7 +820,19 @@
       "parser_revision": 40,
       "sha256": "aa52902437fe4538f50b630aa8ec5021588e11502c3af9e31305712c00029383",
       "page_count": 268,
-      "wtc_s1_scan_revision": 1
+      "wtc_s1_scan_revision": 2,
+      "wtc_header_audit": [
+        "–    Un renforcement des capitaux propres de 24 512 KMAD, soit 15,9%, passant de 153 749 KMAD",
+        "–    Un endettement net de -28 796 KMAD au 30 juin 2026, contre 2 503 KMAD au 31 décembre 2025,",
+        "III.4 Indicateurs consolidés semestriels",
+        "Le tableau ci-dessous présente l’évolution des principaux indicateurs consolidés du groupe WATEC au",
+        "Var. S1 25 - S1",
+        "En KMAD                                                                 S1 2025       S1 2026",
+        "En KMAD                                                                    2025       S1 2026    Var. 25 - S1 26",
+        "Capitaux propres                                                        167 293       197 637             18,1%",
+        "Endettement net                                                           4 945       -26 516           <-100%",
+        "Analyse de la période S1 2025 – S1 2026"
+      ]
     },
     {
       "symbol": "VCN",
@@ -5555,8 +5567,8 @@
   ],
   "run": {
     "discovered": 47,
-    "attempted": 2,
-    "read": 2,
+    "attempted": 1,
+    "read": 1,
     "errors": 0,
     "matched": 0,
     "archive_errors": 0,
