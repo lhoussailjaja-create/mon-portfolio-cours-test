@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-26T21:38:35.192839+00:00",
+  "checked_at": "2026-12-27T12:21:26.868168+00:00",
   "source_checked_at": "2026-12-25T22:02:06+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
@@ -3410,6 +3410,19 @@
     },
     {
       "symbol": "CIH",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-08/cp_cih_resultats_augmentation_reservee_personnel.pdf",
+      "title": "CIH Bank - CP relatif aux résultats de l'augmentation de capital réservée au personnel",
+      "published_on": "2026-08-04",
+      "status": "read",
+      "candidates": [],
+      "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
+      "sha256": "8f5666e0ecc64a6b3e2f332c7e4d9fa65e1d1e406ef8e5f0609f3484262c716a",
+      "page_count": 2
+    },
+    {
+      "symbol": "CIH",
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-08/cp_cih_bank_resultats_augmentation_capital_numeraire.pdf",
       "title": "CIH Bank - CP relatif aux résultats de l'augmentation de capital par apport en numéraire",
       "published_on": "2026-08-04",
@@ -3417,6 +3430,19 @@
       "candidates": [],
       "matched": [],
       "sha256": "47a9dce09225426479bb48ae2e5a335ce015fd52ee222418f6adb4aa0ceb7bce",
+      "page_count": 2
+    },
+    {
+      "symbol": "CIH",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/communique-visa-cih-auk-250.pdf",
+      "title": "CIH Bank - CP suite au visa de l'AMMC sur le prospectus relatif à l’augmentation du capital de 250 MMAD réservée aux salariés",
+      "published_on": "2026-07-09",
+      "status": "read",
+      "candidates": [],
+      "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
+      "sha256": "38fe7c694a6dde5082b9c17a84ef4206b251d886fdf96c81bf67cece5add195e",
       "page_count": 2
     },
     {
@@ -4778,17 +4804,17 @@
   ],
   "run": {
     "discovered": 47,
-    "attempted": 8,
-    "read": 8,
+    "attempted": 2,
+    "read": 2,
     "errors": 0,
-    "matched": 4,
+    "matched": 0,
     "archive_errors": 0,
     "verified_facts": 49,
     "ocr_only": 4,
     "by_symbol": {
       "AKT": 5,
       "BCP": 5,
-      "CIH": 6,
+      "CIH": 8,
       "IAM": 3,
       "LPH": 4,
       "MSA": 5,
