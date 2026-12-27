@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-27T14:31:49.300328+00:00",
+  "checked_at": "2026-12-27T14:32:54.793245+00:00",
   "source_checked_at": "2026-12-25T22:02:06+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
@@ -3900,6 +3900,171 @@
     },
     {
       "symbol": "CIH",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/cp_cih_bank_t1_26.pdf",
+      "title": "CIH Bank - CP relatif aux indicateurs du 1er trimestre 2026",
+      "published_on": "2026-05-26",
+      "status": "read",
+      "candidates": [
+        {
+          "field": "equity",
+          "values": [
+            10967028.0,
+            10731487.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Capitaux propres                                                                          10 967 028               10 731 487",
+          "page": 3
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            1269422.0,
+            1300106.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "PRODUIT NET BANCAIRE                                                         1 269 422     1 300 106        essentiellement des entretiens avec le personnel de la société et des vérifications analytiques appliquées",
+          "page": 3
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            424162.0,
+            475309.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RESULTAT D'EXPLOITATION                                                        424 162       475 309        conformément aux principes de comptabilisation et d’évaluation des normes comptables internationales",
+          "page": 3
+        },
+        {
+          "field": "net_income",
+          "values": [
+            288805.0,
+            323327.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RESULTAT NET                                                                  288 805       323 327",
+          "page": 3
+        },
+        {
+          "field": "net_income_group",
+          "values": [
+            245914.0,
+            298222.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RESULTAT NET PART DU GROUPE                                                   245 914       298 222",
+          "page": 3
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            1061114.0,
+            1054061.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "PRODUIT NET BANCAIRE                                                               1 061 114                1 054 061",
+          "page": 4
+        },
+        {
+          "field": "net_income",
+          "values": [
+            335861.0,
+            327663.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "RÉSULTAT NET DE L'EXERCICE                                                           335 861                  327 663",
+          "page": 4
+        }
+      ],
+      "matched": [],
+      "verified_facts": [
+        {
+          "field": "banking_income",
+          "period_end": "2026-03-31",
+          "prior_period": "2025-03-31",
+          "value_mdh": 1269.422,
+          "prior_mdh": 1300.106,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_IFRS_V1"
+        },
+        {
+          "field": "cost_of_risk_signed",
+          "period_end": "2026-03-31",
+          "prior_period": "2025-03-31",
+          "value_mdh": -248.18,
+          "prior_mdh": -276.374,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_IFRS_V1"
+        },
+        {
+          "field": "operating_income",
+          "period_end": "2026-03-31",
+          "prior_period": "2025-03-31",
+          "value_mdh": 424.162,
+          "prior_mdh": 475.309,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_IFRS_V1"
+        },
+        {
+          "field": "net_income",
+          "period_end": "2026-03-31",
+          "prior_period": "2025-03-31",
+          "value_mdh": 288.805,
+          "prior_mdh": 323.327,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_IFRS_V1"
+        },
+        {
+          "field": "net_income_group",
+          "period_end": "2026-03-31",
+          "prior_period": "2025-03-31",
+          "value_mdh": 245.914,
+          "prior_mdh": 298.222,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_IFRS_V1"
+        },
+        {
+          "field": "equity",
+          "period_end": "2026-03-31",
+          "prior_period": "2025-12-31",
+          "value_mdh": 10967.028,
+          "prior_mdh": 10731.487,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_EQUITY_V1"
+        }
+      ],
+      "parser_revision": 40,
+      "sha256": "548371acb5b79da5f2bb61ba1926c57e433fc4720f2c2e22bb328b417f7a910b",
+      "page_count": 5,
+      "equity_scan_revision": 1
+    },
+    {
+      "symbol": "CIH",
       "url": "https://www.ammc.ma/sites/default/files/CP_CIH_Bank_T3_26.pdf",
       "title": "CIH - indicateurs du 3ème trimestre 2026",
       "published_on": "",
@@ -4045,11 +4210,24 @@
           "scope": "consolidated",
           "status": "documentary_verified",
           "rule": "CIH_IFRS_V1"
+        },
+        {
+          "field": "equity",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-12-31",
+          "value_mdh": 12198.116,
+          "prior_mdh": 10731.487,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_EQUITY_V1"
         }
       ],
       "parser_revision": 40,
       "sha256": "5eb795783457ae62a16ad64336c1bfb9127490bc26ff5ebcac3c020291c620da",
-      "page_count": 5
+      "page_count": 5,
+      "equity_scan_revision": 1
     },
     {
       "symbol": "CIH",
@@ -5257,17 +5435,17 @@
   ],
   "run": {
     "discovered": 47,
-    "attempted": 3,
-    "read": 3,
+    "attempted": 2,
+    "read": 2,
     "errors": 0,
-    "matched": 4,
+    "matched": 0,
     "archive_errors": 0,
-    "verified_facts": 50,
+    "verified_facts": 57,
     "ocr_only": 4,
     "by_symbol": {
       "AKT": 5,
       "BCP": 5,
-      "CIH": 12,
+      "CIH": 13,
       "IAM": 3,
       "LPH": 4,
       "MSA": 5,
