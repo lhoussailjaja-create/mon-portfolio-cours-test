@@ -357,8 +357,65 @@ def verified_tma(d,pages):
  return []
 
 
+
+def equity_scan_target(d):
+ u=unquote(d['url']).lower()
+ return (d['symbol']=='CIH' and ('t3' in u or 't2' in u or 't1' in u or 't4' in u or 's1' in u) and 'cp_' in u) or (d['symbol']=='IAM' and 'rfs_s1' in u)
+
+def verified_equity(d,pages):
+ """Consolidated equity is a balance-sheet stock. Compare with explicit year-end dates,
+ never prior-year earnings dates, and never use candidate rows from social accounts."""
+ if d['symbol'] not in ('CIH','IAM'):return []
+ found={}
+ for i,page in enumerate(pages,1):
+  n=norm(page)
+  ls=page.splitlines()
+  if d['symbol']=='IAM':
+   # This statement explicitly labels the consolidated scope and both date columns.
+   if not re.search(r'chiffres consolides|(?:bilan|situation financiere)[^\n]*consolid',n):continue
+   heads=[(j,re.search(r'\bpassif\s*\(en millions de mad\)\s+31/12/(20\d{2})\s+30/06/(20\d{2})\b',norm(l))) for j,l in enumerate(ls)]
+   heads=[(j,m) for j,m in heads if m and int(m[2])==int(m[1])+1]
+   unit,rule='MDH','IAM_EQUITY_V1'
+   if len(heads)!=1:continue
+   j,m=heads[0];cur=m[2]+'-06-30';prior=m[1]+'-12-31';reverse=True
+  else:
+   if not re.search(r'comptes consolides au\s+\d{2}/\d{2}/20\d{2}',n) or not re.search(r'\b(?:kmad|milliers\s+(?:de\s+)?mad)\b',n):continue
+   # CIH prints the PASSIF date columns either as full dates or short French months.
+   heads=[]
+   for j,l in enumerate(ls):
+    t=norm(l)
+    if not re.search(r'\bpassif\b',t):continue
+    m=re.search(r'(30/09|30/06|31/03|31/12)/(20\d{2})\s+31/12/(20\d{2})',t)
+    if m and int(m[2])==int(m[3])+1:
+     md=m[1];heads.append((j,m[2]+'-'+md[3:]+'-'+md[:2],m[3]+'-12-31'));continue
+    m=re.search(r'\b(sept(?:embre)?|juin|mars|dec(?:embre)?)\.?[- ](20\d{2}|\d{2})\s+dec(?:embre)?\.?[- ](20\d{2}|\d{2})\b',t)
+    if m:
+     y=int(m[2])+(2000 if len(m[2])==2 else 0);pr=int(m[3])+(2000 if len(m[3])==2 else 0)
+     md='09-30' if m[1].startswith('sept') else '06-30' if m[1]=='juin' else '03-31' if m[1]=='mars' else '12-31'
+     if y==pr+1:heads.append((j,str(y)+'-'+md,str(pr)+'-12-31'))
+   if len(heads)!=1:continue
+   j,cur,prior=heads[0];reverse=False;unit,rule='KMAD','CIH_EQUITY_V1'
+   if not re.search(r'comptes consolides au\s+'+re.escape(cur[8:]+'/'+cur[5:7]+'/'+cur[:4]),n):continue
+  # Stop at the total liability line; only the exact total equity label is admitted.
+  candidates=[]
+  for l in ls[j+1:]:
+   ps=cells(l)
+   label=norm(ps[0]) if ps else ''
+   if label.startswith('total passif'):break
+   if label!='capitaux propres' or len(ps)!=3:continue
+   v,w=number(ps[1]),number(ps[2])
+   if v is None or w is None:continue
+   if reverse:v,w=w,v
+   factor=.001 if unit=='KMAD' else 1
+   candidates.append(makefact('equity',cur,prior,v*factor,w*factor,i,unit,rule))
+  if len(candidates)==1:
+   x=candidates[0];key=(cur,prior)
+   if key in found and (x['value_mdh'],x['prior_mdh'])!=(found[key]['value_mdh'],found[key]['prior_mdh']):return []
+   found.setdefault(key,x)
+ return list(found.values()) if len(found)==1 else []
+
 def verified_all(d,pages):
- return verified_quarter(d,pages)+verified_akt(d,pages)+verified_bank(d,pages)+verified_wtc(d,pages)+verified_cih(d,pages)+verified_lph(d,pages)+verified_iam(d,pages)+verified_msa(d,pages)+verified_tma(d,pages)
+ return verified_quarter(d,pages)+verified_akt(d,pages)+verified_bank(d,pages)+verified_wtc(d,pages)+verified_cih(d,pages)+verified_lph(d,pages)+verified_iam(d,pages)+verified_msa(d,pages)+verified_tma(d,pages)+verified_equity(d,pages)
 
 def pdf_ocr(b):
  # Readability fallback only — never use OCR for approved numeric facts.
@@ -396,6 +453,7 @@ def audit(d,central):
       a={'field':r['field'],'value_mdh':x,'period_end':c['period_end'],'page':i,'unit':r['unit'],'status':'central_value_found_in_pdf'}
       if a not in result['matched']:result['matched'].append(a)
   result['status']='read' if any(p.strip() for p in pages) else 'unreadable'
+  if equity_scan_target(d):result['equity_scan_revision']=1
   if result['status']=='read':result['verified_facts']=verified_all(d,pages)
   else:
    ocr=pdf_ocr(b)
@@ -448,7 +506,7 @@ def run():
     u=d['url'].lower()
     return ('t3' in u and sym in ('CIH','LPH','IAM')) or (sym=='IAM' and 'rfs_s1' in u) or (sym=='MSA' and 'marsa_s1' in u) or (sym=='TMA' and 'rfs_s1' in u)
    return (sym in ('AKT','BCP','CIH','VCN') and 'trimestre' in norm(d['title']) and ('T3' in d['url'] or 't3_26' in d['url'].lower()) or sym=='WTC' and d['url'].endswith('DR_WATEC%20S.A_038_2026_0.pdf'))
-  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or profile(d) and old[d['url']].get('parser_revision',0)<(40 if sym in ('CIH','LPH','IAM','MSA','TMA') else 39))]
+  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or (equity_scan_target(d) and old[d['url']].get('equity_scan_revision',0)<1) or profile(d) and old[d['url']].get('parser_revision',0)<(40 if sym in ('CIH','LPH','IAM','MSA','TMA') else 39))]
   ds.sort(key=lambda d:(d['url'] not in old, profile(d) and 'ammc.ma' in urlsplit(d['url']).netloc, profile(d), old.get(d['url'],{}).get('status') in ['error','unreadable']),reverse=True)
   pending.extend(ds[:3] if sym in ('VCN','MSA') else ds[:2])
  if not pending:
@@ -489,6 +547,17 @@ def test():
  bp='Compte de résultat consolidé IFRS en KMAD\n30/09/2026  30/09/2025\nPRODUIT NET BANCAIRE  19 753 100  20 403 757\nRésultat net  5 752 912  5 175 055'
  assert len(verified_bank(bank,[bp]))==2
  assert not verified_bank(bank,[bp.replace('30/09/2025','31/12/2025')])
- print('J39 tests : dates, unités, périmètre et comparaison homologue OK')
+ iam={'symbol':'IAM','url':'https://www.ammc.ma/sites/default/files/Maroc_Telecom_RFS_S1_26.pdf'}
+ ip='CHIFFRES CONSOLIDÉS EN DIRHAMS\nPASSIF (en millions de MAD)  31/12/2025  30/06/2026\nCapitaux propres - part du groupe  20 478  19 409\nCapitaux propres  24 785  23 396\nTotal passif  75 811  77 454'
+ v=verified_equity(iam,[ip]);assert len(v)==1 and v[0]['value_mdh']==23396 and v[0]['prior_mdh']==24785
+ assert not verified_equity(iam,[ip.replace('CHIFFRES CONSOLIDÉS','COMPTES SOCIAUX')])
+ assert not verified_equity(iam,[ip.replace('31/12/2025','30/06/2025')])
+ cih={'symbol':'CIH','url':'https://www.ammc.ma/sites/default/files/CP_CIH_Bank_T3_26.pdf'}
+ cp='PASSIF  sept.-26  déc.-25\nCapitaux propres  12 198 116  10 731 487\nTOTAL PASSIF  175 967 256  163 688 195\nCOMPTES CONSOLIDÉS AU 30/09/2026 (En milliers MAD)'
+ v=verified_equity(cih,[cp]);assert len(v)==1 and v[0]['value_mdh']==12198.116 and v[0]['prior_period']=='2025-12-31'
+ assert not verified_equity(cih,[cp.replace('déc.-25','sept.-25')])
+ assert not verified_equity(cih,[cp.replace('En milliers MAD','En MAD')])
+ assert not verified_equity(cih,[cp.replace('COMPTES CONSOLIDÉS','COMPTES SOCIAUX')])
+ print('J56 tests : périmètre, unités, dates et comparaison bilan OK')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--test',action='store_true');a=p.parse_args();test() if a.test else run()
