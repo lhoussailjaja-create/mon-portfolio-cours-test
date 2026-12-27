@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-27T12:22:31.591115+00:00",
+  "checked_at": "2026-12-27T14:31:49.300328+00:00",
   "source_checked_at": "2026-12-25T22:02:06+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
@@ -3048,11 +3048,24 @@
           "scope": "consolidated",
           "status": "documentary_verified",
           "rule": "IAM_REPORTED_V1"
+        },
+        {
+          "field": "equity",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-12-31",
+          "value_mdh": 23396.0,
+          "prior_mdh": 24785.0,
+          "page": 23,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "IAM_EQUITY_V1"
         }
       ],
       "parser_revision": 40,
       "sha256": "4725a0af572837af7bf175881e4cd2403bf3f5a4b660b0dddb94fe1468591965",
-      "page_count": 51
+      "page_count": 51,
+      "equity_scan_revision": 1
     },
     {
       "symbol": "CIH",
@@ -3858,6 +3871,32 @@
       "parser_revision": 40,
       "sha256": "38fe7c694a6dde5082b9c17a84ef4206b251d886fdf96c81bf67cece5add195e",
       "page_count": 2
+    },
+    {
+      "symbol": "CIH",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-10/no_ak_cih_022_2026_0.pdf",
+      "title": "CIH Bank - l'AMMC vise le prospectus relatif à l’augmentation du capital social par apport en numéraire avec suppression du DPS",
+      "published_on": "2026-07-08",
+      "status": "read",
+      "candidates": [],
+      "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
+      "sha256": "c9ef71f68d5fa08ab344c04012d03a3b4ec5c23b20fb53a69ecf92f67d23647b",
+      "page_count": 41
+    },
+    {
+      "symbol": "CIH",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/no_ak_cih_023_2025.pdf",
+      "title": "CIH Bank - l'AMMC vise le prospectus relatif à l’augmentation du capital social de Crédit Immobilier et Hôtelier réservée aux membres du personnel du CIH BANK et de ses Filiales",
+      "published_on": "2026-07-08",
+      "status": "read",
+      "candidates": [],
+      "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
+      "sha256": "1577403e6f5451ae732006300c067fb9901e55d75a5d18dd850ae71fed7e3a6c",
+      "page_count": 33
     },
     {
       "symbol": "CIH",
@@ -5218,17 +5257,17 @@
   ],
   "run": {
     "discovered": 47,
-    "attempted": 2,
-    "read": 2,
+    "attempted": 3,
+    "read": 3,
     "errors": 0,
-    "matched": 0,
+    "matched": 4,
     "archive_errors": 0,
-    "verified_facts": 49,
+    "verified_facts": 50,
     "ocr_only": 4,
     "by_symbol": {
       "AKT": 5,
       "BCP": 5,
-      "CIH": 10,
+      "CIH": 12,
       "IAM": 3,
       "LPH": 4,
       "MSA": 5,
