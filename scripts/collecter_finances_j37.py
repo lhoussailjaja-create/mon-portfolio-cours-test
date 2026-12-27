@@ -559,7 +559,9 @@ def audit(d,central):
   if equity_scan_target(d):result['equity_scan_revision']=1
   if vcn_s1_target(d) and result['status']=='read':result['vcn_s1_scan_revision']=1
   if balance_scan_target(d) and result['status']=='read':result['balance_scan_revision']=1
-  if wtc_s1_target(d) and result['status']=='read':result['wtc_s1_scan_revision']=1
+  if wtc_s1_target(d) and result['status']=='read':
+   result['wtc_s1_scan_revision']=2
+   result['wtc_header_audit']=[l.strip()[:240] for i,p in enumerate(pages,1) if i==160 for l in p.splitlines() if re.search(r'indicateurs|en kmad|var\.|analyse de la periode|capitaux propres|endettement net',norm(l),re.I)][:20]
   if result['status']=='read':result['verified_facts']=verified_all(d,pages)
   else:
    ocr=pdf_ocr(b)
@@ -612,7 +614,7 @@ def run():
     u=d['url'].lower()
     return ('t3' in u and sym in ('CIH','LPH','IAM')) or (sym=='IAM' and 'rfs_s1' in u) or (sym=='MSA' and 'marsa_s1' in u) or (sym=='TMA' and 'rfs_s1' in u)
    return (sym in ('AKT','BCP','CIH','VCN') and 'trimestre' in norm(d['title']) and ('T3' in d['url'] or 't3_26' in d['url'].lower()) or sym=='WTC' and d['url'].endswith('DR_WATEC%20S.A_038_2026_0.pdf'))
-  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or (equity_scan_target(d) and old[d['url']].get('equity_scan_revision',0)<1) or (vcn_s1_target(d) and old[d['url']].get('vcn_s1_scan_revision',0)<1) or (balance_scan_target(d) and old[d['url']].get('balance_scan_revision',0)<1) or (wtc_s1_target(d) and old[d['url']].get('wtc_s1_scan_revision',0)<1) or profile(d) and old[d['url']].get('parser_revision',0)<(40 if sym in ('CIH','LPH','IAM','MSA','TMA') else 39))]
+  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or (equity_scan_target(d) and old[d['url']].get('equity_scan_revision',0)<1) or (vcn_s1_target(d) and old[d['url']].get('vcn_s1_scan_revision',0)<1) or (balance_scan_target(d) and old[d['url']].get('balance_scan_revision',0)<1) or (wtc_s1_target(d) and old[d['url']].get('wtc_s1_scan_revision',0)<2) or profile(d) and old[d['url']].get('parser_revision',0)<(40 if sym in ('CIH','LPH','IAM','MSA','TMA') else 39))]
   ds.sort(key=lambda d:(d['url'] not in old, (profile(d) or vcn_s1_target(d) or balance_scan_target(d) or wtc_s1_target(d)) and 'ammc.ma' in urlsplit(d['url']).netloc, profile(d), old.get(d['url'],{}).get('status') in ['error','unreadable']),reverse=True)
   pending.extend(ds[:3] if sym in ('VCN','MSA') else ds[:2])
  if not pending:
