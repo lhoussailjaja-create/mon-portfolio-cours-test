@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-27T14:32:54.793245+00:00",
+  "checked_at": "2026-12-27T16:56:02.633385+00:00",
   "source_checked_at": "2026-12-25T22:02:06+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
@@ -3213,11 +3213,24 @@
           "scope": "consolidated",
           "status": "documentary_verified",
           "rule": "CIH_IFRS_V1"
+        },
+        {
+          "field": "equity",
+          "period_end": "2026-09-30",
+          "prior_period": "2025-12-31",
+          "value_mdh": 12198.116,
+          "prior_mdh": 10731.487,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_EQUITY_V1"
         }
       ],
       "parser_revision": 40,
       "sha256": "5eb795783457ae62a16ad64336c1bfb9127490bc26ff5ebcac3c020291c620da",
-      "page_count": 5
+      "page_count": 5,
+      "equity_scan_revision": 1
     },
     {
       "symbol": "CIH",
@@ -3418,8 +3431,11 @@
       "status": "read",
       "candidates": [],
       "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
       "sha256": "dcff43e26057fb7fa43c81f58a57aebf9a0af0d1fb58e1219b807c03750f3a5d",
-      "page_count": 2
+      "page_count": 2,
+      "equity_scan_revision": 1
     },
     {
       "symbol": "CIH",
@@ -5440,7 +5456,7 @@
     "errors": 0,
     "matched": 0,
     "archive_errors": 0,
-    "verified_facts": 57,
+    "verified_facts": 58,
     "ocr_only": 4,
     "by_symbol": {
       "AKT": 5,
