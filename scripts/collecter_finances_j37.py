@@ -449,7 +449,7 @@ def run():
     return ('t3' in u and sym in ('CIH','LPH','IAM')) or (sym=='IAM' and 'rfs_s1' in u) or (sym=='MSA' and 'marsa_s1' in u) or (sym=='TMA' and 'rfs_s1' in u)
    return (sym in ('AKT','BCP','CIH','VCN') and 'trimestre' in norm(d['title']) and ('T3' in d['url'] or 't3_26' in d['url'].lower()) or sym=='WTC' and d['url'].endswith('DR_WATEC%20S.A_038_2026_0.pdf'))
   ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or profile(d) and old[d['url']].get('parser_revision',0)<(40 if sym in ('CIH','LPH','IAM','MSA','TMA') else 39))]
-  ds.sort(key=lambda d:(profile(d) and 'ammc.ma' in urlsplit(d['url']).netloc,old.get(d['url'],{}).get('status') in ['error','unreadable'],profile(d),d['url'] not in old),reverse=True)
+  ds.sort(key=lambda d:(d['url'] not in old, profile(d) and 'ammc.ma' in urlsplit(d['url']).netloc, profile(d), old.get(d['url'],{}).get('status') in ['error','unreadable']),reverse=True)
   pending.extend(ds[:3] if sym in ('VCN','MSA') else ds[:2])
  if not pending:
   pending=active[:9]
@@ -457,6 +457,8 @@ def run():
   fresh=list(pool.map(lambda d:audit(d,central.get(d['symbol'],[])),pending))
  for d in fresh:
   prev=old.get(d['url'])
+  # Never replace verified text evidence with OCR-only extraction of the same PDF.
+  if prev and prev.get('verified_facts') and d.get('ocr_only') and prev.get('sha256')==d.get('sha256'):continue
   if d['status']=='read' or not prev or prev.get('status')!='read':old[d['url']]=d
  # Keep successful prior records, not unbounded private or full text.
  docs=sorted(old.values(),key=lambda d:(d['symbol'],d.get('published_on',''),d['url']),reverse=True)[:180]
