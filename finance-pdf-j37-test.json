@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-27T12:21:26.868168+00:00",
+  "checked_at": "2026-12-27T12:22:31.591115+00:00",
   "source_checked_at": "2026-12-25T22:02:06+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
@@ -3434,6 +3434,420 @@
     },
     {
       "symbol": "CIH",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/dr_cih_011_2026_0-2%29.pdf",
+      "title": "CIH Bank : Document de référence relatif à l'exercice 2025 et au premier trimestre 2026",
+      "published_on": "2026-07-09",
+      "status": "read",
+      "candidates": [
+        {
+          "field": "net_income",
+          "values": [
+            242592.0,
+            232261.0,
+            252153.0
+          ],
+          "unit": null,
+          "scope_hint": "unknown",
+          "line": "Résultat net                                    242 592                 232 261                 252 153",
+          "page": 84
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            10254.0,
+            13498.0,
+            16038.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Produit net bancaire                                               10 254           13 498          16 038",
+          "page": 87
+        },
+        {
+          "field": "net_income_group",
+          "values": [
+            1371.0,
+            3464.0,
+            4974.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Résultat net part du groupe                                         1 371           3 464            4 974",
+          "page": 87
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            4468202.0,
+            4739507.0,
+            5422526.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "PNB                        4 468 202         4 739 507           6,07%         5 422 526              14,41%",
+          "page": 140
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            1196020.0,
+            1587949.0,
+            1885127.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Résultat d'exploitation     1 196 020        1 587 949          32,77%          1 885 127             18,71%",
+          "page": 140
+        },
+        {
+          "field": "cost_of_risk",
+          "values": [
+            1280559.0,
+            1071601.0,
+            1209369.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Coût du risque             1 280 559         1 071 601          -16,32%         1 209 369             12,86%",
+          "page": 140
+        },
+        {
+          "field": "net_income_group",
+          "values": [
+            710393.0,
+            875878.0,
+            1089362.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "RNPG                         710 393          875 878           23,29%              1 089 362         24,37%",
+          "page": 140
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            4468202.0,
+            4739507.0,
+            5422526.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "PRODUIT NET BANCAIRE                                     4 468 202                  4 739 507         6,1%             5 422 526         14,4%",
+          "page": 169
+        },
+        {
+          "field": "cost_of_risk",
+          "values": [
+            1280559.0,
+            1071601.0,
+            1209369.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Coût du risque                                           1 280 559                   1 071 601       -16,3%            1 209 369          12,9%",
+          "page": 169
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            1196020.0,
+            1587949.0,
+            1885127.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RESULTAT D'EXPLOITATION                                  1 196 020                  1 587 949        32,8%             1 885 127          18,7%",
+          "page": 169
+        },
+        {
+          "field": "net_income",
+          "values": [
+            776967.0,
+            966041.0,
+            1220478.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RESULTAT NET                                                 776 967                 966 041         24,3%             1 220 478         26,3%",
+          "page": 169
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            4468202.0,
+            4739507.0,
+            5422526.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "PRODUIT NET BANCAIRE                                            4 468 202   4 739 507          6,1%        5 422 526            14,4%",
+          "page": 170
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            4468202.0,
+            4739507.0,
+            5422526.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "PRODUIT NET BANCAIRE                                          4 468 202              4 739 507             6,1%               5 422 526             14,4%",
+          "page": 176
+        },
+        {
+          "field": "cost_of_risk",
+          "values": [
+            1280559.0,
+            1071601.0,
+            1209369.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Coût du risque*                                                     1 280 559             1 071 601             -16,3%             1 209 369               12,9%",
+          "page": 177
+        },
+        {
+          "field": "cost_of_risk",
+          "values": [
+            1280559.0,
+            1071601.0,
+            1209369.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Coût du risque                              1 280 559          1 071 601         -16,3%             1 209 369                12,9%",
+          "page": 178
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            1196020.0,
+            1587949.0,
+            1885127.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "RESULTAT D'EXPLOITATION                     1 196 020          1 587 949         32,8%              1 885 127                18,7%",
+          "page": 178
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            1196020.0,
+            1587949.0,
+            1885127.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "RESULTAT D'EXPLOITATION                    1 196 020        1 587 949           32,8%            1 885 127              18,7%",
+          "page": 178
+        },
+        {
+          "field": "net_income",
+          "values": [
+            776967.0,
+            966041.0,
+            1220478.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "RESULTAT NET                                   776 967              966 041            24,3%             1 220 478                  26,3%",
+          "page": 179
+        },
+        {
+          "field": "net_income",
+          "values": [
+            776967.0,
+            966041.0,
+            1220478.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Résultat Net                      776 967                    966 041                         9,28%                       1 220 478                      24,33%",
+          "page": 180
+        },
+        {
+          "field": "equity",
+          "values": [
+            7543081.0,
+            8437448.0,
+            10731487.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Capitaux propres                 7 543 081                 8 437 448                         6,49%                      10 731 487                       11,86%",
+          "page": 180
+        },
+        {
+          "field": "equity",
+          "values": [
+            7543081.0,
+            8437448.0,
+            10731487.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Capitaux propres                                             7 543 081     8 437 448         11,9%         10 731 487                27,2%",
+          "page": 190
+        },
+        {
+          "field": "net_income",
+          "values": [
+            776967.0,
+            966041.0,
+            1089362.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Résultat net de l'exercice                             776 967        966 041         24,3%              1 089 362                  12,8%",
+          "page": 196
+        },
+        {
+          "field": "equity",
+          "values": [
+            7543081.0,
+            8437448.0,
+            10731487.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Capitaux propres                                      7 543 081      8 437 448        11,9%              10 731 487                27,19%",
+          "page": 196
+        },
+        {
+          "field": "equity",
+          "values": [
+            7543081.0,
+            8437448.0,
+            10731487.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Capitaux propres                                   7 543 081     8 437 448          11,9%         10 731 487               27,19%",
+          "page": 198
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            1300.11,
+            1269.42
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "PNB                  1 300,11          1 269,42          -2,36%",
+          "page": 205
+        },
+        {
+          "field": "cost_of_risk",
+          "values": [
+            276.37,
+            248.18
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Coût du risque             276,37            248,18           -10,20%",
+          "page": 205
+        },
+        {
+          "field": "net_income_group",
+          "values": [
+            298.22,
+            245.91
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "RNPG                  298,22            245,91           -17,54%",
+          "page": 205
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            1300106.0,
+            1269422.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "PRODUIT NET BANCAIRE                                        1 300 106   1 269 422   -2,36%",
+          "page": 210
+        },
+        {
+          "field": "cost_of_risk",
+          "values": [
+            -276374.0,
+            -248180.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Coût du risque                                              -276 374    -248 180    -10,20%",
+          "page": 210
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            475309.0,
+            424162.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RESULTAT D'EXPLOITATION                                     475 309     424 162     -10,76%",
+          "page": 210
+        },
+        {
+          "field": "net_income",
+          "values": [
+            323327.0,
+            288805.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RESULTAT NET                                                323 327            288 805          -10,68%",
+          "page": 211
+        },
+        {
+          "field": "equity",
+          "values": [
+            10731487.0,
+            10967028.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "Capitaux propres                                         10 731 487        10 967 028      2,19%",
+          "page": 212
+        },
+        {
+          "field": "equity",
+          "values": [
+            272696.0,
+            260415.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "capitaux propres                                             272 696            260 415",
+          "page": 212
+        }
+      ],
+      "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
+      "sha256": "40508ae6a2e1e869d9b670cf0a319d508d5e583f21f7cfdbdb60dc4b25fd3b4a",
+      "page_count": 236
+    },
+    {
+      "symbol": "CIH",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/communique-visa-cih-auk-750.pdf",
+      "title": "CIH Bank - CP suite au visa de l'AMMC sur le prospectus relatif à l’augmentation du capital de 750 MMAD réservée au public",
+      "published_on": "2026-07-09",
+      "status": "read",
+      "candidates": [],
+      "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
+      "sha256": "60546fd002c367a00aff2dcbfb2a9cb9a4a3af866d6f535db755074dc5e96b9b",
+      "page_count": 2
+    },
+    {
+      "symbol": "CIH",
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/communique-visa-cih-auk-250.pdf",
       "title": "CIH Bank - CP suite au visa de l'AMMC sur le prospectus relatif à l’augmentation du capital de 250 MMAD réservée aux salariés",
       "published_on": "2026-07-09",
@@ -4814,7 +5228,7 @@
     "by_symbol": {
       "AKT": 5,
       "BCP": 5,
-      "CIH": 8,
+      "CIH": 10,
       "IAM": 3,
       "LPH": 4,
       "MSA": 5,
