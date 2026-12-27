@@ -485,8 +485,40 @@ def verified_balance_j60(d,pages):
  key=lambda xs:[(x['field'],x['period_end'],x['prior_period'],x['value_mdh'],x['prior_mdh']) for x in xs]
  return found[0] if all(key(x)==key(found[0]) for x in found) else []
 
+def wtc_s1_target(d):
+ return d['symbol']=='WTC' and re.fullmatch(r'dr_watec s\.a_038_2026(?:_0)?\.pdf',unquote(d['url']).lower().rsplit('/',1)[-1]) is not None
+
+def verified_wtc_s1(d,pages):
+ """Only consolidated, explicitly dated tables; EBE is not renamed EBITDA."""
+ if not wtc_s1_target(d):return []
+ found=[]
+ for i,page in enumerate(pages,1):
+  n=norm(page)
+  if page_unit(page)!='KMAD' or not re.search(r'indicateurs\s+consolides\s+semestriels',n):continue
+  mode=None;out={};year=None
+  labels={"chiffre d'affaires":'revenue','ebe':'gross_operating_surplus',"resultat d'exploitation":'operating_income','resultat net':'net_income','capitaux propres':'equity','endettement net':'net_debt'}
+  for l in page.splitlines():
+   t=norm(l)
+   if re.search(r'indicateurs\s+consolides\s+semestriels',t):mode='section';continue
+   if not mode:continue
+   if re.search(r'analyse de la periode',t):break
+   h=re.search(r'en\s+kmad\s+s1\s+(20\d\d)\s+s1\s+(20\d\d)\s+var',t)
+   if h and int(h[2])==int(h[1])+1:mode='flow';year=int(h[2]);continue
+   h=re.search(r'en\s+kmad\s+(20\d\d)\s+s1\s+(20\d\d)\s+var',t)
+   if h and year==int(h[2])==int(h[1])+1:mode='balance';continue
+   ps=cells(l);k=labels.get(norm(ps[0])) if ps else None
+   if not k or len(ps)!=4 or not re.fullmatch(r'[<>+−-]?\s*[-+−]?\d+(?:[,.]\d+)?\s*%',ps[3]):continue
+   if (mode=='flow' and k in ('revenue','gross_operating_surplus','operating_income','net_income')) or (mode=='balance' and k in ('equity','net_debt')):
+    w,v=number(ps[1]),number(ps[2])
+    if w is None or v is None or k in out:break
+    cur=f'{year}-06-30';prior=f'{year-1}-'+('12-31' if mode=='balance' else '06-30')
+    rule='WTC_S1_BALANCE_V1' if mode=='balance' else 'WTC_S1_RESULTS_V1'
+    out[k]=makefact(k,cur,prior,v/1000,w/1000,i,'KMAD',rule)
+  if set(out)==set(labels.values()):found.append(list(out.values()))
+ return found[0] if len(found)==1 else []
+
 def verified_all(d,pages):
- return verified_quarter(d,pages)+verified_akt(d,pages)+verified_bank(d,pages)+verified_wtc(d,pages)+verified_cih(d,pages)+verified_lph(d,pages)+verified_iam(d,pages)+verified_msa(d,pages)+verified_tma(d,pages)+verified_equity(d,pages)+verified_vcn_s1(d,pages)+verified_balance_j60(d,pages)
+ return verified_quarter(d,pages)+verified_akt(d,pages)+verified_bank(d,pages)+verified_wtc(d,pages)+verified_cih(d,pages)+verified_lph(d,pages)+verified_iam(d,pages)+verified_msa(d,pages)+verified_tma(d,pages)+verified_equity(d,pages)+verified_vcn_s1(d,pages)+verified_balance_j60(d,pages)+verified_wtc_s1(d,pages)
 
 def pdf_ocr(b):
  # Readability fallback only — never use OCR for approved numeric facts.
@@ -527,6 +559,7 @@ def audit(d,central):
   if equity_scan_target(d):result['equity_scan_revision']=1
   if vcn_s1_target(d) and result['status']=='read':result['vcn_s1_scan_revision']=1
   if balance_scan_target(d) and result['status']=='read':result['balance_scan_revision']=1
+  if wtc_s1_target(d) and result['status']=='read':result['wtc_s1_scan_revision']=1
   if result['status']=='read':result['verified_facts']=verified_all(d,pages)
   else:
    ocr=pdf_ocr(b)
@@ -579,8 +612,8 @@ def run():
     u=d['url'].lower()
     return ('t3' in u and sym in ('CIH','LPH','IAM')) or (sym=='IAM' and 'rfs_s1' in u) or (sym=='MSA' and 'marsa_s1' in u) or (sym=='TMA' and 'rfs_s1' in u)
    return (sym in ('AKT','BCP','CIH','VCN') and 'trimestre' in norm(d['title']) and ('T3' in d['url'] or 't3_26' in d['url'].lower()) or sym=='WTC' and d['url'].endswith('DR_WATEC%20S.A_038_2026_0.pdf'))
-  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or (equity_scan_target(d) and old[d['url']].get('equity_scan_revision',0)<1) or (vcn_s1_target(d) and old[d['url']].get('vcn_s1_scan_revision',0)<1) or (balance_scan_target(d) and old[d['url']].get('balance_scan_revision',0)<1) or profile(d) and old[d['url']].get('parser_revision',0)<(40 if sym in ('CIH','LPH','IAM','MSA','TMA') else 39))]
-  ds.sort(key=lambda d:(d['url'] not in old, (profile(d) or vcn_s1_target(d) or balance_scan_target(d)) and 'ammc.ma' in urlsplit(d['url']).netloc, profile(d), old.get(d['url'],{}).get('status') in ['error','unreadable']),reverse=True)
+  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or (equity_scan_target(d) and old[d['url']].get('equity_scan_revision',0)<1) or (vcn_s1_target(d) and old[d['url']].get('vcn_s1_scan_revision',0)<1) or (balance_scan_target(d) and old[d['url']].get('balance_scan_revision',0)<1) or (wtc_s1_target(d) and old[d['url']].get('wtc_s1_scan_revision',0)<1) or profile(d) and old[d['url']].get('parser_revision',0)<(40 if sym in ('CIH','LPH','IAM','MSA','TMA') else 39))]
+  ds.sort(key=lambda d:(d['url'] not in old, (profile(d) or vcn_s1_target(d) or balance_scan_target(d) or wtc_s1_target(d)) and 'ammc.ma' in urlsplit(d['url']).netloc, profile(d), old.get(d['url'],{}).get('status') in ['error','unreadable']),reverse=True)
   pending.extend(ds[:3] if sym in ('VCN','MSA') else ds[:2])
  if not pending:
   pending=active[:9]
@@ -645,6 +678,13 @@ def test():
  pp="Tableau de variation des capitaux propres consolidés (en KMAD)\nPart Groupe  Minoritaires  Total\nCapitaux propres clôture 31/12/2025  2 033 125  29 170 028  11 208 428  34 890  -994 438  41 452 033  20 981 040  62 433 073\nCapitaux propres clôture 30/06/2026  2 033 125  30 164 173  12 151 961  -413 567  -1 401 774  42 533 918  21 052 214  63 586 132"
  v=verified_balance_j60(d,[pp]);assert len(v)==1 and v[0]['value_mdh']==63586.132 and v[0]['prior_mdh']==62433.073
  assert not verified_balance_j60(d,[pp.replace('63 586 132','63 500 132')])
+ d={'symbol':'WTC','url':'https://www.ammc.ma/sites/default/files/DR_WATEC%20S.A_038_2026_0.pdf'}
+ pp="III.4 Indicateurs consolidés semestriels\nEn KMAD  S1 2025  S1 2026  Var. S1 25 - S1 26\nChiffre d'affaires  244 911  272 404  11,2%\nEBE  64 388  83 411  29,5%\nRésultat d'exploitation  62 925  87 200  38,6%\nRésultat net  43 417  54 465  25,4%\nEn KMAD  2025  S1 2026  Var. 25 - S1 26\nCapitaux propres  167 293  197 637  18,1%\nEndettement net  4 945  -26 516  <-100%"
+ v=verified_wtc_s1(d,[pp]);assert len(v)==6 and v[-1]['prior_period']=='2025-12-31' and v[-1]['value_mdh']==-26.516
+ assert v[1]['field']=='gross_operating_surplus' and v[1]['value_mdh']==83.411
+ assert not verified_wtc_s1(d,[pp.replace('consolidés','sociaux')])
+ assert not verified_wtc_s1(d,[pp.replace('2025  S1 2026','2024  S1 2026')])
+ print('J61 tests : Watec résultats et bilan OK')
  print('J60 tests : bilans BCP et Marsa OK')
  print('J59 tests : comparatifs Vicenne OK')
  print('J56 tests : périmètre, unités, dates et comparaison bilan OK')
