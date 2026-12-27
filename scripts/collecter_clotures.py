@@ -248,12 +248,55 @@ def validate_example(data):
     assert data["central_volume_total"]==2730619
 
 
+def backfill_dates(today, manifest, attempts):
+    """Bounded rolling backfill; failed dates never block unexplored history."""
+    fresh, retry = [], []
+    for offset in range(10, 731):
+        day = today - timedelta(days=offset)
+        key = day.isoformat()
+        if day.weekday() >= 5 or key in manifest:
+            continue
+        last = attempts.get(key, {})
+        if not last:
+            fresh.append(day)
+            continue
+        try:
+            checked = datetime.strptime(last.get("checked", ""), "%Y-%m-%d").date()
+        except ValueError:
+            checked = day
+        cooldown = 30 if last.get("status") == "absent" else min(14, 2 ** min(4, max(1, int(last.get("failures", 1)))))
+        if (today - checked).days >= cooldown:
+            retry.append(day)
+    # Reserve two of eight attempts for old errors; use all capacity if no retry.
+    selected = fresh[:6] + retry[:2]
+    selected += [d for d in fresh[6:] + retry[2:] if d not in selected][:8-len(selected)]
+    return selected
+
+
+def test_backfill():
+    today = datetime.strptime("2026-12-27", "%Y-%m-%d").date()
+    errors = {(today-timedelta(days=i)).isoformat(): {"status":"error","checked":today.isoformat()} for i in range(10, 30)}
+    days = backfill_dates(today, {}, errors)
+    assert len(days) == 8 and all(d.weekday()<5 and (today-d).days>=30 for d in days)
+    stale = {k: {**v, "checked":"2026-12-01"} for k,v in errors.items()}
+    stale[next(iter(stale))]["status"] = "absent"
+    days = backfill_dates(today, {}, stale)
+    assert len(days)==8 and sum(d.isoformat() in stale for d in days)==2
+    first=backfill_dates(today, {}, {})[0]
+    assert first not in backfill_dates(today, {first.isoformat(): {}}, {})
+    print("J55: backfill, rotation, absence and preservation OK")
+
+
 def main():
     import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument("--date")
     parser.add_argument("--days",type=int,default=10)
+    parser.add_argument("--test",action="store_true")
     args=parser.parse_args()
+    if args.test:
+        test_backfill()
+        return
     today=datetime.now(ZoneInfo("Africa/Casablanca")).date()
     if args.date:
         dates=[datetime.strptime(args.date,"%Y-%m-%d").date()]
@@ -265,19 +308,7 @@ def main():
     attempts_path = Path("bulletins-test-attempts.json")
     attempts = read_archive(attempts_path)
     if not args.date:
-        # Recover two years in small batches, from recent to older. No weekend downloads.
-        missing = []
-        for offset in range(10,731):
-            day=today-timedelta(days=offset)
-            key=day.isoformat()
-            last=attempts.get(key,{})
-            if day.weekday()>=5 or key in manifest or last.get("status")=="absent":
-                continue
-            if last.get("revision")==3 and last.get("checked") and today.isoformat()<=last.get("checked"):
-                continue
-            missing.append(day)
-            if len(missing)>=8: break
-        dates=dates+missing
+        dates=dates+backfill_dates(today, manifest, attempts)
     for day in dates:
         key=day.isoformat()
         path=STUDIES_DIR/f"{key}.json"
@@ -298,11 +329,11 @@ def main():
             print(f"{key}: {manifest[key]}, volume {data['central_volume_total']}")
         except HTTPError as error:
             if args.date: raise
-            attempts[key]={"status":"absent" if error.code in (404,410) else "error","checked":today.isoformat(),"revision":3,"detail":str(error)[:160]}
+            attempts[key]={"status":"absent" if error.code in (404,410) else "error","checked":today.isoformat(),"revision":4,"failures":int(attempts.get(key,{}).get("failures",0))+1,"detail":str(error)[:160]}
             print(f"{key}: {attempts[key]}")
         except Exception as error:
             if args.date: raise
-            attempts[key]={"status":"error","checked":today.isoformat(),"revision":3,"detail":str(error)[:250]}
+            attempts[key]={"status":"error","checked":today.isoformat(),"revision":4,"failures":int(attempts.get(key,{}).get("failures",0))+1,"detail":str(error)[:250]}
             print(f"{key}: {attempts[key]}")
     attempts_path.write_text(json.dumps(attempts,indent=2,sort_keys=True)+"\n")
     MANIFEST.write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
