@@ -439,8 +439,54 @@ def verified_vcn_s1(d,pages):
    if set(out)==set(aliases.values()):found.append(list(out.values()))
  return found[0] if len(found)==1 else []
 
+def balance_scan_target(d):
+ u=unquote(d['url']).lower()
+ return (d['symbol']=='MSA' and 'marsa_rfs_s1' in u) or (d['symbol']=='BCP' and re.search(r'bcp_s1_',u) is not None)
+
+def verified_balance_j60(d,pages):
+ """Read explicit period headers, never sector columns as historical values."""
+ if not balance_scan_target(d):return []
+ found=[]
+ for i,page in enumerate(pages,1):
+  n=norm(page)
+  if d['symbol']=='MSA':
+   if page_unit(page)!='MDH' or 'structure financiere consolidee' not in n:continue
+   hs=[(j,re.search(r'\ban\s+(20\d\d)\s+s1\s+(20\d\d)\s+variation\b',norm(l))) for j,l in enumerate(page.splitlines())]
+   hs=[(j,m) for j,m in hs if m and int(m[2])==int(m[1])+1]
+   if len(hs)!=1:continue
+   j,m=hs[0];cur=m[2]+'-06-30';prior=m[1]+'-12-31'
+   labels={'fonds propres consolides':'equity','endettement net':'net_debt','dettes de financement':'debt','tresorerie disponible':'cash'}
+   out={}
+   for l in page.splitlines()[j+1:]:
+    ps=cells(l);k=labels.get(norm(ps[0])) if ps else None
+    if not k or len(ps)!=4:continue
+    w,v=number(ps[1]),number(ps[2])
+    if w is None or v is None or k in out:break
+    out[k]=(v,w)
+   if set(out)==set(labels.values()) and all(abs(out['debt'][j]-out['cash'][j]-out['net_debt'][j])<=1 for j in (0,1)):
+    found.append([makefact(k,cur,prior,*out[k],i,'MDH','MSA_BALANCE_S1_V1') for k in ('equity','net_debt')])
+  else:
+   if page_unit(page)!='KMAD' or 'tableau de variation des capitaux propres consolides' not in n:continue
+   if not re.search(r'part\s+(?:du\s+)?groupe',n) or 'minoritaires' not in n or not re.search(r'\btotal\b',n):continue
+   out={}
+   for l in page.splitlines():
+    ps=cells(l);m=re.fullmatch(r'capitaux propres cloture (31/12|30/06)/(20\d\d)',norm(ps[0])) if ps else None
+    if not m:continue
+    vals=valcells(ps[1:])
+    if len(vals)<7 or abs(vals[-3]+vals[-2]-vals[-1])>1:continue
+    date=m[2]+('-12-31' if m[1]=='31/12' else '-06-30')
+    if date in out and out[date]!=vals[-1]:return []
+    out[date]=vals[-1]
+   cur=max(out,default='')
+   if not cur.endswith('-06-30'):continue
+   prior=str(int(cur[:4])-1)+'-12-31'
+   if prior in out:found.append([makefact('equity',cur,prior,out[cur]/1000,out[prior]/1000,i,'KMAD','BCP_EQUITY_ROLLFORWARD_V1')])
+ if not found:return []
+ key=lambda xs:[(x['field'],x['period_end'],x['prior_period'],x['value_mdh'],x['prior_mdh']) for x in xs]
+ return found[0] if all(key(x)==key(found[0]) for x in found) else []
+
 def verified_all(d,pages):
- return verified_quarter(d,pages)+verified_akt(d,pages)+verified_bank(d,pages)+verified_wtc(d,pages)+verified_cih(d,pages)+verified_lph(d,pages)+verified_iam(d,pages)+verified_msa(d,pages)+verified_tma(d,pages)+verified_equity(d,pages)+verified_vcn_s1(d,pages)
+ return verified_quarter(d,pages)+verified_akt(d,pages)+verified_bank(d,pages)+verified_wtc(d,pages)+verified_cih(d,pages)+verified_lph(d,pages)+verified_iam(d,pages)+verified_msa(d,pages)+verified_tma(d,pages)+verified_equity(d,pages)+verified_vcn_s1(d,pages)+verified_balance_j60(d,pages)
 
 def pdf_ocr(b):
  # Readability fallback only — never use OCR for approved numeric facts.
@@ -480,6 +526,7 @@ def audit(d,central):
   result['status']='read' if any(p.strip() for p in pages) else 'unreadable'
   if equity_scan_target(d):result['equity_scan_revision']=1
   if vcn_s1_target(d) and result['status']=='read':result['vcn_s1_scan_revision']=1
+  if balance_scan_target(d) and result['status']=='read':result['balance_scan_revision']=1
   if result['status']=='read':result['verified_facts']=verified_all(d,pages)
   else:
    ocr=pdf_ocr(b)
@@ -532,8 +579,8 @@ def run():
     u=d['url'].lower()
     return ('t3' in u and sym in ('CIH','LPH','IAM')) or (sym=='IAM' and 'rfs_s1' in u) or (sym=='MSA' and 'marsa_s1' in u) or (sym=='TMA' and 'rfs_s1' in u)
    return (sym in ('AKT','BCP','CIH','VCN') and 'trimestre' in norm(d['title']) and ('T3' in d['url'] or 't3_26' in d['url'].lower()) or sym=='WTC' and d['url'].endswith('DR_WATEC%20S.A_038_2026_0.pdf'))
-  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or (equity_scan_target(d) and old[d['url']].get('equity_scan_revision',0)<1) or (vcn_s1_target(d) and old[d['url']].get('vcn_s1_scan_revision',0)<1) or profile(d) and old[d['url']].get('parser_revision',0)<(40 if sym in ('CIH','LPH','IAM','MSA','TMA') else 39))]
-  ds.sort(key=lambda d:(d['url'] not in old, (profile(d) or vcn_s1_target(d)) and 'ammc.ma' in urlsplit(d['url']).netloc, profile(d), old.get(d['url'],{}).get('status') in ['error','unreadable']),reverse=True)
+  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or (equity_scan_target(d) and old[d['url']].get('equity_scan_revision',0)<1) or (vcn_s1_target(d) and old[d['url']].get('vcn_s1_scan_revision',0)<1) or (balance_scan_target(d) and old[d['url']].get('balance_scan_revision',0)<1) or profile(d) and old[d['url']].get('parser_revision',0)<(40 if sym in ('CIH','LPH','IAM','MSA','TMA') else 39))]
+  ds.sort(key=lambda d:(d['url'] not in old, (profile(d) or vcn_s1_target(d) or balance_scan_target(d)) and 'ammc.ma' in urlsplit(d['url']).netloc, profile(d), old.get(d['url'],{}).get('status') in ['error','unreadable']),reverse=True)
   pending.extend(ds[:3] if sym in ('VCN','MSA') else ds[:2])
  if not pending:
   pending=active[:9]
@@ -590,6 +637,15 @@ def test():
  assert not verified_vcn_s1(d,[page.replace('Consolidé S1 25','Social S1 25')])
  assert not verified_vcn_s1(d,[page.replace('MDH','KMAD')])
  assert not verified_vcn_s1(d,[page.replace('S1 26','S1 27')])
+ d={'symbol':'MSA','url':'https://www.ammc.ma/sites/default/files/Marsa_RFS_S1_26.pdf'}
+ pp="Structure financière consolidée en millions de MAD\nAN 2025  S1 2026  Variation\nFonds propres consolidés  4 599  4 560  -0,9%\nDettes de financement  1 367  1 647  +20,5%\nTrésorerie disponible  2 120  2 785  +31,4%\nEndettement net  -753  -1 138  +385 MDH"
+ v=verified_balance_j60(d,[pp]);assert len(v)==2 and v[1]['prior_mdh']==-753 and v[1]['value_mdh']==-1138
+ assert not verified_balance_j60(d,[pp.replace('1 647','1 600')])
+ d={'symbol':'BCP','url':'https://www.ammc.ma/sites/default/files/BCP_S1_26_0.pdf'}
+ pp="Tableau de variation des capitaux propres consolidés (en KMAD)\nPart Groupe  Minoritaires  Total\nCapitaux propres clôture 31/12/2025  2 033 125  29 170 028  11 208 428  34 890  -994 438  41 452 033  20 981 040  62 433 073\nCapitaux propres clôture 30/06/2026  2 033 125  30 164 173  12 151 961  -413 567  -1 401 774  42 533 918  21 052 214  63 586 132"
+ v=verified_balance_j60(d,[pp]);assert len(v)==1 and v[0]['value_mdh']==63586.132 and v[0]['prior_mdh']==62433.073
+ assert not verified_balance_j60(d,[pp.replace('63 586 132','63 500 132')])
+ print('J60 tests : bilans BCP et Marsa OK')
  print('J59 tests : comparatifs Vicenne OK')
  print('J56 tests : périmètre, unités, dates et comparaison bilan OK')
 if __name__=='__main__':
