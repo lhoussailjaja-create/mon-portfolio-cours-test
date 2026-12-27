@@ -414,8 +414,33 @@ def verified_equity(d,pages):
    found.setdefault(key,x)
  return list(found.values()) if len(found)==1 else []
 
+def vcn_s1_target(d):
+ return d['symbol']=='VCN' and re.search(r'vicenne_rfs_s1',unquote(d['url']).lower()) is not None
+
+def verified_vcn_s1(d,pages):
+ """Comparative consolidated S1 results, prior column then current column."""
+ if not vcn_s1_target(d):return []
+ found=[]
+ for i,page in enumerate(pages,1):
+  n=norm(page)
+  if page_unit(page)!='MDH':continue
+  for h in re.finditer(r'\bconsolide\s+s1\s*(20\d{2}|\d{2})\s+consolide\s+s1\s*(20\d{2}|\d{2})\b',n):
+   pr,y=(int(x)+(2000 if len(x)==2 else 0) for x in h.groups())
+   if y!=pr+1 or not re.search(r'(?:30 juin|premier semestre)\s+'+str(y),n):continue
+   out={}
+   aliases={"chiffre d'affaires":"revenue","ebitda":"ebitda","resultat net":"net_income"}
+   for line in page.splitlines():
+    ps=cells(line)
+    k=aliases.get(norm(ps[0])) if ps else None
+    if not k or len(ps)!=4 or not re.fullmatch(r'[-+−]?\d+(?:[,.]\d+)?\s*%',ps[3]):continue
+    w,v=number(ps[1]),number(ps[2])
+    if w is None or v is None or k in out:break
+    out[k]=makefact(k,f'{y}-06-30',f'{pr}-06-30',v,w,i,'MDH','VCN_S1_RESULTS_V1')
+   if set(out)==set(aliases.values()):found.append(list(out.values()))
+ return found[0] if len(found)==1 else []
+
 def verified_all(d,pages):
- return verified_quarter(d,pages)+verified_akt(d,pages)+verified_bank(d,pages)+verified_wtc(d,pages)+verified_cih(d,pages)+verified_lph(d,pages)+verified_iam(d,pages)+verified_msa(d,pages)+verified_tma(d,pages)+verified_equity(d,pages)
+ return verified_quarter(d,pages)+verified_akt(d,pages)+verified_bank(d,pages)+verified_wtc(d,pages)+verified_cih(d,pages)+verified_lph(d,pages)+verified_iam(d,pages)+verified_msa(d,pages)+verified_tma(d,pages)+verified_equity(d,pages)+verified_vcn_s1(d,pages)
 
 def pdf_ocr(b):
  # Readability fallback only — never use OCR for approved numeric facts.
@@ -454,6 +479,7 @@ def audit(d,central):
       if a not in result['matched']:result['matched'].append(a)
   result['status']='read' if any(p.strip() for p in pages) else 'unreadable'
   if equity_scan_target(d):result['equity_scan_revision']=1
+  if vcn_s1_target(d) and result['status']=='read':result['vcn_s1_scan_revision']=1
   if result['status']=='read':result['verified_facts']=verified_all(d,pages)
   else:
    ocr=pdf_ocr(b)
@@ -506,8 +532,8 @@ def run():
     u=d['url'].lower()
     return ('t3' in u and sym in ('CIH','LPH','IAM')) or (sym=='IAM' and 'rfs_s1' in u) or (sym=='MSA' and 'marsa_s1' in u) or (sym=='TMA' and 'rfs_s1' in u)
    return (sym in ('AKT','BCP','CIH','VCN') and 'trimestre' in norm(d['title']) and ('T3' in d['url'] or 't3_26' in d['url'].lower()) or sym=='WTC' and d['url'].endswith('DR_WATEC%20S.A_038_2026_0.pdf'))
-  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or (equity_scan_target(d) and old[d['url']].get('equity_scan_revision',0)<1) or profile(d) and old[d['url']].get('parser_revision',0)<(40 if sym in ('CIH','LPH','IAM','MSA','TMA') else 39))]
-  ds.sort(key=lambda d:(d['url'] not in old, profile(d) and 'ammc.ma' in urlsplit(d['url']).netloc, profile(d), old.get(d['url'],{}).get('status') in ['error','unreadable']),reverse=True)
+  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or (equity_scan_target(d) and old[d['url']].get('equity_scan_revision',0)<1) or (vcn_s1_target(d) and old[d['url']].get('vcn_s1_scan_revision',0)<1) or profile(d) and old[d['url']].get('parser_revision',0)<(40 if sym in ('CIH','LPH','IAM','MSA','TMA') else 39))]
+  ds.sort(key=lambda d:(d['url'] not in old, (profile(d) or vcn_s1_target(d)) and 'ammc.ma' in urlsplit(d['url']).netloc, profile(d), old.get(d['url'],{}).get('status') in ['error','unreadable']),reverse=True)
   pending.extend(ds[:3] if sym in ('VCN','MSA') else ds[:2])
  if not pending:
   pending=active[:9]
@@ -558,6 +584,13 @@ def test():
  assert not verified_equity(cih,[cp.replace('déc.-25','sept.-25')])
  assert not verified_equity(cih,[cp.replace('En milliers MAD','En MAD')])
  assert not verified_equity(cih,[cp.replace('COMPTES CONSOLIDÉS','COMPTES SOCIAUX')])
+ d={'symbol':'VCN','url':'https://www.ammc.ma/sites/default/files/Vicenne_RFS_S1_26_0.pdf'}
+ page="Résultats au 30 juin 2026 en MDH\nConsolidé S1 25  Consolidé S1 26\nChiffre d'Affaires  527  591  12%\nEBITDA  126  144  14%\nRésultat net  83  94  14%"
+ v=verified_vcn_s1(d,[page]);assert len(v)==3 and v[2]['prior_mdh']==83 and v[2]['value_mdh']==94
+ assert not verified_vcn_s1(d,[page.replace('Consolidé S1 25','Social S1 25')])
+ assert not verified_vcn_s1(d,[page.replace('MDH','KMAD')])
+ assert not verified_vcn_s1(d,[page.replace('S1 26','S1 27')])
+ print('J59 tests : comparatifs Vicenne OK')
  print('J56 tests : périmètre, unités, dates et comparaison bilan OK')
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--test',action='store_true');a=p.parse_args();test() if a.test else run()
