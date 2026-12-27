@@ -28,6 +28,7 @@ jobs:
           sudo update-ca-certificates
           export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
           if [ ! -f bulletins-test/2026-12-25.json ]; then python3 scripts/collecter_clotures.py --date 2026-12-25; fi
+          python3 scripts/collecter_clotures.py --test
           python3 scripts/collecter_clotures.py --days 10
       - name: Publier archive TEST validée
         run: |
@@ -36,5 +37,9 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'TEST: bulletin officiel validé'
-          git pull --rebase
-          git push
+          for attempt in 1 2 3; do
+            git pull --rebase || exit 1
+            if git push; then exit 0; fi
+            sleep "$((attempt * 3))"
+          done
+          exit 1
