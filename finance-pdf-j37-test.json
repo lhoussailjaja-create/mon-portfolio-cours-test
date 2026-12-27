@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-27T21:00:44.714198+00:00",
+  "checked_at": "2026-12-27T21:12:09.305162+00:00",
   "source_checked_at": "2026-12-25T22:02:06+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
@@ -1419,8 +1419,36 @@
           "status": "central_value_found_in_pdf"
         }
       ],
+      "verified_facts": [
+        {
+          "field": "equity",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-12-31",
+          "value_mdh": 4560.0,
+          "prior_mdh": 4599.0,
+          "page": 27,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "MSA_BALANCE_S1_V1"
+        },
+        {
+          "field": "net_debt",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-12-31",
+          "value_mdh": -1138.0,
+          "prior_mdh": -753.0,
+          "page": 27,
+          "unit": "MDH",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "MSA_BALANCE_S1_V1"
+        }
+      ],
+      "parser_revision": 40,
       "sha256": "d45f1d3a44ada5c3843529d50af3bf61c93e4fb420215ecb8379b4731d73c568",
-      "page_count": 50
+      "page_count": 50,
+      "balance_scan_revision": 1
     },
     {
       "symbol": "LPH",
@@ -4836,8 +4864,24 @@
         }
       ],
       "matched": [],
+      "verified_facts": [
+        {
+          "field": "equity",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-12-31",
+          "value_mdh": 63586.132,
+          "prior_mdh": 62433.073,
+          "page": 12,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BCP_EQUITY_ROLLFORWARD_V1"
+        }
+      ],
+      "parser_revision": 40,
       "sha256": "159cbbdb913b0212c31e6a2fe6990f71ef0afd75b91788a6e76b9c2e1cc715aa",
-      "page_count": 40
+      "page_count": 40,
+      "balance_scan_revision": 1
     },
     {
       "symbol": "BCP",
@@ -5246,8 +5290,24 @@
           "status": "central_value_found_in_pdf"
         }
       ],
+      "verified_facts": [
+        {
+          "field": "equity",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-12-31",
+          "value_mdh": 63586.132,
+          "prior_mdh": 62433.073,
+          "page": 12,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BCP_EQUITY_ROLLFORWARD_V1"
+        }
+      ],
+      "parser_revision": 40,
       "sha256": "159cbbdb913b0212c31e6a2fe6990f71ef0afd75b91788a6e76b9c2e1cc715aa",
-      "page_count": 40
+      "page_count": 40,
+      "balance_scan_revision": 1
     },
     {
       "symbol": "AKT",
@@ -5491,12 +5551,12 @@
   ],
   "run": {
     "discovered": 47,
-    "attempted": 1,
-    "read": 1,
+    "attempted": 3,
+    "read": 3,
     "errors": 0,
-    "matched": 1,
+    "matched": 5,
     "archive_errors": 0,
-    "verified_facts": 61,
+    "verified_facts": 65,
     "ocr_only": 4,
     "by_symbol": {
       "AKT": 5,
