@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-27T21:21:41.281305+00:00",
+  "checked_at": "2026-12-27T22:08:15.253572+00:00",
   "source_checked_at": "2026-12-25T22:02:06+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
@@ -2537,6 +2537,8 @@
         }
       ],
       "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
       "sha256": "f6e08df1865a9b82206e87e08138dd67be830b23a08ffe4636f2494a82a54aba",
       "page_count": 86
     },
@@ -4573,6 +4575,21 @@
         }
       ],
       "matched": [],
+      "verified_facts": [
+        {
+          "field": "equity",
+          "period_end": "2026-06-30",
+          "prior_period": "2025-12-31",
+          "value_mdh": 10869.653,
+          "prior_mdh": 10731.487,
+          "page": 10,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "CIH_EQUITY_V1"
+        }
+      ],
+      "parser_revision": 40,
       "sha256": "4938f7b50e5bd89a851aee1120a4aa8a7ba27df6090e7f355e52ca99e531ccc5",
       "page_count": 25
     },
@@ -5621,18 +5638,20 @@
           "status": "central_value_found_in_pdf"
         }
       ],
+      "verified_facts": [],
+      "parser_revision": 40,
       "sha256": "010655065bffd9efa174eb65fc59e6b702b267f8696f1cda9e3eebf91a3a0d9d",
       "page_count": 29
     }
   ],
   "run": {
     "discovered": 47,
-    "attempted": 1,
-    "read": 1,
+    "attempted": 9,
+    "read": 9,
     "errors": 0,
-    "matched": 0,
+    "matched": 11,
     "archive_errors": 0,
-    "verified_facts": 71,
+    "verified_facts": 72,
     "ocr_only": 4,
     "by_symbol": {
       "AKT": 5,
