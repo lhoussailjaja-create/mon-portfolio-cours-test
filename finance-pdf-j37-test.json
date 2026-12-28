@@ -1,9 +1,22 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-27T22:08:15.253572+00:00",
-  "source_checked_at": "2026-12-25T22:02:06+00:00",
+  "checked_at": "2026-12-28T20:45:44.022288+00:00",
+  "source_checked_at": "2026-12-28T19:18:31+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
+    {
+      "symbol": "WTC",
+      "url": "https://www.ammc.ma/sites/default/files/CP_WATEC_r%C3%A9sultats%20IPO.pdf",
+      "title": "WATEC - CP relatif aux résultats de l'opération d'introduction en bourse",
+      "published_on": "2026-12-25",
+      "status": "read",
+      "candidates": [],
+      "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
+      "sha256": "6b626b9b86be673c1f814a75d2f3ab725c9f6d87dcb7290c39d08a8efd88ca81",
+      "page_count": 3
+    },
     {
       "symbol": "WTC",
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-12/cp_watec_visa_ammc_ipo.pdf",
@@ -1437,6 +1450,19 @@
       "candidates": [],
       "matched": [],
       "sha256": "c220bbc3272a100d731fd3533ecf0b87384374e06903f1780472ba857832dd6e",
+      "page_count": 2
+    },
+    {
+      "symbol": "MSA",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/cp_marsa_maroc_t1_26.pdf",
+      "title": "Marsa Maroc - CP relatif aux indicateurs du 1er trimestre 2026",
+      "published_on": "2026-05-21",
+      "status": "read",
+      "candidates": [],
+      "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
+      "sha256": "eabe4b1356d27e1f591d06e709762b6784ec65bffaf240cbea4a3c7093ad6fc0",
       "page_count": 2
     },
     {
@@ -5645,11 +5671,11 @@
     }
   ],
   "run": {
-    "discovered": 47,
-    "attempted": 9,
-    "read": 9,
+    "discovered": 49,
+    "attempted": 2,
+    "read": 2,
     "errors": 0,
-    "matched": 11,
+    "matched": 0,
     "archive_errors": 0,
     "verified_facts": 72,
     "ocr_only": 4,
@@ -5659,10 +5685,10 @@
       "CIH": 13,
       "IAM": 3,
       "LPH": 4,
-      "MSA": 5,
+      "MSA": 6,
       "TMA": 3,
       "VCN": 5,
-      "WTC": 4
+      "WTC": 5
     }
   }
 }
