@@ -1,4 +1,11 @@
 {
+  "2026-10-05": {
+    "checked": "2026-12-29",
+    "detail": "HTTP Error 404: Not Found",
+    "failures": 1,
+    "revision": 4,
+    "status": "absent"
+  },
   "2026-11-06": {
     "checked": "2026-12-29",
     "detail": "HTTP Error 404: Not Found",
@@ -10,13 +17,6 @@
     "checked": "2026-12-27",
     "detail": "HTTP Error 404: Not Found",
     "failures": 1,
-    "revision": 4,
-    "status": "absent"
-  },
-  "2026-12-29": {
-    "checked": "2026-12-29",
-    "detail": "HTTP Error 404: Not Found",
-    "failures": 3,
     "revision": 4,
     "status": "absent"
   }
