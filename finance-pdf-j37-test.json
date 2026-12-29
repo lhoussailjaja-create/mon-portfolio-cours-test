@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T17:56:09.036478+00:00",
-  "source_checked_at": "2026-12-28T19:18:31+00:00",
+  "checked_at": "2026-12-29T23:28:36.474144+00:00",
+  "source_checked_at": "2026-12-29T22:46:30+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
     {
@@ -5015,6 +5015,158 @@
     },
     {
       "symbol": "BCP",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/cp_bcp_t1_26.pdf",
+      "title": "Banque Centrale Populaire - CP relatif aux indicateurs du 1er trimestre 2026",
+      "published_on": "2026-05-15",
+      "status": "read",
+      "candidates": [
+        {
+          "field": "banking_income",
+          "values": [
+            5723908.0,
+            6948931.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "PRODUIT NET BANCAIRE                                                                                                                                                                           5 723 908                     6 948 931",
+          "page": 3
+        },
+        {
+          "field": "cost_of_risk",
+          "values": [
+            -95798.0,
+            -1548463.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "Coût du risque                                                                                                                                                                                   -95 798                    -1 548 463",
+          "page": 3
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            2606642.0,
+            2547717.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RÉSULTAT D'EXPLOITATION                                                                                                                                                                        2 606 642                      2 547 717",
+          "page": 3
+        },
+        {
+          "field": "net_income",
+          "values": [
+            1506357.0,
+            1492491.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RÉSULTAT NET                                                                                                                                                                                   1 506 357                      1 492 491",
+          "page": 3
+        },
+        {
+          "field": "net_income_group",
+          "values": [
+            1153367.0,
+            1292654.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "consolidated",
+          "line": "RÉSULTAT NET PART DU GROUPE                                                                                                                                                                     1 153 367                    1 292 654",
+          "page": 3
+        },
+        {
+          "field": "banking_income",
+          "values": [
+            1098749.0,
+            2948659.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "PRODUIT NET BANCAIRE                                                                                                                                                                      1 098 749                   2 948 659",
+          "page": 4
+        },
+        {
+          "field": "net_income",
+          "values": [
+            1012284.0,
+            998320.0
+          ],
+          "unit": "KMAD",
+          "scope_hint": "unknown",
+          "line": "RÉSULTAT NET DE L'EXERCICE                                                                                                                                                                 1 012 284                     998 320",
+          "page": 4
+        }
+      ],
+      "matched": [],
+      "verified_facts": [
+        {
+          "field": "banking_income",
+          "period_end": "2026-03-31",
+          "prior_period": "2025-03-31",
+          "value_mdh": 5723.908,
+          "prior_mdh": 6948.931,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BANK_IFRS_QUARTER_V1"
+        },
+        {
+          "field": "cost_of_risk_signed",
+          "period_end": "2026-03-31",
+          "prior_period": "2025-03-31",
+          "value_mdh": -95.798,
+          "prior_mdh": -1548.463,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BANK_IFRS_QUARTER_V1"
+        },
+        {
+          "field": "operating_income",
+          "period_end": "2026-03-31",
+          "prior_period": "2025-03-31",
+          "value_mdh": 2606.642,
+          "prior_mdh": 2547.717,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BANK_IFRS_QUARTER_V1"
+        },
+        {
+          "field": "net_income",
+          "period_end": "2026-03-31",
+          "prior_period": "2025-03-31",
+          "value_mdh": 1506.357,
+          "prior_mdh": 1492.491,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BANK_IFRS_QUARTER_V1"
+        },
+        {
+          "field": "net_income_group",
+          "period_end": "2026-03-31",
+          "prior_period": "2025-03-31",
+          "value_mdh": 1153.367,
+          "prior_mdh": 1292.654,
+          "page": 3,
+          "unit": "KMAD",
+          "scope": "consolidated",
+          "status": "documentary_verified",
+          "rule": "BANK_IFRS_QUARTER_V1"
+        }
+      ],
+      "parser_revision": 40,
+      "sha256": "5c49c5c37008937d0042368d9a68a033d1525cd8459c4f49b3def9b363c85c72",
+      "page_count": 5
+    },
+    {
+      "symbol": "BCP",
       "url": "https://www.ammc.ma/sites/default/files/CP_BCP_T3_26.pdf",
       "title": "BCP - indicateurs du 3ème trimestre 2026",
       "published_on": "",
@@ -5671,17 +5823,17 @@
     }
   ],
   "run": {
-    "discovered": 49,
-    "attempted": 9,
-    "read": 0,
-    "errors": 9,
+    "discovered": 50,
+    "attempted": 1,
+    "read": 1,
+    "errors": 0,
     "matched": 0,
     "archive_errors": 0,
-    "verified_facts": 72,
+    "verified_facts": 77,
     "ocr_only": 4,
     "by_symbol": {
       "AKT": 5,
-      "BCP": 5,
+      "BCP": 6,
       "CIH": 13,
       "IAM": 3,
       "LPH": 4,
