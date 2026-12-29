@@ -1,4 +1,44 @@
 {
+  "2026-10-22": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 61
+  },
+  "2026-10-23": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 60
+  },
+  "2026-10-26": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 65
+  },
+  "2026-10-27": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 66
+  },
+  "2026-10-28": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 62
+  },
+  "2026-10-29": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 64
+  },
+  "2026-10-30": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 71
+  },
+  "2026-11-02": {
+    "sectors": 24,
+    "stocks": 77,
+    "traded": 65
+  },
   "2026-11-03": {
     "sectors": 24,
     "stocks": 78,
