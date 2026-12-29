@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-28T20:45:44.022288+00:00",
+  "checked_at": "2026-12-29T17:56:09.036478+00:00",
   "source_checked_at": "2026-12-28T19:18:31+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
@@ -5672,9 +5672,9 @@
   ],
   "run": {
     "discovered": 49,
-    "attempted": 2,
-    "read": 2,
-    "errors": 0,
+    "attempted": 9,
+    "read": 0,
+    "errors": 9,
     "matched": 0,
     "archive_errors": 0,
     "verified_facts": 72,
