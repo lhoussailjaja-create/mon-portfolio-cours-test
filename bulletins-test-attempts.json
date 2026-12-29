@@ -16,7 +16,7 @@
   "2026-12-29": {
     "checked": "2026-12-29",
     "detail": "HTTP Error 404: Not Found",
-    "failures": 2,
+    "failures": 3,
     "revision": 4,
     "status": "absent"
   }
