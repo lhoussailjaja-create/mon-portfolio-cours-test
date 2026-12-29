@@ -1,4 +1,39 @@
 {
+  "2026-11-03": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 62
+  },
+  "2026-11-04": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 67
+  },
+  "2026-11-05": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 66
+  },
+  "2026-11-09": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 68
+  },
+  "2026-11-10": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 64
+  },
+  "2026-11-11": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 65
+  },
+  "2026-11-12": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 62
+  },
   "2026-11-13": {
     "sectors": 24,
     "stocks": 78,
@@ -145,6 +180,11 @@
     "traded": 70
   },
   "2026-12-25": {
+    "sectors": 24,
+    "stocks": 80,
+    "traded": 68
+  },
+  "2026-12-28": {
     "sectors": 24,
     "stocks": 80,
     "traded": 68
