@@ -267,6 +267,29 @@ def backfill_dates(today, manifest, attempts):
         cooldown = 30 if last.get("status") == "absent" else min(14, 2 ** min(4, max(1, int(last.get("failures", 1)))))
         if (today - checked).days >= cooldown:
             retry.append(day)
+    # J93 AKT: prioritize the PER anniversary window without adding requests.
+    # Keep the normal rolling history and existing cooldowns; this is not a
+    # claim that a weekday has an official bulletin.
+    latest = max((k for k in manifest if isinstance(k, str) and
+                  re.fullmatch(r"\d{4}-\d{2}-\d{2}", k)), default="")
+    if latest:
+        try:
+            ref = datetime.strptime(latest, "%Y-%m-%d").date()
+            if ref <= today:
+                try:
+                    anchor = ref.replace(year=ref.year-1)
+                except ValueError:  # leap day
+                    anchor = ref.replace(year=ref.year-1, day=28)
+                window = [(anchor-timedelta(days=i)).isoformat() for i in range(8)]
+                if not any(k in manifest for k in window):
+                    # At most two of the six fresh slots target this window;
+                    # retain the rolling-history capacity. Retry slots stay bounded.
+                    priority = [d for d in fresh if d.isoformat() in window][:2]
+                    regular = [d for d in fresh if d.isoformat() not in window]
+                    fresh = priority + regular + [d for d in fresh if d.isoformat() in window and d not in priority]
+                    retry.sort(key=lambda d: (d.isoformat() not in window, -d.toordinal()))
+        except ValueError:
+            pass
     # Reserve two of eight attempts for old errors; use all capacity if no retry.
     selected = fresh[:6] + retry[:2]
     selected += [d for d in fresh[6:] + retry[2:] if d not in selected][:8-len(selected)]
@@ -284,6 +307,15 @@ def test_backfill():
     assert len(days)==8 and sum(d.isoformat() in stale for d in days)==2
     first=backfill_dates(today, {}, {})[0]
     assert first not in backfill_dates(today, {first.isoformat(): {}}, {})
+    anchor = datetime.strptime("2025-12-26", "%Y-%m-%d").date()
+    j93 = backfill_dates(today, {"2026-12-26":{}}, {})
+    assert len(j93) == 8 and j93[0] == anchor
+    assert sum(0 <= (anchor-d).days <= 7 for d in j93) == 2
+    assert all(x.weekday()<5 for x in j93)
+    cooled = {anchor.isoformat():{"status":"absent","checked":today.isoformat()}}
+    assert anchor not in backfill_dates(today, {"2026-12-26":{}}, cooled)
+    assert backfill_dates(today, {"2026-12-26":{}, anchor.isoformat():{}}, {})[0] != anchor
+    print("J93: priorité anniversaire, cooldown et budget inchangé OK")
     print("J55: backfill, rotation, absence and preservation OK")
 
 
