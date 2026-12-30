@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-30T17:38:37.088777+00:00",
-  "source_checked_at": "2026-12-30T16:21:56+00:00",
+  "checked_at": "2026-12-30T23:31:25.891962+00:00",
+  "source_checked_at": "2026-12-30T22:51:50+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
     {
@@ -1157,7 +1157,7 @@
           "rule": "VCN_QUARTER_TABLE_V1"
         }
       ],
-      "parser_revision": 39,
+      "parser_revision": 40,
       "sha256": "325b46b41094c408d312e54f9b8bc5545f63bd397b768b37cdc3215b32d00e9b",
       "page_count": 2
     },
@@ -5882,8 +5882,8 @@
   ],
   "run": {
     "discovered": 51,
-    "attempted": 10,
-    "read": 10,
+    "attempted": 9,
+    "read": 9,
     "errors": 0,
     "matched": 10,
     "archive_errors": 0,
@@ -6284,15 +6284,195 @@
         "attempted_at": "2026-12-30T17:38:10.621426+00:00",
         "sha256": "de6a0f8919f0fd2903caab99aa5cc2e07adb2451812aade8025d831c8631eda8",
         "page_count": 276
+      },
+      {
+        "symbol": "T2S",
+        "kind": "capital_context",
+        "url": "https://www.ammc.ma/sites/default/files/T2S_Group_RFS_S1_26.pdf",
+        "period_end": "2026-06-30",
+        "status": "read",
+        "candidates": [
+          {
+            "page": 11,
+            "field": "eps",
+            "scope_hint": "consolidated",
+            "line": "RÉSULTAT PAR ACTION (EN MAD)",
+            "context": [
+              "INTÉRÊTS MINORITAIRES                                                                             -         4 247",
+              "RÉSULTAT PAR ACTION (EN MAD)"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 17,
+            "field": "eps",
+            "scope_hint": "consolidated",
+            "line": "8. DÉTAIL DES ACTIONS ET RÉSULTAT PAR ACTION",
+            "context": [
+              "8. DÉTAIL DES ACTIONS ET RÉSULTAT PAR ACTION",
+              "INDICATEUR                                                                                                         30/06/2026",
+              "CAPITAL AU 30/06/2026 (MAD)                                                                                       1 010 783 400,0"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 17,
+            "field": "eps",
+            "scope_hint": "consolidated",
+            "line": "RÉSULTAT DE BASE PAR ACTION S1 2026 (MAD)                                                                               4,9",
+            "context": [
+              "NOMBRE ÉQUIVALENT APRÈS FRACTIONNEMENT 2 POUR 1                                                                    20 215 668,0",
+              "NOMBRE MOYEN PONDÉRÉ S1 2026 - POST-FRACTIONNEMENT                                                                 18 753 402,0",
+              "RÉSULTAT DE BASE PAR ACTION S1 2026 (MAD)                                                                               4,9"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 12,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "AUGMENTATION DE CAPITAL                                                                                          48",
+            "context": [
+              "DISTRIBUTION DES DIVIDENDES",
+              "AUGMENTATION DE CAPITAL                                                                                          48",
+              "ÉMISSIONS D'EMPRUNTS NETS DES REMBOURSEMENT                                                      -101 401      -84 814"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 13,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "AUGMENTATION DE CAPITAL                                             48                                                                      48                                         48",
+            "context": [
+              "VARIATION DE POUCENTAGE D'INTÉRÊT",
+              "AUGMENTATION DE CAPITAL                                             48                                                                      48                                      ",
+              "DIMINUTION DE CAPITAL"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 13,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "AUGMENTATION DE CAPITAL                                           83 756                                   (84 004)                        (248)                                      (248)",
+            "context": [
+              "VARIATION DE POUCENTAGE D'INTÉRÊT                                                                          (70 434)                       (70 434)      (31 941)                    ",
+              "AUGMENTATION DE CAPITAL                                           83 756                                   (84 004)                        (248)                                    ",
+              "DIMINUTION DE CAPITAL"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 16,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "AUGMENTATION DE CAPITAL                                                                     47,8",
+            "context": [
+              "MINORITAIRES DE CYCLOPHARMA",
+              "FLUX NET LIÉ AUX INVESTISSEMENTS                                                         (16 210,7)                                                (5 408,2)",
+              "AUGMENTATION DE CAPITAL                                                                     47,8",
+              "ÉMISSIONS D’EMPRUNTS NETTES DES REMBOURSEMENTS                                           (84 813,8)                                               (101 401,0)",
+              "AUTRES PASSIFS NON COURANTS                                                                                                                       (102 375)"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 16,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "DÉNOUEMENT MIP / AUGMENTATION DE CAPITAL           83 756,4                                     (84 004,2)                (247,8)                                  (247,8)",
+            "context": [
+              "RÉSULTAT NET DU SEMESTRE                                                                           91 306,9              91 306,9                                 91 306,9",
+              "ACQUISITION 45,51% CYCLOPHARMA                                                                  (70 433,8)               (70 433,8)         (31 941,2)           (102 375,0)",
+              "DÉNOUEMENT MIP / AUGMENTATION DE CAPITAL           83 756,4                                     (84 004,2)                (247,8)                                  (247,8)",
+              "CAPITAL NON LIBÉRÉ                                                (216,7)                                                 (216,7)                                  (216,7)",
+              "AUTRES VARIATIONS                                                                                     (2,0)                (2,0)                                    (2,0)"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 17,
+            "field": "capital_context",
+            "scope_hint": "consolidated",
+            "line": "NOMBRE D’ACTIONS AU 30/06/2026 - NOMINAL 100 MAD                                                                   10 107 834,0",
+            "context": [
+              "INDICATEUR                                                                                                         30/06/2026",
+              "CAPITAL AU 30/06/2026 (MAD)                                                                                       1 010 783 400,0",
+              "NOMBRE D’ACTIONS AU 30/06/2026 - NOMINAL 100 MAD                                                                   10 107 834,0",
+              "NOMBRE ÉQUIVALENT APRÈS FRACTIONNEMENT 2 POUR 1                                                                    20 215 668,0",
+              "NOMBRE MOYEN PONDÉRÉ S1 2026 - POST-FRACTIONNEMENT                                                                 18 753 402,0"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 17,
+            "field": "capital_context",
+            "scope_hint": "consolidated",
+            "line": "NOMBRE ÉQUIVALENT APRÈS FRACTIONNEMENT 2 POUR 1                                                                    20 215 668,0",
+            "context": [
+              "CAPITAL AU 30/06/2026 (MAD)                                                                                       1 010 783 400,0",
+              "NOMBRE D’ACTIONS AU 30/06/2026 - NOMINAL 100 MAD                                                                   10 107 834,0",
+              "NOMBRE ÉQUIVALENT APRÈS FRACTIONNEMENT 2 POUR 1                                                                    20 215 668,0",
+              "NOMBRE MOYEN PONDÉRÉ S1 2026 - POST-FRACTIONNEMENT                                                                 18 753 402,0",
+              "RÉSULTAT DE BASE PAR ACTION S1 2026 (MAD)                                                                               4,9"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 17,
+            "field": "capital_context",
+            "scope_hint": "consolidated",
+            "line": "NOMBRE MOYEN PONDÉRÉ S1 2026 - POST-FRACTIONNEMENT                                                                 18 753 402,0",
+            "context": [
+              "NOMBRE D’ACTIONS AU 30/06/2026 - NOMINAL 100 MAD                                                                   10 107 834,0",
+              "NOMBRE ÉQUIVALENT APRÈS FRACTIONNEMENT 2 POUR 1                                                                    20 215 668,0",
+              "NOMBRE MOYEN PONDÉRÉ S1 2026 - POST-FRACTIONNEMENT                                                                 18 753 402,0",
+              "RÉSULTAT DE BASE PAR ACTION S1 2026 (MAD)                                                                               4,9"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 17,
+            "field": "capital_context",
+            "scope_hint": "consolidated",
+            "line": "223 MAD par action, soit une augmentation de capital de 349 999 838 MAD prime incluse, ainsi que la cession",
+            "context": [
+              "Le 6 juillet 2026, l’AMMC a visé le prospectus relatif à l’introduction en bourse de T2S Group Holding. La première",
+              "cotation est intervenue le 27 juillet 2026. L’opération comprenait l’émission de 1 569 506 actions nouvelles à",
+              "223 MAD par action, soit une augmentation de capital de 349 999 838 MAD prime incluse, ainsi que la cession",
+              "de 3 363 228 actions existantes. Le fractionnement de la valeur nominale de 100 MAD à 50 MAD a pris effet le",
+              "premier jour de cotation."
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 17,
+            "field": "capital_context",
+            "scope_hint": "consolidated",
+            "line": "de 3 363 228 actions existantes. Le fractionnement de la valeur nominale de 100 MAD à 50 MAD a pris effet le",
+            "context": [
+              "cotation est intervenue le 27 juillet 2026. L’opération comprenait l’émission de 1 569 506 actions nouvelles à",
+              "223 MAD par action, soit une augmentation de capital de 349 999 838 MAD prime incluse, ainsi que la cession",
+              "de 3 363 228 actions existantes. Le fractionnement de la valeur nominale de 100 MAD à 50 MAD a pris effet le",
+              "premier jour de cotation."
+            ],
+            "status": "candidate_only"
+          }
+        ],
+        "attempted_at": "2026-12-30T23:30:56.607778+00:00",
+        "sha256": "628f85c064f2a77b23dd8da911dbb3db27458755eb809d33b19ede36587c3a02",
+        "page_count": 20
       }
     ],
     "next": {
       "symbol": "T2S",
-      "kind": "capital_context",
-      "url": "https://www.ammc.ma/sites/default/files/T2S_Group_RFS_S1_26.pdf",
-      "period_end": "2026-06-30"
+      "kind": "annual",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/t2s_ipo_dr_010_2026-1%29.pdf",
+      "period_end": "2025-12-31",
+      "alternative": true
     },
     "routing_state": "attempted_candidate_only",
-    "attempted_url": "https://www.ammc.ma/sites/default/files/T2S_IPO_DR_010_2026_2.pdf"
+    "attempted_url": "https://www.ammc.ma/sites/default/files/T2S_Group_RFS_S1_26.pdf"
   }
 }
