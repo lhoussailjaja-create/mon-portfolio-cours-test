@@ -562,6 +562,49 @@ def akt_j93_pages(d,pages):
 def akt_j93_due(d,old):
  return akt_j93_target(d) and old.get('akt_j93_scan_revision',0)<1
 
+# J94: a separate AKT sector research queue. Peer documents never enter the
+# ordinary issuer-account list or verified_facts, and never authorize a PER.
+AKT_PEER_TARGETS=(
+ {'symbol':'VCN','kind':'annual','url':'https://www.ammc.ma/sites/default/files/Vicenne_RFA_2025.pdf','period_end':'2025-12-31'},
+ {'symbol':'T2S','kind':'annual','url':'https://www.ammc.ma/sites/default/files/T2S_IPO_DR_010_2026_2.pdf','period_end':'2025-12-31'},
+ {'symbol':'T2S','kind':'capital_context','url':'https://www.ammc.ma/sites/default/files/T2S_Group_RFS_S1_26.pdf','period_end':'2026-06-30'},
+ {'symbol':'T2S','kind':'annual','url':'https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/t2s_ipo_dr_010_2026-1%29.pdf','period_end':'2025-12-31','alternative':True},
+)
+def akt_peer_next(old):
+ for d in AKT_PEER_TARGETS:
+  if d['url'] in old:continue
+  if d.get('alternative') and any(x.get('symbol')=='T2S' and x.get('kind')=='annual' and x.get('status')=='read' for x in old.values()):continue
+  return d
+ return None
+
+def akt_peer_candidates(d,pages):
+ out={'eps':[],'capital_context':[]}
+ for i,page in enumerate(pages,1):
+  n=norm(page);ls=page.splitlines()
+  scope='consolidated' if re.search(r'comptes consolides|etats financiers consolides|resultat global|comptes annuels consolides',n) else 'unknown'
+  if re.search(r'comptes sociaux|etats financiers sociaux|bilan social',n):scope='mixed' if scope=='consolidated' else 'social'
+  for j,line in enumerate(ls):
+   label=norm(line)
+   eps=bool(re.search(r'(?:resultat|benefice)(?: net| de base| dilue)* par action|\bbpa\b',label))
+   cap=bool(re.search(r'fractionnement|nombre moyen pondere|augmentation de capital|nombre d.actions|nominal',label))
+   if not (eps or cap):continue
+   field='eps' if eps else 'capital_context'
+   if len(out[field])>=16:continue
+   out[field].append({'page':i,'field':field,
+    'scope_hint':scope,'line':line.strip()[:240],
+    'context':[x.strip()[:180] for x in ls[max(0,j-2):j+3] if x.strip()],
+    'status':'candidate_only'})
+ return out['eps']+out['capital_context']
+
+def audit_akt_peer(d):
+ out={**d,'status':'error','candidates':[],'attempted_at':dt.datetime.now(dt.timezone.utc).isoformat()}
+ try:
+  b=get(d['url'],30_000_000,True);pages=pdf_pages(b)
+  out.update(sha256=hashlib.sha256(b).hexdigest(),page_count=len(pages),status='read' if any(p.strip() for p in pages) else 'unreadable')
+  if out['status']=='read':out['candidates']=akt_peer_candidates(d,pages)
+ except Exception as e:out['error']=str(e)[:160]
+ return out
+
 def pdf_ocr(b):
  # Readability fallback only — never use OCR for approved numeric facts.
  # Bound resolution and OpenMP threads; stop on the first readable page.
@@ -662,6 +705,14 @@ def run():
   pending.extend(ds[:3] if sym in ('VCN','MSA') else ds[:2])
   if not pending:
    pending=[d for d in active if not akt_j93_target(d)][:9]
+ # Keep the existing maximum budget: 2 per issuer, plus one for VCN and MSA.
+ # Only one new peer PDF per scheduled run, without a second workflow or retries.
+ peer_prior=prior.get('akt_peer_research',{})
+ known={d['url'] for d in AKT_PEER_TARGETS}
+ peer_old={d['url']:d for d in peer_prior.get('documents',[]) if d.get('url') in known}
+ peer_target=akt_peer_next(peer_old)
+ if peer_target and len(pending)<2*len(ALIASES)+2:
+  peer_old[peer_target['url']]=audit_akt_peer(peer_target)
  with ThreadPoolExecutor(max_workers=4) as pool:
   fresh=list(pool.map(lambda d:audit(d,central.get(d['symbol'],[])),pending))
  for d in fresh:
@@ -677,9 +728,19 @@ def run():
  docs=sorted(old.values(),key=lambda d:(d['symbol'],d.get('published_on',''),d['url']),reverse=True)[:180]
  now=dt.datetime.now(dt.timezone.utc).isoformat()
  obj={'schema':1,'checked_at':now,'source_checked_at':feed.get('checked_at'),'scope':'TEST_PUBLIC_PDF_AUDIT','documents':docs,'run':{'discovered':len(targets),'attempted':len(fresh),'read':sum(d['status']=='read' for d in fresh),'errors':sum(d['status']!='read' for d in fresh),'matched':sum(len(d['matched']) for d in fresh),'archive_errors':sum(d['status']!='read' for d in docs),'verified_facts':sum(len(d.get('verified_facts',[])) for d in docs), 'ocr_only':sum(bool(d.get('ocr_only')) for d in docs),'by_symbol':{s:sum(d['symbol']==s and d['status']=='read' for d in docs) for s in ALIASES}}}
+ obj['akt_peer_research']={'revision':1,'scope':'AKT_SECTOR_CANDIDATES_ONLY','documents':list(peer_old.values()),'next':akt_peer_next(peer_old)}
  OUTPUT.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps(obj['run'],ensure_ascii=False))
 def test():
+ peer=AKT_PEER_TARGETS[0]
+ assert akt_peer_next({})==peer
+ assert akt_peer_next({peer['url']:{**peer,'status':'read'}})['symbol']=='T2S'
+ p='Comptes sociaux\nRésultat par action  10,2\nNombre d’actions  1000'
+ c=akt_peer_candidates(peer,[p]);assert c[0]['scope_hint']=='social' and all(x['status']=='candidate_only' for x in c)
+ p='Comptes consolidés\nRésultat de base par action S1 2026 (MAD)  4,9'
+ assert akt_peer_candidates(AKT_PEER_TARGETS[2],[p])[0]['status']=='candidate_only'
+ assert akt_peer_next({d['url']:{**d,'status':'read'} for d in AKT_PEER_TARGETS[:3]}) is None
+ print('J94: file sectorielle AKT, candidats non assimilés aux BPA validés, reprise bornée OK')
  d93={'symbol':'AKT','title':'AKDITAL - comptes consolidés','url':'https://www.ammc.ma/sites/default/files/Akdital_RFS_S1_26.pdf'}
  p93='Bilan consolidé en MAD\n30/06/2026  31/12/2025\nTotal actifs courants  100  80\nTotal passifs courants  50  40\nACTIF CIRCULANT  101  81'
  v93=akt_j93_pages(d93,[p93]);assert [x['field'] for x in v93]==['current_assets','current_liabilities','functional_only']
