@@ -520,6 +520,48 @@ def verified_wtc_s1(d,pages):
 def verified_all(d,pages):
  return verified_quarter(d,pages)+verified_akt(d,pages)+verified_bank(d,pages)+verified_wtc(d,pages)+verified_cih(d,pages)+verified_lph(d,pages)+verified_iam(d,pages)+verified_msa(d,pages)+verified_tma(d,pages)+verified_equity(d,pages)+verified_vcn_s1(d,pages)+verified_balance_j60(d,pages)+verified_wtc_s1(d,pages)
 
+# J93: bounded documentary routing. These are navigation leads, never verified
+# financial facts. Keep J37's verified_facts schema and its revision unchanged.
+def akt_j93_target(d):
+ return d.get('symbol')=='AKT' and official(d.get('url','')) and bool(
+  re.search(r'rapport financier|comptes consolides|rfs|rfa|etats financiers|document de reference',
+            norm(d.get('title','')+' '+unquote(d.get('url','')))))
+
+def akt_j93_pages(d,pages):
+ if not akt_j93_target(d):return []
+ labels={
+  'current_assets':r'(?:total (?:des )?)?actifs? courants?|total (?:des )?actifs? a court terme',
+  'current_liabilities':r'(?:total (?:des )?)?passifs? courants?|total (?:des )?passifs? a court terme',
+  'functional_only':r'(?:total (?:de l.|du |des )?)?(?:actif circulant|passif circulant|tresorerie[- ]actif|tresorerie[- ]passif)(?: hors tresorerie)?',
+  'eps':r'(?:benefice|resultat)(?: net)? (?:de base )?par action(?: de base| dilue)?(?: \([^)]{1,35}\))?|bpa(?: de base)?(?: \([^)]{1,35}\))?'
+ }
+ out=[]
+ for i,page in enumerate(pages,1):
+  lines=page.splitlines()
+  head=[l.strip()[:220] for l in lines if re.search(r'comptes (?:consolides|sociaux)|(?:bilan|etat de la situation financiere|compte de resultat|resultat net)[^\n]{0,80}consolid|\b(?:30/06|31/12)/20\d\d\b|\ben (?:mad|dh|dirhams)\b',norm(l))][:5]
+  n=norm(page)
+  social=bool(re.search(r'comptes sociaux|etats financiers sociaux|bilan social|compte de resultat social',n))
+  consolidated=bool(re.search(r'comptes consolides|etats financiers consolides|bilan consolide|compte de resultat consolide|situation financiere consolidee',n))
+  scope='mixed' if social and consolidated else 'social' if social else 'consolidated' if consolidated else 'unknown'
+  for j,line in enumerate(lines):
+   ps=cells(line)
+   if len(ps)<2:continue
+   label=norm(ps[0]).strip(' :*')
+   field=next((k for k,rx in labels.items() if re.fullmatch(rx,label)),None)
+   if not field:continue
+   vals=valcells(ps[1:])
+   if not vals:continue
+   # Do not infer maturities, annual EPS or the meaning of the numeric columns.
+   nearby=[x.strip()[:240] for x in lines[max(0,j-2):j+3] if x.strip()]
+   out.append({'field':field,'page':i,'line':line.strip()[:300],
+    'values':vals[:6],'scope_hint':scope,'unit_hint':page_unit(page),
+    'headers':head,'context':nearby,'status':'candidate_only'})
+   if len(out)>=24:return out
+ return out
+
+def akt_j93_due(d,old):
+ return akt_j93_target(d) and old.get('akt_j93_scan_revision',0)<1
+
 def pdf_ocr(b):
  # Readability fallback only — never use OCR for approved numeric facts.
  # Bound resolution and OpenMP threads; stop on the first readable page.
@@ -537,6 +579,7 @@ def pdf_ocr(b):
 
 def audit(d,central):
  u=d['url'];result={**d,'status':'unread','candidates':[],'matched':[],'verified_facts':[],'parser_revision':40}
+ if akt_j93_target(d):result.update(akt_j93_scan_revision=1,akt_j93_documentary=[])
  try:
   b=get(u,30_000_000,True);result['sha256']=hashlib.sha256(b).hexdigest()
   pages=pdf_pages(b);result['page_count']=len(pages)
@@ -560,7 +603,9 @@ def audit(d,central):
   if vcn_s1_target(d) and result['status']=='read':result['vcn_s1_scan_revision']=1
   if balance_scan_target(d) and result['status']=='read':result['balance_scan_revision']=1
   if wtc_s1_target(d) and result['status']=='read':result['wtc_s1_scan_revision']=3
-  if result['status']=='read':result['verified_facts']=verified_all(d,pages)
+  if result['status']=='read':
+   result['verified_facts']=verified_all(d,pages)
+   if akt_j93_target(d):result['akt_j93_documentary']=akt_j93_pages(d,pages)
   else:
    ocr=pdf_ocr(b)
    if ocr:result['status']='read';result['ocr_only']=True;result['ocr_pages']=len(ocr)
@@ -612,15 +657,19 @@ def run():
     u=d['url'].lower()
     return ('t3' in u and sym in ('CIH','LPH','IAM')) or (sym=='IAM' and 'rfs_s1' in u) or (sym=='MSA' and 'marsa_s1' in u) or (sym=='TMA' and 'rfs_s1' in u)
    return (sym in ('AKT','BCP','CIH','VCN') and 'trimestre' in norm(d['title']) and ('T3' in d['url'] or 't3_26' in d['url'].lower()) or sym=='WTC' and d['url'].endswith('DR_WATEC%20S.A_038_2026_0.pdf'))
-  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or old[d['url']].get('status')!='read' or (equity_scan_target(d) and old[d['url']].get('equity_scan_revision',0)<1) or (vcn_s1_target(d) and old[d['url']].get('vcn_s1_scan_revision',0)<1) or (balance_scan_target(d) and old[d['url']].get('balance_scan_revision',0)<1) or (wtc_s1_target(d) and old[d['url']].get('wtc_s1_scan_revision',0)<3) or profile(d) and old[d['url']].get('parser_revision',0)<(40 if sym in ('CIH','LPH','IAM','MSA','TMA') else 39))]
-  ds.sort(key=lambda d:(d['url'] not in old, (profile(d) or vcn_s1_target(d) or balance_scan_target(d) or wtc_s1_target(d)) and 'ammc.ma' in urlsplit(d['url']).netloc, profile(d), old.get(d['url'],{}).get('status') in ['error','unreadable']),reverse=True)
+  ds=[d for d in active if d['symbol']==sym and (d['url'] not in old or (old[d['url']].get('status')!='read' and not (akt_j93_target(d) and old[d['url']].get('akt_j93_scan_revision')==1)) or akt_j93_due(d,old.get(d['url'],{})) or (equity_scan_target(d) and old[d['url']].get('equity_scan_revision',0)<1) or (vcn_s1_target(d) and old[d['url']].get('vcn_s1_scan_revision',0)<1) or (balance_scan_target(d) and old[d['url']].get('balance_scan_revision',0)<1) or (wtc_s1_target(d) and old[d['url']].get('wtc_s1_scan_revision',0)<3) or profile(d) and old[d['url']].get('parser_revision',0)<(40 if sym in ('CIH','LPH','IAM','MSA','TMA') else 39))]
+  ds.sort(key=lambda d:(akt_j93_due(d,old.get(d['url'],{})),d['url'] not in old, (profile(d) or vcn_s1_target(d) or balance_scan_target(d) or wtc_s1_target(d)) and 'ammc.ma' in urlsplit(d['url']).netloc, profile(d), old.get(d['url'],{}).get('status') in ['error','unreadable']),reverse=True)
   pending.extend(ds[:3] if sym in ('VCN','MSA') else ds[:2])
- if not pending:
-  pending=active[:9]
+  if not pending:
+   pending=[d for d in active if not akt_j93_target(d)][:9]
  with ThreadPoolExecutor(max_workers=4) as pool:
   fresh=list(pool.map(lambda d:audit(d,central.get(d['symbol'],[])),pending))
  for d in fresh:
   prev=old.get(d['url'])
+  if prev and prev.get('status')=='read' and d.get('akt_j93_scan_revision')==1 and (d['status']!='read' or d.get('ocr_only')):
+   # Keep the previous readable evidence; record the attempted new extraction.
+   old[d['url']]={**prev,'akt_j93_scan_revision':1,'akt_j93_documentary':prev.get('akt_j93_documentary',[]),'akt_j93_attempt':{'status':d['status'],'ocr_only':bool(d.get('ocr_only')),'error':d.get('error','')}}
+   continue
   # Never replace verified text evidence with OCR-only extraction of the same PDF.
   if prev and prev.get('verified_facts') and d.get('ocr_only') and prev.get('sha256')==d.get('sha256'):continue
   if d['status']=='read' or not prev or prev.get('status')!='read':old[d['url']]=d
@@ -631,6 +680,15 @@ def run():
  OUTPUT.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps(obj['run'],ensure_ascii=False))
 def test():
+ d93={'symbol':'AKT','title':'AKDITAL - comptes consolidés','url':'https://www.ammc.ma/sites/default/files/Akdital_RFS_S1_26.pdf'}
+ p93='Bilan consolidé en MAD\n30/06/2026  31/12/2025\nTotal actifs courants  100  80\nTotal passifs courants  50  40\nACTIF CIRCULANT  101  81'
+ v93=akt_j93_pages(d93,[p93]);assert [x['field'] for x in v93]==['current_assets','current_liabilities','functional_only']
+ assert all(x['status']=='candidate_only' and x['page']==1 for x in v93)
+ assert akt_j93_pages(d93,[p93.replace('Bilan consolidé','Bilan social')])[0]['scope_hint']=='social'
+ assert akt_j93_pages(d93,['Comptes sociaux\nBénéfice par action  26  21'])[0]['scope_hint']=='social'
+ assert not akt_j93_pages({**d93,'symbol':'VCN'},[p93])
+ assert akt_j93_due(d93,{'status':'read','parser_revision':40}) and not akt_j93_due(d93,{'akt_j93_scan_revision':1})
+ print('J93 tests : pistes documentaires AKT, distinction fonctionnel/social, reprise unique OK')
  assert number('1 354,313')==1354.313
  assert number('—') is None
  assert not official('https://www.ammc.ma.evil.invalid/sites/default/files/a.pdf')
