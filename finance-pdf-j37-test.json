@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-29T23:28:36.474144+00:00",
+  "checked_at": "2026-12-30T12:12:58.902122+00:00",
   "source_checked_at": "2026-12-29T22:46:30+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
@@ -5818,6 +5818,51 @@
       ],
       "verified_facts": [],
       "parser_revision": 40,
+      "akt_j93_scan_revision": 1,
+      "akt_j93_documentary": [
+        {
+          "field": "functional_only",
+          "page": 13,
+          "line": "Actif circulant                                                             3 179 657 679   2 873 505 446",
+          "values": [
+            3179657679.0,
+            2873505446.0
+          ],
+          "scope_hint": "unknown",
+          "unit_hint": "MAD",
+          "headers": [
+            "(Montants en dirhams)                30/06/2026      31/12/2025",
+            "(Montants en dirhams)                30/06/2026      31/12/2025"
+          ],
+          "context": [
+            "Impôts différés actifs                                                        37 209 501      19 367 305",
+            "Actif circulant                                                             3 179 657 679   2 873 505 446",
+            "Stocks et en-cours                                                           288 956 039     233 293 462"
+          ],
+          "status": "candidate_only"
+        },
+        {
+          "field": "functional_only",
+          "page": 13,
+          "line": "Passif circulant                                                            2 488 744 021   2 077 067 124",
+          "values": [
+            2488744021.0,
+            2077067124.0
+          ],
+          "scope_hint": "unknown",
+          "unit_hint": "MAD",
+          "headers": [
+            "(Montants en dirhams)                30/06/2026      31/12/2025",
+            "(Montants en dirhams)                30/06/2026      31/12/2025"
+          ],
+          "context": [
+            "Impôts différés - passif                                                        7 059 113      6 241 613",
+            "Passif circulant                                                            2 488 744 021   2 077 067 124",
+            "Fournisseurs et comptes rattachés                                           1 145 403 078    623 581 373"
+          ],
+          "status": "candidate_only"
+        }
+      ],
       "sha256": "010655065bffd9efa174eb65fc59e6b702b267f8696f1cda9e3eebf91a3a0d9d",
       "page_count": 29
     }
@@ -5827,7 +5872,7 @@
     "attempted": 1,
     "read": 1,
     "errors": 0,
-    "matched": 0,
+    "matched": 1,
     "archive_errors": 0,
     "verified_facts": 77,
     "ocr_only": 4,
@@ -5842,5 +5887,155 @@
       "VCN": 5,
       "WTC": 5
     }
+  },
+  "akt_peer_research": {
+    "revision": 1,
+    "routing_revision": 2,
+    "scope": "AKT_SECTOR_CANDIDATES_ONLY",
+    "documents": [
+      {
+        "symbol": "VCN",
+        "kind": "annual",
+        "url": "https://www.ammc.ma/sites/default/files/Vicenne_RFA_2025.pdf",
+        "period_end": "2025-12-31",
+        "status": "read",
+        "candidates": [
+          {
+            "page": 54,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "AUGMENTATION DES DETTES DE FINANCEMENT (D)|                                                                                                         2- Créances                                                             nominale brute, une ",
+            "context": [
+              "+ Augmentations de capital, apports                                          719 979 984,00                           109 230 836,60    La méthode d’évaluation du Stock à la fin d’",
+              "+ Subvention d'investissement                                                                                                           méthode du cout unitaire moyen pondéré      ",
+              "AUGMENTATION DES DETTES DE FINANCEMENT (D)|                                                                                                         2- Créances                     ",
+              "27 402 209,94",
+              "(nettes de primes de remboursement)                                                                                                                 Les créances sont inscrites en c"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 54,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "TOTAL I. RESSOURCES STABLES (A+B+C+D)                                               775 562 661,71                           166 730 433,28    montant nominal. Les créances clients font l’objet, le cas              2- Méthodes de déterminat",
+            "context": [
+              "27 402 209,94",
+              "(nettes de primes de remboursement)                                                                                                                 Les créances sont inscrites en c",
+              "TOTAL I. RESSOURCES STABLES (A+B+C+D)                                               775 562 661,71                           166 730 433,28    montant nominal. Les créances clients",
+              "II.EMPLOIS STABLES DE L'EXERCICE                                                                                                                    échéant, d’une provision calculé",
+              "ACQUISITIONS ET AUGMENTATIONS D'IMMOBILISATIONS (E )               29 024 076,85                               2 145 601,00                         non recouvrement.               "
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 54,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "à leur valeur nominale.                                                 cours de l’exercice.",
+            "context": [
+              "Les capitaux propres et dettes de financement sont inscrites            pour faire face à la charge future ou au risque créés au",
+              "IV. VARIATION DE LA TRESORERIE                                       2 347 721,61                                                   3 185 717,39",
+              "à leur valeur nominale.                                                 cours de l’exercice.",
+              "TOTAL GENERAL                                                 775 562 661,71         775 562 661,71      169 916 150,67       169 916 150,67    2- Méthodes d’évaluation des provisi",
+              "réglementées                                                            de Conversion - Passif"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 54,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "Lorsque la valeur d’inventaire est inférieure à la valeur nominale      Les écarts de conversion sont calculés d’après le taux",
+            "context": [
+              "TOTAL GENERAL                                                 775 562 661,71         775 562 661,71      169 916 150,67       169 916 150,67    2- Méthodes d’évaluation des provisi",
+              "réglementées                                                            de Conversion - Passif",
+              "Lorsque la valeur d’inventaire est inférieure à la valeur nominale      Les écarts de conversion sont calculés d’après le taux",
+              "brute, une provision pour dépréciation est constituée du                de change à la date de clôture.",
+              "montant de la différence."
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 54,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "pour leur montant nominal.",
+            "context": [
+              "3- Dettes de financement permanent",
+              "Les dettes de financement sont inscrites en comptabilité",
+              "pour leur montant nominal."
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 55,
+            "field": "capital_context",
+            "scope_hint": "social",
+            "line": "montant nominal.                                                 bancaire pour rapprocher ses soldes comptables aux",
+            "context": [
+              "1- Dettes du passif circulant                                    La trésorerie est comptabilisée à la date de son",
+              "Les dettes du passif circulant sont inscrites pour leur          engagement. La société utilise le rapprochement",
+              "montant nominal.                                                 bancaire pour rapprocher ses soldes comptables aux",
+              "2- Méthodes d’évaluation des autres provisions pour              soldes bancaires.",
+              "risques et charges                                               2- Trésorerie - Passif"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 55,
+            "field": "capital_context",
+            "scope_hint": "social",
+            "line": "nominale brute, une provision pour dépréciation est",
+            "context": [
+              "Les écarts de conversion sont calculés d’après le taux           dépréciation",
+              "de change à la date de clôture.                                  Lorsque la valeur d’inventaire est inférieure à la valeur",
+              "nominale brute, une provision pour dépréciation est",
+              "constituée du montant de la différence."
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 58,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "Intérêts Et Autres Produits Financiers                        1.860.912                          220.522              Augmentation De Capital                                                                                 719.979.984       ",
+            "context": [
+              "Prod Titres Particip & Autres Prod Imm.                               -1                               0              Autres Flux Liés Aux Opérations D’investissement              ",
+              "Gains De Change                                              9.402.963                         3.319.583              Flux De Trésorerie Liés Aux Activités D’investissement        ",
+              "Intérêts Et Autres Produits Financiers                        1.860.912                          220.522              Augmentation De Capital                                       ",
+              "Reprise Financières Transferts De Charges                    1.364.049                         1.900.925              Emission D’emprunts                                           ",
+              "TOTAL IV                                                     12.627.923                        5.441.030              Remboursement D’emprunts                                      "
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 58,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "Augmentation de capital                      502.942.500      217.037.484                   -                             -                      719.979.984",
+            "context": [
+              "Dividendes versés                                                                 -50.077.749                                                   -50.077.749",
+              "TOTAL IX                                                     3.556.265                         1.705.368",
+              "Augmentation de capital                      502.942.500      217.037.484                   -                             -                      719.979.984",
+              "RÉSULTAT NON COURANT X (VIII - IX)                          -1.353.044                         -485.068",
+              "Variation de l’auto-contrôle"
+            ],
+            "status": "candidate_only"
+          }
+        ],
+        "attempted_at": "2026-12-30T12:12:17.726134+00:00",
+        "sha256": "6762d0d26c152460f4f21cc0d5b279228b4ffc45afbc59d73089343d4e6cf76c",
+        "page_count": 67
+      }
+    ],
+    "next": {
+      "symbol": "T2S",
+      "kind": "annual",
+      "url": "https://www.ammc.ma/sites/default/files/T2S_IPO_DR_010_2026_2.pdf",
+      "period_end": "2025-12-31"
+    },
+    "routing_state": "attempted_candidate_only",
+    "attempted_url": "https://www.ammc.ma/sites/default/files/Vicenne_RFA_2025.pdf"
   }
 }
