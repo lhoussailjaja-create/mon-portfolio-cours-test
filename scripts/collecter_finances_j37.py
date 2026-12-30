@@ -571,9 +571,11 @@ AKT_PEER_TARGETS=(
  {'symbol':'T2S','kind':'annual','url':'https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/t2s_ipo_dr_010_2026-1%29.pdf','period_end':'2025-12-31','alternative':True},
 )
 def akt_peer_next(old):
+ # J95: "read" is only PDF readability, never an admissible annual EPS.
+ # Every preconfigured URL can be attempted once; do not suppress the
+ # official alternative merely because its first PDF could be read.
  for d in AKT_PEER_TARGETS:
   if d['url'] in old:continue
-  if d.get('alternative') and any(x.get('symbol')=='T2S' and x.get('kind')=='annual' and x.get('status')=='read' for x in old.values()):continue
   return d
  return None
 
@@ -711,8 +713,12 @@ def run():
  known={d['url'] for d in AKT_PEER_TARGETS}
  peer_old={d['url']:d for d in peer_prior.get('documents',[]) if d.get('url') in known}
  peer_target=akt_peer_next(peer_old)
+ peer_attempted_url=None
+ peer_routing_state='queue_exhausted' if not peer_target else 'deferred_existing_budget'
  if peer_target and len(pending)<2*len(ALIASES)+2:
   peer_old[peer_target['url']]=audit_akt_peer(peer_target)
+  peer_attempted_url=peer_target['url']
+  peer_routing_state='attempted_candidate_only'
  with ThreadPoolExecutor(max_workers=4) as pool:
   fresh=list(pool.map(lambda d:audit(d,central.get(d['symbol'],[])),pending))
  for d in fresh:
@@ -728,7 +734,7 @@ def run():
  docs=sorted(old.values(),key=lambda d:(d['symbol'],d.get('published_on',''),d['url']),reverse=True)[:180]
  now=dt.datetime.now(dt.timezone.utc).isoformat()
  obj={'schema':1,'checked_at':now,'source_checked_at':feed.get('checked_at'),'scope':'TEST_PUBLIC_PDF_AUDIT','documents':docs,'run':{'discovered':len(targets),'attempted':len(fresh),'read':sum(d['status']=='read' for d in fresh),'errors':sum(d['status']!='read' for d in fresh),'matched':sum(len(d['matched']) for d in fresh),'archive_errors':sum(d['status']!='read' for d in docs),'verified_facts':sum(len(d.get('verified_facts',[])) for d in docs), 'ocr_only':sum(bool(d.get('ocr_only')) for d in docs),'by_symbol':{s:sum(d['symbol']==s and d['status']=='read' for d in docs) for s in ALIASES}}}
- obj['akt_peer_research']={'revision':1,'scope':'AKT_SECTOR_CANDIDATES_ONLY','documents':list(peer_old.values()),'next':akt_peer_next(peer_old)}
+ obj['akt_peer_research']={'revision':1,'routing_revision':2,'scope':'AKT_SECTOR_CANDIDATES_ONLY','documents':list(peer_old.values()),'next':akt_peer_next(peer_old),'routing_state':peer_routing_state,'attempted_url':peer_attempted_url}
  OUTPUT.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps(obj['run'],ensure_ascii=False))
 def test():
@@ -739,8 +745,15 @@ def test():
  c=akt_peer_candidates(peer,[p]);assert c[0]['scope_hint']=='social' and all(x['status']=='candidate_only' for x in c)
  p='Comptes consolidés\nRésultat de base par action S1 2026 (MAD)  4,9'
  assert akt_peer_candidates(AKT_PEER_TARGETS[2],[p])[0]['status']=='candidate_only'
- assert akt_peer_next({d['url']:{**d,'status':'read'} for d in AKT_PEER_TARGETS[:3]}) is None
- print('J94: file sectorielle AKT, candidats non assimilés aux BPA validés, reprise bornée OK')
+ for status in ('read','error','unreadable'):
+  prior={d['url']:{**d,'status':status,'candidates':[]} for d in AKT_PEER_TARGETS[:3]}
+  assert akt_peer_next(prior)==AKT_PEER_TARGETS[3]
+  prior[AKT_PEER_TARGETS[3]['url']]={**AKT_PEER_TARGETS[3],'status':status}
+  assert akt_peer_next(prior) is None
+ # Even a candidate found in a readable annual report is not verified EPS.
+ prior={d['url']:{**d,'status':'read','candidates':[{'field':'eps','status':'candidate_only'}]} for d in AKT_PEER_TARGETS[:3]}
+ assert akt_peer_next(prior)==AKT_PEER_TARGETS[3]
+ print('J95: alternative officielle non bloquée par la simple lecture, une tentative par URL, candidats non validés')
  d93={'symbol':'AKT','title':'AKDITAL - comptes consolidés','url':'https://www.ammc.ma/sites/default/files/Akdital_RFS_S1_26.pdf'}
  p93='Bilan consolidé en MAD\n30/06/2026  31/12/2025\nTotal actifs courants  100  80\nTotal passifs courants  50  40\nACTIF CIRCULANT  101  81'
  v93=akt_j93_pages(d93,[p93]);assert [x['field'] for x in v93]==['current_assets','current_liabilities','functional_only']
