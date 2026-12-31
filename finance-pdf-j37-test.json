@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-30T23:31:25.891962+00:00",
-  "source_checked_at": "2026-12-30T22:51:50+00:00",
+  "checked_at": "2026-12-31T16:57:44.381934+00:00",
+  "source_checked_at": "2026-12-31T16:37:06+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
     {
@@ -6463,16 +6463,255 @@
         "attempted_at": "2026-12-30T23:30:56.607778+00:00",
         "sha256": "628f85c064f2a77b23dd8da911dbb3db27458755eb809d33b19ede36587c3a02",
         "page_count": 20
+      },
+      {
+        "symbol": "T2S",
+        "kind": "annual",
+        "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/t2s_ipo_dr_010_2026-1%29.pdf",
+        "period_end": "2025-12-31",
+        "alternative": true,
+        "status": "read",
+        "candidates": [
+          {
+            "page": 39,
+            "field": "eps",
+            "scope_hint": "unknown",
+            "line": "Résultat net par action (en MAD)                                                              3,3                     -2,5                      7,2",
+            "context": [
+              "Nombre d’actions                                                                      9 269 792               9 269 792                9 270 270",
+              "Valeur nominale (en MAD)                                                                   100                      100                      100",
+              "Résultat net par action (en MAD)                                                              3,3                     -2,5                      7,2",
+              "Dividende par action au titre de l'exercice (en MAD)                                             -                        -                        -",
+              "Source : T2S Group Holding"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 13,
+            "field": "capital_context",
+            "scope_hint": "mixed",
+            "line": "des actionnaires au titre de l’Augmentation de Capital IPO ;",
+            "context": [
+              "référence ;",
+              "• le rapport des commissaires aux comptes sur la suppression du droit préférentiel de souscription",
+              "des actionnaires au titre de l’Augmentation de Capital IPO ;",
+              "• le rapport du commissaire aux avantages particuliers attachés à l’émission d’actions nouvelles de",
+              "priorité ;"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 17,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "1 010 783 400 MAD, composé de 10 107 834 actions d’une valeur nominale de 100 MAD",
+            "context": [
+              "forme que ce soit.",
+              "Capital social au 30 juin",
+              "1 010 783 400 MAD, composé de 10 107 834 actions d’une valeur nominale de 100 MAD",
+              "2026"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 21,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "10 107 834 actions ordinaires d’une valeur nominale de 100 MAD chacune, entièrement souscrites et",
+            "context": [
+              "II.1   Composition du capital",
+              "Au 30 juin 2026, T2S Group Holding est doté d’un capital social de 1 010 783 400 MAD, composé de",
+              "10 107 834 actions ordinaires d’une valeur nominale de 100 MAD chacune, entièrement souscrites et",
+              "libérées.",
+              "Il convient de noter que l’Assemblée Générale Mixte, tenue le 26/06/2026, a décidé de réduire la valeur"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 21,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "nominale des actions de T2S Group Holding de 100 MAD à 50 MAD avec prise d’effet à la date du premier",
+            "context": [
+              "libérées.",
+              "Il convient de noter que l’Assemblée Générale Mixte, tenue le 26/06/2026, a décidé de réduire la valeur",
+              "nominale des actions de T2S Group Holding de 100 MAD à 50 MAD avec prise d’effet à la date du premier",
+              "jour de cotation des actions à la Bourse de Casablanca."
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 22,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "Date                Nature de l’opération          Bénéficiaire de l'opération     d’actions   d’émission   nominale   / d’apport   social initial                   social final",
+            "context": [
+              "Nombre         Prix       Valeur    d'émission     Capital                          Capital",
+              "l'opération",
+              "Date                Nature de l’opération          Bénéficiaire de l'opération     d’actions   d’émission   nominale   / d’apport   social initial                   social final",
+              "prime incluse",
+              "émises      (MAD)3       (MAD)     par action     (MAD)                            (MAD)"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 22,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "Augmentation de capital par",
+            "context": [
+              "Total                                3 000                                                              300 000",
+              "Augmentation de capital par",
+              "compensation de créances de",
+              "compte courant d’associés     Trone Investment Holdings"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 22,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "Augmentation de capital      Ahmed Achaach                        3204         100         100          -                            32 000",
+            "context": [
+              "14/12/2021",
+              "Abderraouf Sordo                     4104         100         100          -                            41 000",
+              "Augmentation de capital      Ahmed Achaach                        3204         100         100          -                            32 000",
+              "en numéraire                                                                                                618 215 900                      618 415 900",
+              "(avec maintien du DPS, avec    Ismail Bouih                          704         100         100          -                             7 000"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 23,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "Augmentation de capital par     Ismail Bouih                248 991     102,38   100   2,38   618 415 900   25 492 346    926 979 200",
+            "context": [
+              "Ahmed Achaach               542 801     102,38   100   2,38                 55 573 378",
+              "Augmentation de capital par     Ismail Bouih                248 991     102,38   100   2,38   618 415 900   25 492 346    926 979 200",
+              "apports en nature de titres    Mohamed Bouzid              115 781     102,38   100   2,38                 11 853 960",
+              "Youssef Benabud             101 416     102,38   100   2,38                 10 383 234"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 23,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "Augmentation de capital",
+            "context": [
+              "Abderrahim El Ghayour          765       100     100    -                      7 600",
+              "Ismail Bouih                   625       100     100    -                      6 200",
+              "Augmentation de capital",
+              "en numéraire             Ahmed Khay                     625       100     100    -     926 979 200      6 200      927 027 000",
+              "24/12/2024           (avec maintien du DPS, avec"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 23,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "une augmentation de capital     Youssef Benabud              16 950      100     100    -                    1 695 000",
+            "context": [
+              "actions de priorité « A »",
+              "en actions ordinaires par     Mohamed Bouzid               67 122      100     100    -                    6 712 200",
+              "une augmentation de capital     Youssef Benabud              16 950      100     100    -                    1 695 000",
+              "08/06/2026           par incorporation de réserves                                                                 927 027 000                 968 905 200",
+              "Richard Di Benedetto         13 221      100     100    -                    1 322 100"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 24,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "une augmentation de capital",
+            "context": [
+              "actions de priorité « B »     Richard Di Benedetto        13 221    100   100   -                 1 322 100",
+              "en actions ordinaires par      Abderrahim El Ghayour       12 543    100   100   -                 1 254 300",
+              "une augmentation de capital",
+              "par incorporation de réserves    Hanane Alamil               12 543    100   100   -   968 905 200   1 254 300    1 010 783 400"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 26,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "numéraire. La souscription de cette augmentation de capital se décompose comme suit :",
+            "context": [
+              "• d’un montant de 200 000 MAD, pour le porter de 618 215 900 MAD à 618 415 900 MAD, à travers la",
+              "création de 2 000 actions nouvelles de priorité de 100 MAD chacune, souscrites et libérées en",
+              "numéraire. La souscription de cette augmentation de capital se décompose comme suit :",
+              "- souscription par Trone Investment Holdings Limited de 850 actions nouvelles, réparties entre",
+              "425 actions de priorité6 de catégorie « A » et 425 actions de priorité de catégorie « B »,"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 26,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "valeur nominale et 2,38 MAD de prime d'apport), souscrites et libérées. Les titres apportés se",
+            "context": [
+              "voie d’apport en nature des titres des sociétés T2S, IM Alliance et Binarios, à travers la création de",
+              "3 085 633 actions nouvelles ordinaires émises au prix unitaire de 102,38 MAD (dont 100 MAD de",
+              "valeur nominale et 2,38 MAD de prime d'apport), souscrites et libérées. Les titres apportés se",
+              "décomposent comme suit :",
+              "- 49 895 actions T2S et 1 500 actions IM Alliance apportés par Abderraouf SORDO ;"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 26,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "En rémunération de l’apport, la souscription à cette augmentation de capital se décompose comme suit :",
+            "context": [
+              "- 2 325 actions IM Alliance apportés par Mohamed BOUZID ;",
+              "- 41 000 actions Binarios7 apportés par Youssef BENABUD",
+              "En rémunération de l’apport, la souscription à cette augmentation de capital se décompose comme suit :",
+              "- souscription par Abderraouf SORDO de 2 076 644 actions ordinaires nouvelles, soit un montant",
+              "total de 212 612 211,99 MAD (prime d’émission incluse) ;"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 26,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "valeur nominale de 100 MAD chacune, émises le 14 décembre 2021 au profit des Investisseurs Individuels et assorties de droits financiers",
+            "context": [
+              "6 « Actions de Priorités » désigne collectivement les 1 239 actions de priorité de catégorie A et les 1 239 actions de priorité de catégorie B, d'une",
+              "valeur nominale de 100 MAD chacune, émises le 14 décembre 2021 au profit des Investisseurs Individuels et assorties de droits financiers",
+              "particuliers.\"",
+              "7 A noter que les actions de Binarios ont été cédées et apportées à 2 prix différents"
+            ],
+            "status": "candidate_only"
+          },
+          {
+            "page": 27,
+            "field": "capital_context",
+            "scope_hint": "unknown",
+            "line": "L’AGE tenue en date du 26 juillet 2024 a décidé de procéder à une augmentation de capital social d’un",
+            "context": [
+              "-   souscription par Youssef BENABUD de 101 416 actions ordinaires nouvelles, soit un montant de",
+              "10 383 233,76 MAD (prime d’émission incluse).",
+              "L’AGE tenue en date du 26 juillet 2024 a décidé de procéder à une augmentation de capital social d’un",
+              "montant de 100 000 MAD, sans suppression du droit préférentiel de souscription, à travers la création de",
+              "1 000 actions nouvelles de priorité de 100 MAD chacune, souscrites et libérées en numéraire."
+            ],
+            "status": "candidate_only"
+          }
+        ],
+        "attempted_at": "2026-12-31T16:57:23.143769+00:00",
+        "sha256": "de6a0f8919f0fd2903caab99aa5cc2e07adb2451812aade8025d831c8631eda8",
+        "page_count": 276
       }
     ],
-    "next": {
-      "symbol": "T2S",
-      "kind": "annual",
-      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/t2s_ipo_dr_010_2026-1%29.pdf",
-      "period_end": "2025-12-31",
-      "alternative": true
-    },
+    "next": null,
     "routing_state": "attempted_candidate_only",
-    "attempted_url": "https://www.ammc.ma/sites/default/files/T2S_Group_RFS_S1_26.pdf"
+    "attempted_url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/t2s_ipo_dr_010_2026-1%29.pdf"
   }
 }
