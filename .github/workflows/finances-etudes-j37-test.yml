@@ -1,7 +1,7 @@
 name: Publications financières PDF - études TEST J37
 on:
   schedule:
-    - cron: '10 10,14,18 * * *'
+    - cron: '17 10,14,18 * * *'
   workflow_dispatch:
   push:
     paths:
