@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-31T16:57:44.381934+00:00",
-  "source_checked_at": "2026-12-31T16:37:06+00:00",
+  "checked_at": "2026-12-31T23:37:55.297771+00:00",
+  "source_checked_at": "2026-12-31T22:46:04+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
     {
@@ -1229,6 +1229,19 @@
       "page_count": 2,
       "ocr_only": true,
       "ocr_pages": 1
+    },
+    {
+      "symbol": "TMA",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/total_2025_avis_ago_03_06_26.pdf",
+      "title": "TotalEnergies Marketing Maroc - Résultats financiers 2025 et avis de convocation à l'AGO du 3 juin 2026",
+      "published_on": "2026-04-30",
+      "status": "read",
+      "candidates": [],
+      "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
+      "sha256": "ed2226db3c0ae00beec115877cbaab7f83ac1df2982c822e9af8c45a6b9ff8ca",
+      "page_count": 8
     },
     {
       "symbol": "TMA",
@@ -5790,6 +5803,121 @@
     },
     {
       "symbol": "AKT",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/akdital_2025.pdf",
+      "title": "Akdital - Résultats financiers 2025 et CP RFA 2025",
+      "published_on": "2026-04-30",
+      "status": "read",
+      "candidates": [
+        {
+          "field": "revenue",
+          "values": [
+            4413384274.0,
+            2954038793.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Chiffre d'affaires                                       4 413 384 274     2 954 038 793",
+          "page": 1
+        },
+        {
+          "field": "revenue",
+          "values": [
+            160082903.0,
+            160082903.0,
+            119755123.0
+          ],
+          "unit": null,
+          "scope_hint": "unknown",
+          "line": "CHIFFRE D’AFFAIRES                                     160 082 903                          160 082 903      119 755 123                             VIII PRODUITS NON COURANTS                                            111 503         137 693          249 196       48 894 432",
+          "page": 3
+        }
+      ],
+      "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
+      "akt_j93_scan_revision": 1,
+      "akt_j93_documentary": [
+        {
+          "field": "functional_only",
+          "page": 1,
+          "line": "Actif circulant                                          2 873 505 446      1 663 947 368",
+          "values": [
+            2873505446.0,
+            1663947368.0
+          ],
+          "scope_hint": "consolidated",
+          "unit_hint": null,
+          "headers": [
+            "Comptes Consolidés",
+            "(Montants en dhs)                  31/12/2025         31/12/2024                            (Montants en dhs)                                  31/12/2025          31/12/2024",
+            "COMPTE DE RÉSULTAT CONSOLIDÉ                                                                TABLEAU DE FLUX DE TRÉSORERIE CONSOLIDÉ",
+            "(Montants en dhs)                  31/12/2025        31/12/2024                             (Montants en dhs)                                  31/12/2025          31/12/2024",
+            "Produits d'exploitation (I)                              4 413 384 274      2 954 038 793   Résultat net de l'ensemble consolidé                                       494 331 591         347 553 992"
+          ],
+          "context": [
+            "Impôts différés actifs                                      19 367 305          3 192 600",
+            "Dettes de financement                                                    3 727 486 430      1 428 622 648",
+            "Actif circulant                                          2 873 505 446      1 663 947 368",
+            "Provisions pour risques et charges                                             590 304             629 658",
+            "Stocks et en-cours                                         233 293 462       176 555 475"
+          ],
+          "status": "candidate_only"
+        },
+        {
+          "field": "functional_only",
+          "page": 1,
+          "line": "Passif circulant                                                         2 077 067 124       2 052 423 077",
+          "values": [
+            2077067124.0,
+            2052423077.0
+          ],
+          "scope_hint": "consolidated",
+          "unit_hint": null,
+          "headers": [
+            "Comptes Consolidés",
+            "(Montants en dhs)                  31/12/2025         31/12/2024                            (Montants en dhs)                                  31/12/2025          31/12/2024",
+            "COMPTE DE RÉSULTAT CONSOLIDÉ                                                                TABLEAU DE FLUX DE TRÉSORERIE CONSOLIDÉ",
+            "(Montants en dhs)                  31/12/2025        31/12/2024                             (Montants en dhs)                                  31/12/2025          31/12/2024",
+            "Produits d'exploitation (I)                              4 413 384 274      2 954 038 793   Résultat net de l'ensemble consolidé                                       494 331 591         347 553 992"
+          ],
+          "context": [
+            "Impôts différés - passif                                                     6 241 613           4 942 892",
+            "Clients et comptes rattachés                             1 524 930 922        975 688 986",
+            "Passif circulant                                                         2 077 067 124       2 052 423 077",
+            "Autres créances                                            513 505 254       189 173 473",
+            "Fournisseurs et comptes rattachés                                         623 581 373         527 510 803"
+          ],
+          "status": "candidate_only"
+        },
+        {
+          "field": "functional_only",
+          "page": 3,
+          "line": "Trésorerie-Actif                                           241 513 104                             241 513 104       306 278 377",
+          "values": [
+            241513104.0,
+            241513104.0,
+            306278377.0
+          ],
+          "scope_hint": "social",
+          "unit_hint": null,
+          "headers": [
+            "Comptes Sociaux",
+            "AU 31/12/2024",
+            "provisions                             31/12/2024"
+          ],
+          "context": [
+            "TRÉSORERIE",
+            "TOTAL II (F+G+H+I)                                        1 196 377 183                          1 196 377 183     1 038 763 162                           Crédits d’escompte",
+            "Trésorerie-Actif                                           241 513 104                             241 513 104       306 278 377"
+          ],
+          "status": "candidate_only"
+        }
+      ],
+      "sha256": "b643537d7d8446fbaa691b02a480f105565ca9fb6b79960c8466cebbf67316cd",
+      "page_count": 5
+    },
+    {
+      "symbol": "AKT",
       "url": "https://www.ammc.ma/sites/default/files/Akdital_RFS_S1_26.pdf",
       "title": "AKDITAL - comptes consolidés",
       "published_on": "",
@@ -5881,22 +6009,22 @@
     }
   ],
   "run": {
-    "discovered": 51,
-    "attempted": 9,
-    "read": 9,
+    "discovered": 53,
+    "attempted": 2,
+    "read": 2,
     "errors": 0,
-    "matched": 10,
+    "matched": 0,
     "archive_errors": 0,
     "verified_facts": 77,
     "ocr_only": 4,
     "by_symbol": {
-      "AKT": 5,
+      "AKT": 6,
       "BCP": 6,
       "CIH": 13,
       "IAM": 3,
       "LPH": 4,
       "MSA": 6,
-      "TMA": 3,
+      "TMA": 4,
       "VCN": 5,
       "WTC": 6
     }
@@ -6711,7 +6839,7 @@
       }
     ],
     "next": null,
-    "routing_state": "attempted_candidate_only",
-    "attempted_url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/t2s_ipo_dr_010_2026-1%29.pdf"
+    "routing_state": "queue_exhausted",
+    "attempted_url": null
   }
 }
