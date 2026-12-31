@@ -41,6 +41,62 @@
     "revision": 4,
     "status": "absent"
   },
+  "2025-12-31": {
+    "checked": "2026-12-31",
+    "detail": "HTTP Error 404: Not Found",
+    "failures": 1,
+    "revision": 4,
+    "status": "absent"
+  },
+  "2026-07-14": {
+    "checked": "2026-12-31",
+    "detail": "Volumes non rapproch\u00e9s 2026-07-14: 916315 / 918750.0",
+    "failures": 1,
+    "revision": 4,
+    "status": "error"
+  },
+  "2026-07-15": {
+    "checked": "2026-12-31",
+    "detail": "Volumes non rapproch\u00e9s 2026-07-15: 398824 / 400053.0",
+    "failures": 1,
+    "revision": 4,
+    "status": "error"
+  },
+  "2026-07-16": {
+    "checked": "2026-12-31",
+    "detail": "Volumes non rapproch\u00e9s 2026-07-16: 390023 / 392103.0",
+    "failures": 1,
+    "revision": 4,
+    "status": "error"
+  },
+  "2026-07-17": {
+    "checked": "2026-12-31",
+    "detail": "Volumes non rapproch\u00e9s 2026-07-17: 581418 / 582893.0",
+    "failures": 1,
+    "revision": 4,
+    "status": "error"
+  },
+  "2026-07-20": {
+    "checked": "2026-12-31",
+    "detail": "Volumes non rapproch\u00e9s 2026-07-20: 383811 / 384060.0",
+    "failures": 1,
+    "revision": 4,
+    "status": "error"
+  },
+  "2026-07-21": {
+    "checked": "2026-12-31",
+    "detail": "Volumes non rapproch\u00e9s 2026-07-21: 292307 / 292365.0",
+    "failures": 1,
+    "revision": 4,
+    "status": "error"
+  },
+  "2026-07-22": {
+    "checked": "2026-12-31",
+    "detail": "Volumes non rapproch\u00e9s 2026-07-22: 321594 / 321693.0",
+    "failures": 1,
+    "revision": 4,
+    "status": "error"
+  },
   "2026-07-23": {
     "checked": "2026-12-31",
     "detail": "Volumes non rapproch\u00e9s 2026-07-23: 551690 / 553139.0",
