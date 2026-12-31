@@ -1,4 +1,24 @@
 {
+  "2026-08-12": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 65
+  },
+  "2026-08-13": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 69
+  },
+  "2026-08-17": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 67
+  },
+  "2026-08-18": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 68
+  },
   "2026-08-19": {
     "sectors": 24,
     "stocks": 77,

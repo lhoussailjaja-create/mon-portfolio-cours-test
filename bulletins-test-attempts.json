@@ -1,4 +1,11 @@
 {
+  "2025-12-25": {
+    "checked": "2026-12-31",
+    "detail": "HTTP Error 404: Not Found",
+    "failures": 1,
+    "revision": 4,
+    "status": "absent"
+  },
   "2025-12-26": {
     "checked": "2026-12-30",
     "detail": "HTTP Error 404: Not Found",
@@ -8,6 +15,20 @@
   },
   "2025-12-29": {
     "checked": "2026-12-30",
+    "detail": "HTTP Error 404: Not Found",
+    "failures": 1,
+    "revision": 4,
+    "status": "absent"
+  },
+  "2025-12-30": {
+    "checked": "2026-12-31",
+    "detail": "HTTP Error 404: Not Found",
+    "failures": 1,
+    "revision": 4,
+    "status": "absent"
+  },
+  "2026-08-14": {
+    "checked": "2026-12-31",
     "detail": "HTTP Error 404: Not Found",
     "failures": 1,
     "revision": 4,
@@ -49,9 +70,9 @@
     "status": "absent"
   },
   "2026-09-28": {
-    "checked": "2026-12-29",
+    "checked": "2026-12-31",
     "detail": "Total ACTIONS discordant",
-    "failures": 1,
+    "failures": 2,
     "revision": 4,
     "status": "error"
   },
@@ -71,6 +92,13 @@
   },
   "2026-11-18": {
     "checked": "2026-12-27",
+    "detail": "HTTP Error 404: Not Found",
+    "failures": 1,
+    "revision": 4,
+    "status": "absent"
+  },
+  "2026-12-31": {
+    "checked": "2026-12-31",
     "detail": "HTTP Error 404: Not Found",
     "failures": 1,
     "revision": 4,
