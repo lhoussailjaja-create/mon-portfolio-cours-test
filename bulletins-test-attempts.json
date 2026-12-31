@@ -41,6 +41,27 @@
     "revision": 4,
     "status": "absent"
   },
+  "2026-07-23": {
+    "checked": "2026-12-31",
+    "detail": "Volumes non rapproch\u00e9s 2026-07-23: 551690 / 553139.0",
+    "failures": 1,
+    "revision": 4,
+    "status": "error"
+  },
+  "2026-07-24": {
+    "checked": "2026-12-31",
+    "detail": "Volumes non rapproch\u00e9s 2026-07-24: 541796 / 542141.0",
+    "failures": 1,
+    "revision": 4,
+    "status": "error"
+  },
+  "2026-07-30": {
+    "checked": "2026-12-31",
+    "detail": "HTTP Error 404: Not Found",
+    "failures": 1,
+    "revision": 4,
+    "status": "absent"
+  },
   "2026-08-04": {
     "checked": "2026-12-31",
     "detail": "Total ACTIONS discordant",
@@ -115,13 +136,6 @@
     "checked": "2026-12-27",
     "detail": "HTTP Error 404: Not Found",
     "failures": 1,
-    "revision": 4,
-    "status": "absent"
-  },
-  "2026-12-31": {
-    "checked": "2026-12-31",
-    "detail": "HTTP Error 404: Not Found",
-    "failures": 2,
     "revision": 4,
     "status": "absent"
   }

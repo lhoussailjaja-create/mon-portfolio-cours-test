@@ -1,4 +1,29 @@
 {
+  "2026-07-27": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 67
+  },
+  "2026-07-28": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 66
+  },
+  "2026-07-29": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 69
+  },
+  "2026-07-31": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 67
+  },
+  "2026-08-03": {
+    "sectors": 24,
+    "stocks": 78,
+    "traded": 70
+  },
   "2026-08-05": {
     "sectors": 24,
     "stocks": 78,
@@ -478,5 +503,10 @@
     "sectors": 24,
     "stocks": 80,
     "traded": 65
+  },
+  "2026-12-31": {
+    "sectors": 24,
+    "stocks": 80,
+    "traded": 69
   }
 }
