@@ -202,7 +202,7 @@ def parse_studies(document, day):
             in_central = True
             in_actions = False
             continue
-        if (label.startswith("MARCHE") and label != "MARCHE CENTRAL") or label in ("TRANSFERTS","TOTAL GENERAL","OFFRES PUBLIQUES","INTRODUCTIONS","OPERATIONS SUR TITRES","APPORTS"):
+        if (label.startswith("MARCHE") and label != "MARCHE CENTRAL") or label in ("TRANSFERTS","TOTAL GENERAL","OFFRES PUBLIQUES","INTRODUCTIONS","OPERATIONS SUR TITRES","APPORTS","AUGMENTATION DE CAPITAL EN NUMERAIRE"):
             in_central = in_actions = False
             continue
         if in_central and label == "ACTIONS" and len(cs)>=4:
