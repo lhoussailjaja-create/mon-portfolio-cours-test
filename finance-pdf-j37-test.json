@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-31T23:37:55.297771+00:00",
-  "source_checked_at": "2026-12-31T22:46:04+00:00",
+  "checked_at": "2027-01-01T18:13:55.492076+00:00",
+  "source_checked_at": "2027-01-01T16:51:17+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
     {
@@ -1196,7 +1196,7 @@
       ],
       "matched": [],
       "verified_facts": [],
-      "parser_revision": 38,
+      "parser_revision": 40,
       "sha256": "e4e859f37adf9b7632e918bbcb9bb0ac2606717552b8eefb2adf9c4068d78987",
       "page_count": 2
     },
@@ -1490,6 +1490,77 @@
       "parser_revision": 40,
       "sha256": "eabe4b1356d27e1f591d06e709762b6784ec65bffaf240cbea4a3c7093ad6fc0",
       "page_count": 2
+    },
+    {
+      "symbol": "MSA",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/marsa_2025.pdf",
+      "title": "Marsa Maroc - Résultats financiers 2025 et CP RFA 2025",
+      "published_on": "2026-04-29",
+      "status": "read",
+      "candidates": [
+        {
+          "field": "revenue",
+          "values": [
+            5784894.0,
+            5008150.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Chiffre d'affaires                                5 784 894       5 008 150      Elimination des charges et produits sans incidence",
+          "page": 3
+        },
+        {
+          "field": "operating_income",
+          "values": [
+            2562327.0,
+            2087731.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Résultat d'exploitation                           2 562 327       2 087 731",
+          "page": 3
+        },
+        {
+          "field": "net_income_group",
+          "values": [
+            1588764.0,
+            1266978.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Résultat net part du groupe                        1 588 764      1 266 978      Trésorerie nette ouverture (y compris placements)          2 389 679         2 007 529",
+          "page": 3
+        },
+        {
+          "field": "net_income",
+          "values": [
+            1266978.0,
+            191439.0,
+            1458418.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Résultat net de l’exercice                                                                                  1 266 978               191 439                 1 458 418",
+          "page": 3
+        },
+        {
+          "field": "net_income",
+          "values": [
+            1588764.0,
+            219539.0,
+            1808302.0
+          ],
+          "unit": null,
+          "scope_hint": "consolidated",
+          "line": "Résultat net de l’exercice                                                                                  1 588 764                219 539               1 808 302",
+          "page": 3
+        }
+      ],
+      "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
+      "sha256": "363485819d74952de4f1c4130fc0658990e57e2000c37c3f87bb7563fea524df",
+      "page_count": 9
     },
     {
       "symbol": "MSA",
@@ -4441,211 +4512,6 @@
       "equity_scan_revision": 1
     },
     {
-      "symbol": "CIH",
-      "url": "https://www.ammc.ma/sites/default/files/CIH_Bank_S1_26_0.pdf",
-      "title": "CIH - comptes consolidés",
-      "published_on": "",
-      "period_hint": "2026-06-30",
-      "status": "read",
-      "candidates": [
-        {
-          "field": "equity",
-          "values": [
-            10869653.0,
-            10731487.0
-          ],
-          "unit": null,
-          "scope_hint": "consolidated",
-          "line": "Capitaux propres                                                               10 869 653      10 731 487",
-          "page": 10
-        },
-        {
-          "field": "banking_income",
-          "values": [
-            2825752.0,
-            2748136.0
-          ],
-          "unit": null,
-          "scope_hint": "consolidated",
-          "line": "PRODUIT NET BANCAIRE                                                         2 825 752        2 748 136",
-          "page": 10
-        },
-        {
-          "field": "operating_income",
-          "values": [
-            996108.0,
-            993839.0
-          ],
-          "unit": null,
-          "scope_hint": "consolidated",
-          "line": "RESULTAT D'EXPLOITATION                                                        996 108          993 839           Effet de la variation de reclassement et changement de méthode sur la",
-          "page": 10
-        },
-        {
-          "field": "net_income",
-          "values": [
-            695404.0,
-            673379.0
-          ],
-          "unit": null,
-          "scope_hint": "consolidated",
-          "line": "RESULTAT NET                                                                   695 404          673 379",
-          "page": 10
-        },
-        {
-          "field": "net_income_group",
-          "values": [
-            616987.0,
-            615437.0
-          ],
-          "unit": null,
-          "scope_hint": "consolidated",
-          "line": "RESULTAT NET PART DU GROUPE                                                    616 987          615 437",
-          "page": 10
-        },
-        {
-          "field": "equity",
-          "values": [
-            9499691.0,
-            1228137.0,
-            141826.0,
-            10869653.0
-          ],
-          "unit": null,
-          "scope_hint": "unknown",
-          "line": "Capitaux propres                                                                           9 499 691                    1 228 137                        141 826                             -                     10 869 653",
-          "page": 14
-        },
-        {
-          "field": "banking_income",
-          "values": [
-            2209375.0,
-            512461.0,
-            142649.0,
-            -38733.0,
-            2825752.0
-          ],
-          "unit": null,
-          "scope_hint": "unknown",
-          "line": "Produit net bancaire                                                                       2 209 375                       512 461                        142 649                        -38 733                       2 825 752",
-          "page": 14
-        },
-        {
-          "field": "operating_income",
-          "values": [
-            710234.0,
-            156404.0,
-            124263.0,
-            5207.0,
-            996108.0
-          ],
-          "unit": null,
-          "scope_hint": "unknown",
-          "line": "Résultat d'exploitation                                                                      710 234                       156 404                        124 263                          5 207                         996 108",
-          "page": 14
-        },
-        {
-          "field": "net_income",
-          "values": [
-            446180.0,
-            105681.0,
-            143543.0,
-            695404.0
-          ],
-          "unit": null,
-          "scope_hint": "unknown",
-          "line": "Résultat net                                                                                 446 180                       105 681                        143 543                              -                         695 404",
-          "page": 14
-        },
-        {
-          "field": "net_income_group",
-          "values": [
-            417074.0,
-            70088.0,
-            129826.0,
-            616987.0
-          ],
-          "unit": null,
-          "scope_hint": "unknown",
-          "line": "Résultat net part du groupe                                                                  417 074                        70 088                        129 826                              -                         616 987",
-          "page": 14
-        },
-        {
-          "field": "net_income_group",
-          "values": [
-            616987.0,
-            615437.0
-          ],
-          "unit": null,
-          "scope_hint": "consolidated",
-          "line": "Résultat net part du Groupe                                                      616 987               615 437",
-          "page": 15
-        },
-        {
-          "field": "cost_of_risk",
-          "values": [
-            590222.0,
-            582281.0
-          ],
-          "unit": null,
-          "scope_hint": "consolidated",
-          "line": "COUT DU RISQUE                                                        590 222       582 281          aux missions d'examen limité. Ces normes requièrent que l'examen limité soit planifié et réalisé",
-          "page": 15
-        },
-        {
-          "field": "banking_income",
-          "values": [
-            2277004.0,
-            2250907.0
-          ],
-          "unit": null,
-          "scope_hint": "unknown",
-          "line": "PRODUIT NET BANCAIRE                                                      2 277 004       2 250 907",
-          "page": 17
-        },
-        {
-          "field": "net_income",
-          "values": [
-            649083.0,
-            635043.0
-          ],
-          "unit": null,
-          "scope_hint": "unknown",
-          "line": "RESULTAT NET DE L'EXERCICE                                                  649 083         635 043",
-          "page": 17
-        },
-        {
-          "field": "net_income",
-          "values": [
-            649083.0,
-            635043.0
-          ],
-          "unit": null,
-          "scope_hint": "unknown",
-          "line": "RESULTAT NET DE L'EXERCICE                                                             649 083           635 043         Produits d'exploitation bancaire perçus                                       3 608 933         6 913 651",
-          "page": 18
-        }
-      ],
-      "matched": [],
-      "verified_facts": [
-        {
-          "field": "equity",
-          "period_end": "2026-06-30",
-          "prior_period": "2025-12-31",
-          "value_mdh": 10869.653,
-          "prior_mdh": 10731.487,
-          "page": 10,
-          "unit": "KMAD",
-          "scope": "consolidated",
-          "status": "documentary_verified",
-          "rule": "CIH_EQUITY_V1"
-        }
-      ],
-      "parser_revision": 40,
-      "sha256": "4938f7b50e5bd89a851aee1120a4aa8a7ba27df6090e7f355e52ca99e531ccc5",
-      "page_count": 25
-    },
-    {
       "symbol": "BCP",
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/cp_bcp_t3_26.pdf",
       "title": "Banque Centrale Populaire - CP relatif aux indicateurs du 3ème trimestre 2026",
@@ -5334,279 +5200,6 @@
       "page_count": 5
     },
     {
-      "symbol": "BCP",
-      "url": "https://www.ammc.ma/sites/default/files/BCP_S1_26_0.pdf",
-      "title": "BCP - comptes consolidés",
-      "published_on": "",
-      "period_hint": "2026-06-30",
-      "status": "read",
-      "candidates": [
-        {
-          "field": "net_income",
-          "values": [
-            3845479.0,
-            5621085.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "consolidated",
-          "line": "Résultat net de l’exercice                                                        3 845 479               5 621 085",
-          "page": 11
-        },
-        {
-          "field": "banking_income",
-          "values": [
-            13461943.0,
-            13912323.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "consolidated",
-          "line": "PRODUIT NET BANCAIRE                                                                                                                                                                                     13 461 943                      13 912 323",
-          "page": 11
-        },
-        {
-          "field": "cost_of_risk",
-          "values": [
-            4.4,
-            -1084120.0,
-            -2703566.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "consolidated",
-          "line": "Coût du risque                                                                                                                                                                       4.4                 -1 084 120                     -2 703 566",
-          "page": 11
-        },
-        {
-          "field": "operating_income",
-          "values": [
-            6366620.0,
-            5546449.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "consolidated",
-          "line": "RÉSULTAT D'EXPLOITATION                                                                                                                                                                                  6 366 620                       5 546 449",
-          "page": 11
-        },
-        {
-          "field": "net_income",
-          "values": [
-            3845479.0,
-            3537261.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "consolidated",
-          "line": "RÉSULTAT NET                                                                                                                                                                                              3 845 479                       3 537 261",
-          "page": 11
-        },
-        {
-          "field": "net_income",
-          "values": [
-            3845479.0,
-            3537261.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "consolidated",
-          "line": "Résultat net                                                                   3 845 479            3 537 261          Résultat avant impôts                                                                            6 434 080         5 496 085",
-          "page": 12
-        },
-        {
-          "field": "cost_of_risk",
-          "values": [
-            1084120.0,
-            2703566.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "consolidated",
-          "line": "Coût du risque                                                                                                                                                1 084 120                                  2 703 566",
-          "page": 17
-        },
-        {
-          "field": "equity",
-          "values": [
-            58996583.0,
-            2168641.0,
-            9629034.0,
-            -7208126.0,
-            63586132.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "consolidated",
-          "line": "Capitaux propres                                                              58 996 583                  2 168 641                      9 629 034                 -7 208 126                  63 586 132",
-          "page": 18
-        },
-        {
-          "field": "banking_income",
-          "values": [
-            10188150.0,
-            558354.0,
-            3426420.0,
-            -710981.0,
-            13461943.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "consolidated",
-          "line": "Produit net bancaire                                                             10 188 150                       558 354                             3 426 420               -710 981        13 461 943",
-          "page": 18
-        },
-        {
-          "field": "operating_income",
-          "values": [
-            5214125.0,
-            -44582.0,
-            1197077.0,
-            6366620.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "consolidated",
-          "line": "Résultat d'exploitation                                                            5 214 125                      -44 582                               1 197 077                             6 366 620",
-          "page": 18
-        },
-        {
-          "field": "net_income",
-          "values": [
-            3090713.0,
-            -189920.0,
-            944686.0,
-            3845479.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "consolidated",
-          "line": "Résultat net                                                                      3 090 713                      -189 920                                944 686                               3 845 479",
-          "page": 18
-        },
-        {
-          "field": "net_income_group",
-          "values": [
-            2564567.0,
-            -166340.0,
-            820271.0,
-            3218498.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "consolidated",
-          "line": "RÉSULTAT NET PART DU GROUPE                                                       2 564 567                       -166 340                                 820 271                              3 218 498",
-          "page": 18
-        },
-        {
-          "field": "banking_income",
-          "values": [
-            5764646.0,
-            7161381.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "unknown",
-          "line": "PRODUIT NET BANCAIRE                                                                  5 764 646              7 161 381",
-          "page": 31
-        },
-        {
-          "field": "banking_income",
-          "values": [
-            5764646.0,
-            7161381.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "unknown",
-          "line": "PRODUIT NET BANCAIRE                                                                  5 764 646            7 161 381",
-          "page": 31
-        },
-        {
-          "field": "net_income",
-          "values": [
-            3389585.0,
-            3180442.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "unknown",
-          "line": "RÉSULTAT NET DE L'EXERCICE                                                            3 389 585            3 180 442",
-          "page": 31
-        },
-        {
-          "field": "net_income",
-          "values": [
-            3389585.0,
-            3180442.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "unknown",
-          "line": "RÉSULTAT NET DE L'EXERCICE                                                            3 389 585           3 180 442",
-          "page": 31
-        },
-        {
-          "field": "net_income",
-          "values": [
-            3282906.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "unknown",
-          "line": "Résultat net de l'exercice                                                                                       3 282 906        Dividendes                                                                     2 236 437",
-          "page": 37
-        },
-        {
-          "field": "revenue",
-          "values": [
-            11431620.0,
-            19940394.0,
-            12050867.0
-          ],
-          "unit": "KMAD",
-          "scope_hint": "unknown",
-          "line": "CHIFFRE D'AFFAIRES                              11 431 620               19 940 394              12 050 867           I- DATATION",
-          "page": 37
-        }
-      ],
-      "matched": [
-        {
-          "field": "banking_income",
-          "value_mdh": 13461.943,
-          "period_end": "2026-06-30",
-          "page": 11,
-          "unit": "KMAD",
-          "status": "central_value_found_in_pdf"
-        },
-        {
-          "field": "cost_of_risk",
-          "value_mdh": -1084.12,
-          "period_end": "2026-06-30",
-          "page": 11,
-          "unit": "KMAD",
-          "status": "central_value_found_in_pdf"
-        },
-        {
-          "field": "banking_income",
-          "value_mdh": 13461.943,
-          "period_end": "2026-06-30",
-          "page": 18,
-          "unit": "KMAD",
-          "status": "central_value_found_in_pdf"
-        },
-        {
-          "field": "net_income_group",
-          "value_mdh": 3218.498,
-          "period_end": "2026-06-30",
-          "page": 18,
-          "unit": "KMAD",
-          "status": "central_value_found_in_pdf"
-        }
-      ],
-      "verified_facts": [
-        {
-          "field": "equity",
-          "period_end": "2026-06-30",
-          "prior_period": "2025-12-31",
-          "value_mdh": 63586.132,
-          "prior_mdh": 62433.073,
-          "page": 12,
-          "unit": "KMAD",
-          "scope": "consolidated",
-          "status": "documentary_verified",
-          "rule": "BCP_EQUITY_ROLLFORWARD_V1"
-        }
-      ],
-      "parser_revision": 40,
-      "sha256": "159cbbdb913b0212c31e6a2fe6990f71ef0afd75b91788a6e76b9c2e1cc715aa",
-      "page_count": 40,
-      "balance_scan_revision": 1
-    },
-    {
       "symbol": "AKT",
       "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/cp_akdital_t3_26.pdf",
       "title": "Akdital - CP relatif aux indicateurs du 3ème trimestre 2026",
@@ -6009,21 +5602,21 @@
     }
   ],
   "run": {
-    "discovered": 53,
-    "attempted": 2,
-    "read": 2,
+    "discovered": 52,
+    "attempted": 10,
+    "read": 10,
     "errors": 0,
-    "matched": 0,
+    "matched": 6,
     "archive_errors": 0,
-    "verified_facts": 77,
+    "verified_facts": 75,
     "ocr_only": 4,
     "by_symbol": {
       "AKT": 6,
-      "BCP": 6,
-      "CIH": 13,
+      "BCP": 5,
+      "CIH": 12,
       "IAM": 3,
       "LPH": 4,
-      "MSA": 6,
+      "MSA": 7,
       "TMA": 4,
       "VCN": 5,
       "WTC": 6
