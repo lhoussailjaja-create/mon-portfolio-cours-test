@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "checked_at": "2027-01-01T18:13:55.492076+00:00",
-  "source_checked_at": "2027-01-01T16:51:17+00:00",
+  "checked_at": "2027-01-01T23:43:27.975681+00:00",
+  "source_checked_at": "2027-01-01T22:50:07+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
     {
@@ -2783,6 +2783,182 @@
       "matched": [],
       "sha256": "17f2635600f82fb4db98dc09da8de2f8ca9f047c1d52196519d1e94032fa27af",
       "page_count": 5
+    },
+    {
+      "symbol": "IAM",
+      "url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-07/cp_iam_t1_2026.pdf",
+      "title": "Maroc Telecom - CP relatif aux indicateurs du 1er trimestre 2026",
+      "published_on": "2026-04-24",
+      "status": "read",
+      "candidates": [
+        {
+          "field": "revenue",
+          "values": [
+            8884.0,
+            9327.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Chiffre d'affaires                          8 884       9 327      5,0%        3,9%",
+          "page": 2
+        },
+        {
+          "field": "ebitda",
+          "values": [
+            4391.0,
+            4660.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "EBITDA                                      4 391       4 660      6,1%        5,3%",
+          "page": 2
+        },
+        {
+          "field": "net_income_group",
+          "values": [
+            1350.0,
+            1304.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Résultat Net Part du Groupe*                1 350       1 304     -3,4%       -4,2%",
+          "page": 2
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            20914.0,
+            18779.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "consolidated",
+          "line": "Dette Nette                                 20 914     18 779     10,2%       12,3%",
+          "page": 2
+        },
+        {
+          "field": "revenue",
+          "values": [
+            4548.0,
+            4581.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "unknown",
+          "line": "Chiffre d'affaires                        4 548     4 581      0,7%",
+          "page": 4
+        },
+        {
+          "field": "ebitda",
+          "values": [
+            2413.0,
+            2460.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "unknown",
+          "line": "EBITDA                                    2 413     2 460      2,0%",
+          "page": 4
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            11790.0,
+            7091.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "unknown",
+          "line": "Dette Nette                              11 790     7 091     39,9%",
+          "page": 4
+        },
+        {
+          "field": "revenue",
+          "values": [
+            4634.0,
+            5027.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "unknown",
+          "line": "Chiffre d'affaires                        4 634     5 027      8,5%        6,4%",
+          "page": 5
+        },
+        {
+          "field": "ebitda",
+          "values": [
+            1978.0,
+            2199.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "unknown",
+          "line": "EBITDA                                    1 978     2 199     11,2%        9,3%",
+          "page": 5
+        },
+        {
+          "field": "capex",
+          "values": [
+            654.0,
+            619.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "unknown",
+          "line": "CAPEX                                      654      619       -5,4%       -7,4%",
+          "page": 5
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            10628.0,
+            12155.0
+          ],
+          "unit": "MDH",
+          "scope_hint": "unknown",
+          "line": "Dette Nette                              10 628    12 155     14,4%       10,2%",
+          "page": 5
+        },
+        {
+          "field": "ebitda",
+          "values": [
+            68.0,
+            71.0,
+            139.0,
+            70.0,
+            79.0,
+            149.0
+          ],
+          "unit": null,
+          "scope_hint": "unknown",
+          "line": "EBITDA                                68          71          139          70           79          149",
+          "page": 8
+        },
+        {
+          "field": "net_income_group",
+          "values": [
+            -6.0,
+            0.0
+          ],
+          "unit": null,
+          "scope_hint": "unknown",
+          "line": "Résultat Net Part du Groupe                                    -6                                    0",
+          "page": 8
+        },
+        {
+          "field": "net_debt",
+          "values": [
+            897.0,
+            759.0,
+            1656.0,
+            864.0,
+            846.0,
+            1710.0
+          ],
+          "unit": null,
+          "scope_hint": "unknown",
+          "line": "Dette Nette                          897          759        1 656        864           846         1 710",
+          "page": 8
+        }
+      ],
+      "matched": [],
+      "verified_facts": [],
+      "parser_revision": 40,
+      "sha256": "4a04b2b998dc8aae6631830347dd4339cf81b21c88c7e996aad74f56e5193b83",
+      "page_count": 9
     },
     {
       "symbol": "IAM",
@@ -5602,7 +5778,7 @@
     }
   ],
   "run": {
-    "discovered": 52,
+    "discovered": 53,
     "attempted": 10,
     "read": 10,
     "errors": 0,
@@ -5614,7 +5790,7 @@
       "AKT": 6,
       "BCP": 5,
       "CIH": 12,
-      "IAM": 3,
+      "IAM": 4,
       "LPH": 4,
       "MSA": 7,
       "TMA": 4,
