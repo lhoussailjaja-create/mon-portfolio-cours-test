@@ -11,6 +11,7 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, unquote
 from urllib.request import Request, HTTPRedirectHandler, HTTPSHandler, build_opener
 import collecter_finances_j37 as j37
+import akt_market_verify_test as market_verify
 
 HERE=Path(__file__).resolve().parent
 if hashlib.sha256((HERE/'collecter_finances_j37.py').read_bytes()).hexdigest()!='dbe27cc3addf1741f87420ab607797d1c8f22fa282fb33a2ba8fafbd26fec2ec':
@@ -113,7 +114,14 @@ def parse_akt(pages,date):
 def market_pdf(url,date):
     b=j37.get(url,15_000_000,True)
     pages=j37.pdf_pages(b);row=parse_akt(pages,date)
-    return {**row,'source_url':url,'source_sha256':hashlib.sha256(b).hexdigest()}
+    candidate={**row,'source_url':url,'source_sha256':hashlib.sha256(b).hexdigest()}
+    try:
+        witness=market_verify.verify_pair(b,url,date)
+        require(all(candidate[k]==witness[k] for k in ('symbol','isin','session_date','open','high','low','close','source_url','source_sha256')),'BULLETIN_WITNESS_MISMATCH')
+        candidate['verification']=witness
+    except Exception as exc:
+        candidate['verification']={'status':'PENDING_INDEPENDENT_VALIDATION','reason':str(exc)[:180] if isinstance(exc,market_verify.Invalid) else type(exc).__name__}
+    return candidate
 def prior_attempts(state):
     a=state.get('attempts',[])
     require(isinstance(a,list) and len(a)<=MAX_HISTORY,'HISTORY_LIMIT')
@@ -147,11 +155,11 @@ def market_run(indicator,manifest,state,fetcher=fetch_index,reader=market_pdf):
             pg=min(250,pg+1)
         if sum(bool(v) for v in found.values())>=MAX_PDF:break
     targets=[(d,u) for d,urls in sorted(found.items(),reverse=True) for u in sorted(set(urls))]
-    for d,u in targets[:max(0,min(MAX_PDF,MAX_HISTORY-len(prev)))]:
+    for d,u in targets[:max(0,min(1,MAX_HISTORY-len(prev)))]:
         try:
             row=reader(u,d)
             require(row.get('symbol')=='AKT' and row.get('session_date')==d.isoformat() and row.get('source_url')==u and row.get('status')=='CANDIDATE_ONLY','CANDIDATE_SCOPE')
-            candidates.append(row);status='CANDIDATE_PENDING_INDEPENDENT_VALIDATION'
+            candidates.append(row);status='DUAL_SOURCE_VERIFIED_PENDING_SERVER' if row.get('verification',{}).get('status')=='DUAL_SOURCE_VERIFIED_PENDING_SERVER' else 'CANDIDATE_PENDING_INDEPENDENT_VALIDATION'
         except Exception as e:status='PDF_REJECTED_'+type(e).__name__
         attempts.append({'indicator':indicator,'url':u,'date':d.isoformat(),'status':status,'at':utc()})
     return {'indicator':indicator,'scope':'AKT_TEST_ONLY','period_start':start.isoformat(),'period_end':end.isoformat(),
@@ -230,9 +238,9 @@ def test():
     def mr(url,date):
         calls.append(url);return {'symbol':'AKT','session_date':date.isoformat(),'source_url':url,'status':'CANDIDATE_ONLY','source_sha256':'a'*64}
     first=run('ohlc_long',m,{}, {},lambda u:b,mr)
-    assert first['proof_admissions']==first['database_writes']==0 and len(calls)==2 and first['reports']['ohlc_long']['attempted']==2
+    assert first['proof_admissions']==first['database_writes']==0 and len(calls)==1 and first['reports']['ohlc_long']['attempted']==1
     second=run('mm200',m,{},first,lambda u:b,mr)
-    assert len(calls)==2 and second['reports']['mm200']['attempted']==0 and 'ohlc_long' in second['reports'] and len(second['candidate_pool'])==2
+    assert len(calls)==2 and second['reports']['mm200']['attempted']==1 and 'ohlc_long' in second['reports'] and len(second['candidate_pool'])==2
     assert market_window('historical_per',m)[1]==day('2025-12-31')
     peerhtml='<a href="/sites/default/files/Vicenne_RFA_2025_new.pdf">Vicenne RFA</a><a href="/sites/default/files/T2S_RFA_2025.pdf">T2S RFA</a><a href="/sites/default/files/BCP_RFA_2025.pdf">BCP RFA</a>'
     pcalls=[]
