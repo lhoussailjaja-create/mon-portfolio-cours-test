@@ -1,0 +1,35 @@
+name: AKT TEST - J122 secours documentaire J37
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: finances-etudes-j37-test
+  cancel-in-progress: false
+jobs:
+  discover:
+    if: github.repository == 'lhoussailjaja-create/mon-portfolio-cours-test' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - name: Installer la lecture PDF
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils ca-certificates
+      - name: Tester puis rechercher exclusivement AKDITAL
+        run: |
+          python3 scripts/akt_j122_discovery_test.py --test
+          python3 scripts/akt_j122_discovery_test.py
+      - name: Publier le journal et les nouveaux candidats AKT uniquement
+        run: |
+          git add akt-j122-j37-status-test.json finance-pdf-j37-test.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'AKT TEST J122: audit ciblé des nouveaux documents'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
