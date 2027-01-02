@@ -65,8 +65,8 @@ jobs:
               print('J114_QUEUE_REQUESTS='+str(len(q['requests'])))
               if len(q['requests'])>20: raise RuntimeError("queue limit")
               stage='PDF_VERIFIER'
-              probe_capital=os.environ.get('GITHUB_EVENT_NAME')=='push'
-              need_capital=probe_capital or any(isinstance(x,dict) and x.get('field')=='eps' and x.get('routing')=='INDEPENDENT_OFFICIAL_VERIFICATION_REQUIRED' for x in q['requests'])
+              # No repeat of the previously blocked probe without a real EPS candidate.
+              need_capital=any(isinstance(x,dict) and x.get('field')=='eps' and x.get('routing')=='INDEPENDENT_OFFICIAL_VERIFICATION_REQUIRED' for x in q['requests'])
               if (q['requests'] or need_capital) and not shutil.which('pdftotext'):
                   subprocess.run(['sudo','apt-get','update','-qq'],check=True,timeout=60,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                   subprocess.run(['sudo','apt-get','install','-y','-qq','poppler-utils'],check=True,timeout=60,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -77,7 +77,6 @@ jobs:
                   if need_capital:
                       stage='CAPITAL_LOCATOR'
                       args=['python3','scripts/akt_j115_capital_test.py','--queue',str(path),'--archive','.']
-                      if probe_capital: args.append('--force-probe')
                       cap=subprocess.run(args,check=True,timeout=80,capture_output=True,text=True)
                       report=json.loads(cap.stdout)
                       print('J115_CAPITAL_STATUS='+str(report['status']))
@@ -94,6 +93,22 @@ jobs:
               print('J114_PDF_OPENED='+str(int(result['opened'])))
               print('J114_PDF_VALIDATED_PENDING_RECEIPT='+str(int(result['validated'])))
               print('J114_DATABASE_WRITES=0')
+              stage='RETURN_PREFLIGHT_OIDC'
+              return_url=base+('&' if identity.query else '?')+urlencode({'audience':'urn:mon-portfolio-test:akt-j116:preflight-return'})
+              return_token=get_json(Request(return_url,headers={'Authorization':'Bearer '+os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']}),32768)['value']
+              if not isinstance(return_token,str) or not return_token or len(return_token)>16384: raise RuntimeError('invalid return token')
+              stage='RETURN_PREFLIGHT'
+              envelope={'symbol':'AKT','source_stamp':q.get('source_stamp'),'received_at':q.get('received_at'),'official_close_date':q.get('official_close_date'),'queue_status':q['status'],'candidate_keys':sorted(x['k'] for x in q['requests']),'result':result}
+              body=json.dumps(envelope,separators=(',',':'),ensure_ascii=False).encode('utf-8')
+              if len(body)>60000: raise RuntimeError('return too large')
+              returned=get_json(Request('https://dadgzckexeiqcwlhkjqt.supabase.co/functions/v1/akt-j116-return-test',method='POST',data=body,headers={'Authorization':'Bearer '+return_token,'Content-Type':'application/json'}),65536)
+              del return_token
+              if returned.get('status') not in ('RETURN_CONFIRMED_NO_ELIGIBLE_CANDIDATE','RETURN_CONFIRMED_NO_VERIFIED_PROOF','PREFLIGHT_MATCHED_PENDING_OFFICIAL_RECEIPT') or returned.get('writes')!=0 or returned.get('receipts_created')!=0 or returned.get('integration')!='NOT_AUTHORIZED':
+                  raise RuntimeError('return rejected')
+              print('J116_RETURN_STATUS='+returned['status'])
+              print('J116_RETURN_VALIDATED='+str(returned.get('validated',0)))
+              print('J116_RECEIPTS_CREATED=0')
+              print('J116_DATABASE_WRITES=0')
               print('J114_CYCLE_READ_ONLY_COMPLETE=true')
               if q.get('status') not in ('NO_NEW_ELIGIBLE_CANDIDATE','REQUESTS_READY','REVIEW_NEW_DOCUMENT_REQUIRED'):
                   raise RuntimeError('queue blocked')
