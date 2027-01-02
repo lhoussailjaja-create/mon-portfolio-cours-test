@@ -33,6 +33,7 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP/akt-j114"
           python3 scripts/akt_j112_verifier_test.py --self-test
+          python3 scripts/akt_j115_capital_test.py --self-test
           python3 - <<'PY'
           import json, os, pathlib, shutil, subprocess, tempfile
           from urllib.parse import urlsplit, urlencode
@@ -64,14 +65,28 @@ jobs:
               print('J114_QUEUE_REQUESTS='+str(len(q['requests'])))
               if len(q['requests'])>20: raise RuntimeError("queue limit")
               stage='PDF_VERIFIER'
-              if q['requests'] and not shutil.which('pdftotext'):
+              probe_capital=os.environ.get('GITHUB_EVENT_NAME')=='push'
+              need_capital=probe_capital or any(isinstance(x,dict) and x.get('field')=='eps' and x.get('routing')=='INDEPENDENT_OFFICIAL_VERIFICATION_REQUIRED' for x in q['requests'])
+              if (q['requests'] or need_capital) and not shutil.which('pdftotext'):
                   subprocess.run(['sudo','apt-get','update','-qq'],check=True,timeout=60,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                   subprocess.run(['sudo','apt-get','install','-y','-qq','poppler-utils'],check=True,timeout=60,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
               with tempfile.TemporaryDirectory(prefix='akt-j114-') as tmp:
                   path=pathlib.Path(tmp)/'queue.json'
                   path.write_text(json.dumps(q),encoding='utf-8')
                   path.chmod(0o600)
-                  # No evidence content, tokens, queue or excerpts in public Actions logs.
+                  if need_capital:
+                      stage='CAPITAL_LOCATOR'
+                      args=['python3','scripts/akt_j115_capital_test.py','--queue',str(path),'--archive','.']
+                      if probe_capital: args.append('--force-probe')
+                      cap=subprocess.run(args,check=True,timeout=80,capture_output=True,text=True)
+                      report=json.loads(cap.stdout)
+                      print('J115_CAPITAL_STATUS='+str(report['status']))
+                      print('J115_CAPITAL_PDF_ATTEMPTED='+str(report['attempted']))
+                      print('J115_CAPITAL_PDF_OPENED='+str(report['opened']))
+                      for key in ('http_status','reason','share_count','source_page','source_sha256','session_date'):
+                          if key in report: print('J115_CAPITAL_'+key.upper()+'='+str(report[key]))
+                  stage='PDF_VERIFIER'
+                  # No private evidence content, tokens, queue or excerpts in public Actions logs.
                   proc=subprocess.run(['python3','scripts/akt_j112_verifier_test.py','--queue',str(path)],check=True,timeout=120,capture_output=True,text=True)
                   result=json.loads(proc.stdout)
               if result.get('symbol')!='AKT' or result.get('database_writes')!=0: raise RuntimeError("unexpected verifier result")
