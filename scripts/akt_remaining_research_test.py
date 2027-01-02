@@ -119,7 +119,7 @@ def parse_akt(pages,date):
     require(len(matches)==1,'AKT_UNIQUE_ISIN_ROW_REQUIRED')
     i,o,h,l,c=matches[0]
     return {'session_date':date.isoformat(),'symbol':'AKT','isin':'MA0000012585','source_page':i,'open':str(o),'high':str(h),'low':str(l),'close':str(c),'status':'CANDIDATE_ONLY'}
-def market_pdf(url,date):
+def market_pdf(url,date,calculate_historical=False):
     b=j37.get(url,15_000_000,True)
     pages=j37.pdf_pages(b);row=parse_akt(pages,date)
     candidate={**row,'source_url':url,'source_sha256':hashlib.sha256(b).hexdigest()}
@@ -134,6 +134,14 @@ def market_pdf(url,date):
             witness=market_verify.verify_pair(b,url,date)
         require(all(candidate[k]==witness[k] for k in ('symbol','isin','session_date','open','high','low','close','source_url','source_sha256')),'BULLETIN_WITNESS_MISMATCH')
         candidate['verification']=witness
+        if calculate_historical:
+            # Reuse the very same bulletin bytes already verified above.
+            # RNPG is a separate valuation calculation, not a J74 BPA.
+            from akt_calculated_per_test import verify,Invalid
+            try:
+                candidate['calculated_per']={'status':'CALCULATED_PER_PENDING_SERVER','witness':verify('historical_per',market_bytes=b,market_url=url)}
+            except Exception as exc:
+                candidate['calculated_per']={'status':'CALCULATION_SOURCE_UNAVAILABLE','reason':str(exc)[:140] if isinstance(exc,Invalid) else type(exc).__name__}
     except Exception as exc:
         candidate['verification']={'status':'PENDING_INDEPENDENT_VALIDATION','reason':str(exc)[:180] if isinstance(exc,market_verify.Invalid) else type(exc).__name__}
     return candidate
@@ -230,7 +238,10 @@ def sector_run(archive,state,fetcher=fetch_index,reader=peer_pdf):
 def run(indicator,manifest,archive,state,fetcher=fetch_index,market_reader=market_pdf,peer_reader=peer_pdf):
     require(indicator in TARGETS,'INDICATOR_SCOPE')
     require(not state or state.get('scope')=='AKT_TEST_ONLY','STATE_SCOPE')
-    report=sector_run(archive,state,fetcher,peer_reader) if indicator=='sector_per' else market_run(indicator,manifest,state,fetcher,market_reader)
+    reader=market_reader
+    if indicator=='historical_per' and market_reader is market_pdf:
+        reader=lambda u,d:market_pdf(u,d,calculate_historical=True)
+    report=sector_run(archive,state,fetcher,peer_reader) if indicator=='sector_per' else market_run(indicator,manifest,state,fetcher,reader)
     cursors=dict(state.get('cursors',{}))
     if 'next_page' in report:cursors[indicator]={'page':report['next_page']}
     reports=dict(state.get('reports',{}))
