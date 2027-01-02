@@ -46,7 +46,9 @@ def send(report):
     result=get_json(Request(URL,method='POST',data=body,headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'}),8192)
     del token
     require(result.get('status')=='RESEARCH_RECORDED' and result.get('indicator')==report['indicator'],'REPORT_NOT_CONFIRMED')
+    count=result.get('market_rows_added');require(type(count) is int and 0<=count<=1,'MARKET_ADMISSION_COUNT')
     print('AKT_RESEARCH_REPORT_RECORDED='+report['indicator'])
+    print('AKT_MARKET_SESSIONS_ADMITTED='+str(count))
 def test():
     with tempfile.TemporaryDirectory() as d:
         root=Path(d);d={'scope':'AKT_TEST_ONLY','indicator':'annual_eps','proof_admissions':0,'attempted_today':0,'outcome':'NO_NEW_CANDIDATE','sources':[],'new_urls':0,'candidate_documents':0,'archive_updated':False,'attempts':[{'url':'old'}]}
