@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Return a candidate-only research report to the AKT TEST journal via GitHub OIDC."""
+"""Return research candidates to the AKT TEST journal; only the server can admit them."""
 import argparse,json,os,re,tempfile
 from pathlib import Path
 from urllib.parse import urlsplit,urlencode
@@ -16,7 +16,15 @@ def require(ok,reason):
 def read(path):return json.loads(path.read_text())
 def build_report(root,indicator):
     require(indicator in TARGETS,'TARGET')
-    if indicator in DOC:
+    if indicator=='annual_eps':
+        s=read(root/'akt-calculated-per-test.json')
+        require(s.get('scope')=='AKT_TEST_ONLY' and s.get('indicator')==indicator,'CALCULATED_PER_SCOPE')
+        v=s['calculated_per'];n=v['attempted'];status='CANDIDATE_ONLY' if v.get('status')=='CALCULATED_PER_PENDING_SERVER' else 'SOURCE_UNAVAILABLE'
+        if status=='CANDIDATE_ONLY':
+            w=v.get('witness',{});require(w.get('symbol')=='AKT' and w.get('indicator')==indicator and w.get('published_eps') is False,'CALCULATED_PER_WITNESS')
+        else:require(v.get('status')=='CALCULATION_SOURCE_UNAVAILABLE','CALCULATION_STATUS')
+        details={'calculated_per':v}
+    elif indicator in DOC:
         s=read(root/'akt-j122-j37-status-test.json')
         require(s.get('scope')=='AKT_TEST_ONLY' and s.get('indicator')==indicator and s.get('proof_admissions')==0,'DOCUMENT_SCOPE')
         n=s['attempted_today'];status=s['outcome']
@@ -47,13 +55,21 @@ def send(report):
     del token
     require(result.get('status')=='RESEARCH_RECORDED' and result.get('indicator')==report['indicator'],'REPORT_NOT_CONFIRMED')
     count=result.get('market_rows_added');require(type(count) is int and 0<=count<=1,'MARKET_ADMISSION_COUNT')
+    valuations=result.get('valuation_rows_added');require(type(valuations) is int and 0<=valuations<=1,'VALUATION_ADMISSION_COUNT')
     print('AKT_RESEARCH_REPORT_RECORDED='+report['indicator'])
     print('AKT_MARKET_SESSIONS_ADMITTED='+str(count))
+    print('AKT_CALCULATED_PER_ADMITTED='+str(valuations))
 def test():
     with tempfile.TemporaryDirectory() as d:
-        root=Path(d);d={'scope':'AKT_TEST_ONLY','indicator':'annual_eps','proof_admissions':0,'attempted_today':0,'outcome':'NO_NEW_CANDIDATE','sources':[],'new_urls':0,'candidate_documents':0,'archive_updated':False,'attempts':[{'url':'old'}]}
+        root=Path(d);d={'scope':'AKT_TEST_ONLY','indicator':'liquidity_general','proof_admissions':0,'attempted_today':0,'outcome':'NO_NEW_CANDIDATE','sources':[],'new_urls':0,'candidate_documents':0,'archive_updated':False,'attempts':[{'url':'old'}]}
         (root/'akt-j122-j37-status-test.json').write_text(json.dumps(d))
-        a=build_report(root,'annual_eps');assert a['attempted']==0 and a['details']['attempts']==[] and a['proof_admissions']==0
+        a=build_report(root,'liquidity_general');assert a['attempted']==0 and a['details']['attempts']==[] and a['proof_admissions']==0
+        v={'scope':'AKT_TEST_ONLY','indicator':'annual_eps','calculated_per':{'status':'CALCULATED_PER_PENDING_SERVER','attempted':2,'witness':{'symbol':'AKT','indicator':'annual_eps','published_eps':False}}}
+        (root/'akt-calculated-per-test.json').write_text(json.dumps(v))
+        assert build_report(root,'annual_eps')['details']['calculated_per']['witness']['published_eps'] is False
+        v['calculated_per']['witness']['published_eps']=True;(root/'akt-calculated-per-test.json').write_text(json.dumps(v))
+        try:build_report(root,'annual_eps');raise AssertionError('fake official BPA accepted')
+        except ValueError:pass
         b={'scope':'AKT_TEST_ONLY','indicator':'ohlc_long','proof_admissions':0,'database_writes':0,'reports':{'ohlc_long':{'indicator':'ohlc_long','attempted':1,'status':'CANDIDATE_ONLY','candidates':[{'symbol':'AKT','status':'CANDIDATE_ONLY'}]}}}
         (root/'akt-other-research-test.json').write_text(json.dumps(b))
         assert build_report(root,'ohlc_long')['status']=='CANDIDATE_ONLY'
