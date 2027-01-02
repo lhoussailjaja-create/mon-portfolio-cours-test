@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2027-01-01T23:43:27.975681+00:00",
+  "checked_at": "2027-01-02T16:55:26.221997+00:00",
   "source_checked_at": "2027-01-01T22:50:07+00:00",
   "scope": "TEST_PUBLIC_PDF_AUDIT",
   "documents": [
@@ -5371,7 +5371,7 @@
           "rule": "BANK_IFRS_QUARTER_V1"
         }
       ],
-      "parser_revision": 39,
+      "parser_revision": 40,
       "sha256": "4c0a90778940d4f0635aa37d6c2fd41d74e18706c0984280db3ce82c9edd0a01",
       "page_count": 5
     },
@@ -5779,8 +5779,8 @@
   ],
   "run": {
     "discovered": 53,
-    "attempted": 10,
-    "read": 10,
+    "attempted": 9,
+    "read": 9,
     "errors": 0,
     "matched": 6,
     "archive_errors": 0,
