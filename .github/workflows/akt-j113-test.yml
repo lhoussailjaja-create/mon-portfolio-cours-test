@@ -109,7 +109,22 @@ jobs:
               print('J116_RETURN_VALIDATED='+str(returned.get('validated',0)))
               print('J116_RECEIPTS_CREATED=0')
               print('J116_DATABASE_WRITES=0')
-              print('J114_CYCLE_READ_ONLY_COMPLETE=true')
+              # Only a real positive result, or the automatic installation smoke
+              # test on this workflow's own push, contacts J117. No forced PDF.
+              if returned.get('validated',0)>0 or os.environ.get('GITHUB_EVENT_NAME')=='push':
+                  stage='INTEGRATION_OIDC'
+                  commit_url=base+('&' if identity.query else '?')+urlencode({'audience':'urn:mon-portfolio-test:akt-j117:integration'})
+                  commit_token=get_json(Request(commit_url,headers={'Authorization':'Bearer '+os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']}),32768)['value']
+                  if not isinstance(commit_token,str) or not commit_token or len(commit_token)>16384: raise RuntimeError('invalid integration token')
+                  stage='INTEGRATION_GATE'
+                  integrated=get_json(Request('https://dadgzckexeiqcwlhkjqt.supabase.co/functions/v1/akt-j117-integrate-test',method='POST',data=body,headers={'Authorization':'Bearer '+commit_token,'Content-Type':'application/json'}),65536)
+                  del commit_token
+                  if integrated.get('status') not in ('NO_VERIFIED_PROOF_NO_WRITE','INTEGRATION_COMMITTED') or integrated.get('symbol')!='AKT': raise RuntimeError('integration rejected')
+                  print('J117_INTEGRATION_STATUS='+str(integrated['status']))
+                  print('J117_RECEIPTS_CREATED='+str(int(integrated.get('receipts_created',0))))
+                  print('J117_PROOF_INSERTIONS='+str(int(integrated.get('proof_insertions',0))))
+                  print('J117_DISPLAY='+str(integrated.get('display','NOT_TESTED')))
+              print('J114_READ_PHASE_COMPLETE=true')
               if q.get('status') not in ('NO_NEW_ELIGIBLE_CANDIDATE','REQUESTS_READY','REVIEW_NEW_DOCUMENT_REQUIRED'):
                   raise RuntimeError('queue blocked')
           except Exception as e:
