@@ -1,6 +1,14 @@
 name: AKT TEST - J122 secours documentaire J37
 on:
   workflow_dispatch:
+    inputs:
+      indicator:
+        description: 'Indicateur AKT à rechercher (un seul par cycle)'
+        required: true
+        type: choice
+        options:
+          - liquidity_general
+          - annual_eps
 permissions:
   contents: write
 concurrency:
@@ -19,10 +27,12 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y poppler-utils ca-certificates
-      - name: Tester puis rechercher exclusivement AKDITAL
+      - name: Tester puis rechercher exclusivement un indicateur AKDITAL
+        env:
+          AKT_RESEARCH_INDICATOR: ${{ inputs.indicator }}
         run: |
           python3 scripts/akt_j122_discovery_test.py --test
-          python3 scripts/akt_j122_discovery_test.py
+          python3 scripts/akt_j122_discovery_test.py --indicator "$AKT_RESEARCH_INDICATOR"
       - name: Publier le journal et les nouveaux candidats AKT uniquement
         run: |
           git add akt-j122-j37-status-test.json finance-pdf-j37-test.json
