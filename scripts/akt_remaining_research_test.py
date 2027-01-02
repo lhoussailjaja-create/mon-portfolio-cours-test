@@ -98,7 +98,9 @@ def market_window(indicator,manifest):
     require(dates,'NO_ARCHIVE')
     latest=dates[-1]
     if indicator=='historical_per':
-        end=previous_year(latest);start=end-dt.timedelta(days=7)
+        # The approved AKT study uses year-end reference dates, not an
+        # anniversary that moves when the next market session arrives.
+        end=day('2025-12-31');start=end-dt.timedelta(days=7)
     else:
         # Search before the first validated session; exact gaps inside the known interval
         # stay eligible. A weekday is only a hint, never proof of a trading session.
@@ -165,6 +167,27 @@ def market_run(indicator,manifest,state,fetcher=fetch_index,reader=market_pdf):
     # Prioritize a real, exact anniversary source over jumping across
     # catalogue pages. Never synthesize a URL or replay an attempted file.
     loc=HISTORICAL_LOCATORS.get(end) if indicator=='historical_per' else None
+    previous=state.get('candidate_pool',{}).get(loc[0]) if loc else None
+    if previous and previous.get('verification',{}).get('status')=='DUAL_SOURCE_VERIFIED_PENDING_SERVER':
+        # The market pair was already verified. Resume only the separate
+        # financial valuation stage and never download the summary again.
+        calc=previous.get('calculated_per',{});retry=previous.get('valuation_retry',0)
+        can_retry=not calc or (calc.get('status')=='CALCULATION_SOURCE_UNAVAILABLE' and calc.get('reason') in ('HTTPError','URLError','TimeoutError','OSError'))
+        if calc.get('status')=='CALCULATED_PER_PENDING_SERVER':
+            candidates=[previous] # signed scheduled callback may have failed; no new PDF requests.
+        elif can_retry and retry==0:
+            from akt_calculated_per_test import verify,Invalid
+            current={**previous,'valuation_retry':1}
+            try:
+                v=verify('historical_per',market_url=previous['source_url'])
+                require(v['market_sha256']==previous['verification']['source_sha256'],'HISTORICAL_MARKET_HASH_CHANGED')
+                current['calculated_per']={'status':'CALCULATED_PER_PENDING_SERVER','witness':v}
+            except Exception as e:current['calculated_per']={'status':'CALCULATION_SOURCE_UNAVAILABLE','reason':str(e)[:140] if isinstance(e,Invalid) else type(e).__name__}
+            candidates=[current]
+            pages=[{'status':'VALUATION_STAGE_RESUMED','date':end.isoformat(),'valuation_retry':1}]
+        else:
+            pages=[{'status':'VALUATION_BLOCKED_NO_EXHAUSTED_REPLAY','date':end.isoformat(),'reason':calc.get('reason','REVIEW_REQUIRED')}]
+        return {'indicator':indicator,'scope':'AKT_TEST_ONLY','period_start':start.isoformat(),'period_end':end.isoformat(),'market_date':latest.isoformat(),'sources':pages,'attempted':0,'candidates':candidates,'attempts':[],'next_page':pg,'status':'CANDIDATE_ONLY' if candidates else 'SOURCE_UNAVAILABLE'}
     if loc and loc[0] not in tried and market_verify.source_url(loc[0],end,'bulletin') and j37.official(loc[0]):
         found[end]=[loc[0]]
         pages.append({'status':'OFFICIAL_LOCATOR_SEEDED','date':end.isoformat(),'source_url':loc[0]})
@@ -252,6 +275,7 @@ def run(indicator,manifest,archive,state,fetcher=fetch_index,market_reader=marke
         key=candidate['source_url']
         require(candidate['symbol']=='AKT' and candidate['status']=='CANDIDATE_ONLY','POOL_SCOPE')
         if key not in pool:pool[key]=candidate
+        elif indicator=='historical_per' and candidate.get('valuation_retry',0)>pool[key].get('valuation_retry',0):pool[key]=candidate
     require(len(pool)<=MAX_HISTORY,'CANDIDATE_POOL_LIMIT')
     return {'schema':1,'scope':'AKT_TEST_ONLY','checked_at':utc(),'indicator':indicator,'status':report['status'],'cursors':cursors,
             'attempts':prior_attempts(state)+report['attempts'],'reports':reports,'candidate_pool':pool,'proof_admissions':0,'database_writes':0}
@@ -280,6 +304,17 @@ def test():
     historic=run('historical_per',m,{},second,no_catalogue,mr)
     assert historic['reports']['historical_per']['attempted']==1 and calls[-1]==HISTORICAL_LOCATORS[day('2025-12-31')][0]
     assert historic['reports']['historical_per']['sources'][0]['status']=='OFFICIAL_LOCATOR_SEEDED'
+    # Reusing a verified candidate after callback failure never calls the
+    # catalogue or the market reader; exhausted permanent errors stay blocked.
+    url=HISTORICAL_LOCATORS[day('2025-12-31')][0]
+    verified={**historic['candidate_pool'][url],'verification':{'status':'DUAL_SOURCE_VERIFIED_PENDING_SERVER','source_sha256':'a'*64},'calculated_per':{'status':'CALCULATED_PER_PENDING_SERVER','witness':{'fixture':True}}}
+    no_replay=lambda *args: (_ for _ in ()).throw(AssertionError('unexpected network replay'))
+    saved={**historic,'candidate_pool':{url:verified}}
+    replay=market_run('historical_per',m,saved,no_replay,no_replay)
+    assert replay['candidates']==[verified] and replay['attempted']==0
+    failed={**verified,'calculated_per':{'status':'CALCULATION_SOURCE_UNAVAILABLE','reason':'LAYOUT_MISMATCH'}}
+    blocked=market_run('historical_per',m,{**saved,'candidate_pool':{url:failed}},no_replay,no_replay)
+    assert blocked['status']=='SOURCE_UNAVAILABLE' and blocked['attempted']==0 and not blocked['candidates']
     en=day('2025-12-31');bp,sp=HISTORICAL_LOCATORS[en]
     assert market_verify.source_url(bp,en,'bulletin') and market_verify.source_url(sp,en,'summary')
     assert not market_verify.source_url(bp,en-dt.timedelta(days=1),'bulletin')
