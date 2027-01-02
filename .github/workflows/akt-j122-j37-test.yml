@@ -38,10 +38,12 @@ jobs:
         run: |
           python3 scripts/akt_j122_discovery_test.py --test
           python3 scripts/akt_market_verify_test.py --test
+          python3 scripts/akt_calculated_per_test.py --test
           python3 scripts/akt_remaining_research_test.py --test
           python3 scripts/akt_j122_return_report.py --test
           case "$AKT_RESEARCH_INDICATOR" in
-            liquidity_general|annual_eps) python3 scripts/akt_j122_discovery_test.py --indicator "$AKT_RESEARCH_INDICATOR" ;;
+            liquidity_general) python3 scripts/akt_j122_discovery_test.py --indicator "$AKT_RESEARCH_INDICATOR" ;;
+            annual_eps) python3 scripts/akt_calculated_per_test.py --indicator "$AKT_RESEARCH_INDICATOR" ;;
             ohlc_long|mm200|historical_per|sector_per) python3 scripts/akt_remaining_research_test.py --indicator "$AKT_RESEARCH_INDICATOR" ;;
             *) exit 1 ;;
           esac
@@ -50,7 +52,8 @@ jobs:
           AKT_RESEARCH_INDICATOR: ${{ inputs.indicator }}
         run: |
           case "$AKT_RESEARCH_INDICATOR" in
-            liquidity_general|annual_eps) git add akt-j122-j37-status-test.json finance-pdf-j37-test.json ;;
+            liquidity_general) git add akt-j122-j37-status-test.json finance-pdf-j37-test.json ;;
+            annual_eps) git add akt-calculated-per-test.json ;;
             ohlc_long|mm200|historical_per|sector_per) git add akt-other-research-test.json ;;
             *) exit 1 ;;
           esac
@@ -61,7 +64,7 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
-      - name: Retour Supabase TEST et admission automatique des seules séances doublement vérifiées
+      - name: Retour Supabase TEST et admission des données vérifiées, PER calculé distinct du BPA
         env:
           AKT_RESEARCH_INDICATOR: ${{ inputs.indicator }}
         run: |
