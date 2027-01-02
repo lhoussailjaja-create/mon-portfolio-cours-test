@@ -168,6 +168,12 @@ def eps_extract(first_page, text, publication_hint):
 def capital_extract(first_page,text,date,period,close):
     require(period<=date<=close and (close-date).days<=7,"CAPITAL_DATE_INCOMPATIBLE")
     n=normalize(first_page); t=normalize(text)
+    # J115: the BVC official equity table uses a "Capital en titres" column.
+    # Keep the original isolated-company validation intact for other valid layouts.
+    if re.search(r"marche principal\s*[-–—]?\s*actions",t):
+        from akt_j115_capital_test import parse_capital_table, Blocked
+        try: return parse_capital_table(first_page,text,date,period,close)
+        except Blocked as exc: raise Unverified(str(exc)) from exc
     require("bourse de casablanca" in n and ("bulletin" in n or "cote officielle" in n),"BVC_BULLETIN_HEADING_MISSING")
     require("akdital" in t,"CAPITAL_ISSUER_NOT_EXPLICIT")
     # Avoid linking an AKT heading to another issuer's figures on a shared page:
