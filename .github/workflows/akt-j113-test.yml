@@ -1,0 +1,90 @@
+name: AKT J114 TEST — lecture autonome
+on:
+  schedule:
+    - cron: '45 18 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/akt-j113-test.yml'
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: akt-j114-read-test
+  cancel-in-progress: false
+jobs:
+  verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Récupérer le code exact du cycle (sans secret)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q "$RUNNER_TEMP/akt-j114"
+          cd "$RUNNER_TEMP/akt-j114"
+          git remote add origin https://github.com/lhoussailjaja-create/mon-portfolio-cours-test.git
+          git fetch -q --depth=1 origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Lire la file AKT et vérifier les candidats sans écriture
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/akt-j114"
+          python3 scripts/akt_j112_verifier_test.py --self-test
+          python3 - <<'PY'
+          import json, os, pathlib, shutil, subprocess, tempfile
+          from urllib.parse import urlsplit, urlencode
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
+          from urllib.error import HTTPError
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs): return None
+          opener = build_opener(NoRedirect())
+          def get_json(request, limit):
+              with opener.open(request, timeout=20) as response:
+                  if response.status != 200: raise RuntimeError("http code")
+                  data=response.read(limit+1)
+              if len(data)>limit: raise RuntimeError("response too large")
+              return json.loads(data)
+          stage='OIDC'
+          try:
+              base=os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']
+              identity=urlsplit(base)
+              if identity.scheme!='https' or not identity.hostname or not identity.hostname.endswith('.actions.githubusercontent.com') or identity.username or identity.password or identity.fragment or identity.port not in (None,443): raise RuntimeError('unexpected issuer transport')
+              audience='urn:mon-portfolio-test:akt-j113:read-queue'
+              request_url=base+('&' if identity.query else '?')+urlencode({'audience':audience})
+              token=get_json(Request(request_url,headers={'Authorization':'Bearer '+os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']}),32768)['value']
+              if not isinstance(token,str) or not token or len(token)>16384: raise RuntimeError("invalid OIDC token")
+              stage='SERVER_QUEUE'
+              q=get_json(Request('https://dadgzckexeiqcwlhkjqt.supabase.co/functions/v1/akt-j114-read-test',method='POST',headers={'Authorization':'Bearer '+token}),1048576)
+              del token
+              if q.get('symbol')!='AKT' or q.get('mode')!='READ_ONLY' or not isinstance(q.get('requests'),list) or q.get('receipt_created') is not False: raise RuntimeError("scope violation")
+              print('J114_AUTHENTICATED_QUEUE_READ=true')
+              print('J114_QUEUE_REQUESTS='+str(len(q['requests'])))
+              if len(q['requests'])>20: raise RuntimeError("queue limit")
+              stage='PDF_VERIFIER'
+              if q['requests'] and not shutil.which('pdftotext'):
+                  subprocess.run(['sudo','apt-get','update','-qq'],check=True,timeout=60,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                  subprocess.run(['sudo','apt-get','install','-y','-qq','poppler-utils'],check=True,timeout=60,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+              with tempfile.TemporaryDirectory(prefix='akt-j114-') as tmp:
+                  path=pathlib.Path(tmp)/'queue.json'
+                  path.write_text(json.dumps(q),encoding='utf-8')
+                  path.chmod(0o600)
+                  # No evidence content, tokens, queue or excerpts in public Actions logs.
+                  proc=subprocess.run(['python3','scripts/akt_j112_verifier_test.py','--queue',str(path)],check=True,timeout=120,capture_output=True,text=True)
+                  result=json.loads(proc.stdout)
+              if result.get('symbol')!='AKT' or result.get('database_writes')!=0: raise RuntimeError("unexpected verifier result")
+              print('J114_PDF_ATTEMPTED='+str(int(result['attempted'])))
+              print('J114_PDF_OPENED='+str(int(result['opened'])))
+              print('J114_PDF_VALIDATED_PENDING_RECEIPT='+str(int(result['validated'])))
+              print('J114_DATABASE_WRITES=0')
+              print('J114_CYCLE_READ_ONLY_COMPLETE=true')
+              if q.get('status') not in ('NO_NEW_ELIGIBLE_CANDIDATE','REQUESTS_READY','REVIEW_NEW_DOCUMENT_REQUIRED'):
+                  raise RuntimeError('queue blocked')
+          except Exception as e:
+              # Print only the failing stage and HTTP status; no token or response.
+              print('J114_FAILED_STAGE='+stage,flush=True)
+              if isinstance(e,HTTPError): print('J114_HTTP_STATUS='+str(e.code),flush=True)
+              raise SystemExit(1)
+          PY
