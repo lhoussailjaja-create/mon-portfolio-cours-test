@@ -48,6 +48,48 @@
     "revision": 4,
     "status": "absent"
   },
+  "2026-06-02": {
+    "checked": "2027-01-02",
+    "detail": "Volumes non rapproch\u00e9s 2026-06-02: 672700 / 674619.0",
+    "failures": 1,
+    "revision": 4,
+    "status": "error"
+  },
+  "2026-06-03": {
+    "checked": "2027-01-02",
+    "detail": "Volumes non rapproch\u00e9s 2026-06-03: 750298 / 753229.0",
+    "failures": 1,
+    "revision": 4,
+    "status": "error"
+  },
+  "2026-06-04": {
+    "checked": "2027-01-02",
+    "detail": "Volumes non rapproch\u00e9s 2026-06-04: 355481 / 356389.0",
+    "failures": 1,
+    "revision": 4,
+    "status": "error"
+  },
+  "2026-06-05": {
+    "checked": "2027-01-02",
+    "detail": "Volumes non rapproch\u00e9s 2026-06-05: 423531 / 424457.0",
+    "failures": 1,
+    "revision": 4,
+    "status": "error"
+  },
+  "2026-06-08": {
+    "checked": "2027-01-02",
+    "detail": "Volumes non rapproch\u00e9s 2026-06-08: 482445 / 484490.0",
+    "failures": 1,
+    "revision": 4,
+    "status": "error"
+  },
+  "2026-06-09": {
+    "checked": "2027-01-02",
+    "detail": "Volumes non rapproch\u00e9s 2026-06-09: 491216 / 491815.0",
+    "failures": 1,
+    "revision": 4,
+    "status": "error"
+  },
   "2026-06-10": {
     "checked": "2027-01-01",
     "detail": "Volumes non rapproch\u00e9s 2026-06-10: 777607 / 784408.0",
@@ -273,9 +315,9 @@
     "status": "error"
   },
   "2026-07-24": {
-    "checked": "2026-12-31",
+    "checked": "2027-01-02",
     "detail": "Volumes non rapproch\u00e9s 2026-07-24: 541796 / 542141.0",
-    "failures": 1,
+    "failures": 2,
     "revision": 4,
     "status": "error"
   },
@@ -285,13 +327,6 @@
     "failures": 1,
     "revision": 4,
     "status": "absent"
-  },
-  "2026-08-04": {
-    "checked": "2026-12-31",
-    "detail": "Total ACTIONS discordant",
-    "failures": 1,
-    "revision": 4,
-    "status": "error"
   },
   "2026-08-14": {
     "checked": "2026-12-31",
@@ -364,9 +399,9 @@
     "status": "absent"
   },
   "2027-01-01": {
-    "checked": "2027-01-01",
+    "checked": "2027-01-02",
     "detail": "HTTP Error 404: Not Found",
-    "failures": 3,
+    "failures": 4,
     "revision": 4,
     "status": "absent"
   }
