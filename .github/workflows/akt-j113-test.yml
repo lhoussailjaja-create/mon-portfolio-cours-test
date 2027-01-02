@@ -1,7 +1,7 @@
 name: AKT J114 TEST — lecture autonome
 on:
   schedule:
-    - cron: '45 18 * * *'
+    - cron: '30 11 * * *'
   push:
     branches: [main]
     paths:
