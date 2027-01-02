@@ -20,6 +20,14 @@ ROOT=HERE.parent
 STATUS=ROOT/'akt-other-research-test.json'
 BVC='https://www.casablanca-bourse.com'
 CATALOG=BVC+'/market-data/bulletins-de-la-cote'
+# Official published locators, indexed by the session date, not by the
+# (sometimes much later) directory publication month. No financial values.
+HISTORICAL_LOCATORS={
+    dt.date(2025,12,31):(
+        BVC+'/sites/default/files/bulletins/2026-06/fr/BCFR_20251231.pdf',
+        BVC+'/sites/default/files/editionstatistique/2026-07/fr/resume_seance_20251231.pdf',
+    ),
+}
 PEERS={'VCN':'https://www.ammc.ma/fr/espace-emetteurs/liste-des-emetteurs/52826',
        'T2S':'https://www.ammc.ma/fr/espace-emetteurs/liste-des-emetteurs/55122'}
 TARGETS=('ohlc_long','mm200','historical_per','sector_per')
@@ -116,7 +124,14 @@ def market_pdf(url,date):
     pages=j37.pdf_pages(b);row=parse_akt(pages,date)
     candidate={**row,'source_url':url,'source_sha256':hashlib.sha256(b).hexdigest()}
     try:
-        witness=market_verify.verify_pair(b,url,date)
+        # Only the exact discovered official date pair is seeded. Both PDFs
+        # are opened and the independent verification is unchanged.
+        loc=HISTORICAL_LOCATORS.get(date)
+        if loc and url==loc[0]:
+            require(market_verify.source_url(loc[1],date,'summary'),'HISTORICAL_SUMMARY_SCOPE')
+            witness=market_verify.verify_pair(b,url,date,summary_locator=lambda d:loc[1] if d==date else market_verify.locate_summary(d))
+        else:
+            witness=market_verify.verify_pair(b,url,date)
         require(all(candidate[k]==witness[k] for k in ('symbol','isin','session_date','open','high','low','close','source_url','source_sha256')),'BULLETIN_WITNESS_MISMATCH')
         candidate['verification']=witness
     except Exception as exc:
@@ -139,7 +154,13 @@ def market_run(indicator,manifest,state,fetcher=fetch_index,reader=market_pdf):
     pg=int(old.get('page',max(0,min(200,(dt.date.today()-end).days//7))))
     pg=max(0,min(250,pg))
     pages=[];candidates=[];attempts=[];found={};visited=set()
-    for _ in range(MAX_INDEX_PAGES):
+    # Prioritize a real, exact anniversary source over jumping across
+    # catalogue pages. Never synthesize a URL or replay an attempted file.
+    loc=HISTORICAL_LOCATORS.get(end) if indicator=='historical_per' else None
+    if loc and loc[0] not in tried and market_verify.source_url(loc[0],end,'bulletin') and j37.official(loc[0]):
+        found[end]=[loc[0]]
+        pages.append({'status':'OFFICIAL_LOCATOR_SEEDED','date':end.isoformat(),'source_url':loc[0]})
+    for _ in range(0 if found else MAX_INDEX_PAGES):
         if pg in visited:break
         visited.add(pg);u=CATALOG+'?page='+str(pg)
         try: links=market_links(u,fetcher(u))
@@ -242,6 +263,30 @@ def test():
     second=run('mm200',m,{},first,lambda u:b,mr)
     assert len(calls)==2 and second['reports']['mm200']['attempted']==1 and 'ohlc_long' in second['reports'] and len(second['candidate_pool'])==2
     assert market_window('historical_per',m)[1]==day('2025-12-31')
+    # No network, no database writes: exact source locator is selected
+    # before catalogue search; the production reader still verifies both PDFs.
+    def no_catalogue(url):raise AssertionError('exact anniversary should not scan catalogue')
+    historic=run('historical_per',m,{},second,no_catalogue,mr)
+    assert historic['reports']['historical_per']['attempted']==1 and calls[-1]==HISTORICAL_LOCATORS[day('2025-12-31')][0]
+    assert historic['reports']['historical_per']['sources'][0]['status']=='OFFICIAL_LOCATOR_SEEDED'
+    en=day('2025-12-31');bp,sp=HISTORICAL_LOCATORS[en]
+    assert market_verify.source_url(bp,en,'bulletin') and market_verify.source_url(sp,en,'summary')
+    assert not market_verify.source_url(bp,en-dt.timedelta(days=1),'bulletin')
+    assert not market_verify.source_url(sp,en-dt.timedelta(days=1),'summary')
+    # 31 December 2025 public table fixture. Values are test inputs only;
+    # no embedded production bar is admitted, signed or returned to SQL.
+    qtys=[6,371,4215,2782,1225,19,98,65,439,49084,14510,55,724,13,70,465]
+    fmt=lambda n:f'{n:,}'.replace(',',' ')
+    bpages=['Séance du 31/12/2025\nMARCHE PRINCIPAL - ACTIONS\n14 159 207  SAN C  MA0000012585  AKDITAL  1 172,00  1 180,00  1 185,00  1 170,00  T',
+      'PHYSIONOMIE DES TRANSACTIONS\nMARCHE CENTRAL  1\nACTIONS  1  1  1\n'+'\n'.join(f'AKDITAL  {fmt(p)},00  {fmt(q)}  {fmt(p*q)},00  1' for p,q in zip(range(1170,1186),qtys)),
+      'MASI  18 846,35  1,03 %  27,57 %\nMASI SANTE  4 286,37  1,41 %  22,23 %']
+    spages=['Bourse de Casablanca\nRésumé Séance n°247\nmercredi 31 décembre 2025\nIndices  MASI  MASI 20\nValeur  18 846,35  1 485,65',
+      'Liste des variations - Marché central - Actions\nActions  Cours de référence  Cours de clôture  Variation  Volume MAD  Quantité\nAKDITAL  1 160,00  1 180,00  1,72 %  87 375 940,00  74 141']
+    witness=market_verify.reconcile(market_verify.parse_bulletin(bpages,en),market_verify.parse_summary(spages,en))
+    assert witness['volume']==74141 and Decimal(witness['amount_mad'])==Decimal('87375940') and Decimal(witness['close'])==1180
+    try:market_verify.reconcile(witness,market_verify.parse_summary([spages[0],spages[1].replace('74 141','74 429')],en));raise AssertionError('transfers incorrectly accepted')
+    except market_verify.Invalid:pass
+    print('PASS exact historical locator and dual-source 31 December 2025 table fixture; no writes')
     peerhtml='<a href="/sites/default/files/Vicenne_RFA_2025_new.pdf">Vicenne RFA</a><a href="/sites/default/files/T2S_RFA_2025.pdf">T2S RFA</a><a href="/sites/default/files/BCP_RFA_2025.pdf">BCP RFA</a>'
     pcalls=[]
     def pr(url,peer):
