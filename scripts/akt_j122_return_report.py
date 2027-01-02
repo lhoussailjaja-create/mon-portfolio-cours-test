@@ -63,7 +63,7 @@ def test():
 def main():
     p=argparse.ArgumentParser();p.add_argument('--indicator',choices=TARGETS);p.add_argument('--test',action='store_true');a=p.parse_args()
     if a.test:return test()
-    try:send(build_report(Path(__file__).resolve().parent.parent,a.indicator))
+    try:send(build_report(Path.cwd(),a.indicator))
     except Exception as e:
         print('AKT_RESEARCH_RETURN_FAILED='+type(e).__name__);raise SystemExit(1)
 if __name__=='__main__':main()
