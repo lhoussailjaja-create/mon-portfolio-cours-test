@@ -37,6 +37,7 @@ jobs:
           AKT_RESEARCH_INDICATOR: ${{ inputs.indicator }}
         run: |
           python3 scripts/akt_j122_discovery_test.py --test
+          python3 scripts/akt_market_verify_test.py --test
           python3 scripts/akt_remaining_research_test.py --test
           python3 scripts/akt_j122_return_report.py --test
           case "$AKT_RESEARCH_INDICATOR" in
@@ -60,7 +61,7 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
-      - name: Enregistrer uniquement le résultat candidat dans le journal Supabase TEST
+      - name: Retour Supabase TEST et admission automatique des seules séances doublement vérifiées
         env:
           AKT_RESEARCH_INDICATOR: ${{ inputs.indicator }}
         run: |
